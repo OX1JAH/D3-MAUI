@@ -1,0 +1,76 @@
+# ---- Build output ----
+bin/
+obj/
+artifacts/
+*.nupkg
+*.snupkg
+TestResults/
+coverage*/
+*.coverage
+*.trx
+
+# ---- IDE / editor ----
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+*.swp
+*~
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Node (JS reference tooling) ----
+node_modules/
+npm-debug.log*
+
+# ---- Scratch / working folders (renders, oracles, per-module work projects) ----
+.work/
+tmp/
+*.log
+docs/
+# ---- Third-party reference checkouts (re-downloadable; not needed to build or test) ----
+upstream/
+d3-main/
+
+# ---- AI assistant context, instructions and working notes: never commit ----
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.claude.json
+.cursor/
+.cursorrules
+.cursorignore
+.aider*
+.continue/
+.codex/
+.windsurf/
+.windsurfrules
+.github/copilot-instructions.md
+.mcp.json
+*.jsonl
+# port planning, status log, agent briefs and per-module agent reports
+docs/port/
+tools/port/
+
+# ---- Secrets and signing material: never commit ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.keystore
+*.jks
+secrets*.json
+appsettings.*.local.json
+.npmrc

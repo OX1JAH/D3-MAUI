@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "D3.sln",
+    "projects": [
+      "src\\D3\\D3.csproj",
+      "src\\D3.Maui\\D3.Maui.csproj",
+      "tests\\D3.Tests\\D3.Tests.csproj",
+      "tests\\D3.Maui.Tests\\D3.Maui.Tests.csproj"
+    ]
+  }
+}

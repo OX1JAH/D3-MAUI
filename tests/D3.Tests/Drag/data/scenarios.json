@@ -1,0 +1,371 @@
+[
+  {"name": "mouse-basic-datum",
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 115, "y": 62},
+     {"op": "event", "type": "dragstart", "target": "a"},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "mouse", "type": "mousemove", "target": "box", "x": 130, "y": 80},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 131, "y": 81},
+     {"op": "mouse", "type": "click", "target": "a", "x": 131, "y": 81},
+     {"op": "advance", "ms": 0},
+     {"op": "mouse", "type": "click", "target": "a", "x": 131, "y": 81},
+     {"op": "event", "type": "dragstart", "target": "a"}
+   ]},
+  {"name": "mouse-basic-selectstart",
+   "selectstart": true,
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "event", "type": "dragstart", "target": "b"},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 140, "y": 90},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 140, "y": 90},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "mouse", "type": "click", "target": "a", "x": 140, "y": 90},
+     {"op": "advance", "ms": 1},
+     {"op": "mouse", "type": "click", "target": "a", "x": 140, "y": 90}
+   ]},
+  {"name": "mouse-click-without-move",
+   "drags": [{}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "click", "target": "b", "x": 120, "y": 70}
+   ]},
+  {"name": "mouse-move-zero-distance",
+   "drags": [{}], "apply": [["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "click", "target": "b", "x": 120, "y": 70}
+   ]},
+  {"name": "mouse-below-click-distance",
+   "drags": [{"clickDistance": 5}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 113, "y": 64},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 113, "y": 64},
+     {"op": "mouse", "type": "click", "target": "a", "x": 113, "y": 64}
+   ]},
+  {"name": "mouse-above-click-distance",
+   "drags": [{"clickDistance": 5}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 114, "y": 64},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 114, "y": 64},
+     {"op": "mouse", "type": "click", "target": "a", "x": 114, "y": 64},
+     {"op": "advance", "ms": 0},
+     {"op": "mouse", "type": "click", "target": "a", "x": 114, "y": 64}
+   ]},
+  {"name": "mouse-moving-latches",
+   "drags": [{"clickDistance": 5}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 150, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "click", "target": "a", "x": 110, "y": 60}
+   ]},
+  {"name": "filter-default-rejects",
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60, "ctrl": true},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 61},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 61},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60, "button": 2},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60, "button": 1},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60, "shift": true},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 112, "y": 63},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 112, "y": 63}
+   ]},
+  {"name": "filter-constant-false",
+   "drags": [{"filter": "false"}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 61},
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]}
+   ]},
+  {"name": "filter-constant-true-ctrl-right",
+   "drags": [{"filter": "true"}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60, "ctrl": true, "button": 2},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 61},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 61}
+   ]},
+  {"name": "no-datum-default-subject-mutate",
+   "drags": [{"listen": ["mutate"]}], "apply": [["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 125, "y": 77},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 126, "y": 78},
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 140, "y": 90},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 141, "y": 92},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 141, "y": 92}
+   ]},
+  {"name": "datum-subject-mutate",
+   "drags": [{"listen": ["mutate"]}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 117, "y": 69},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 117, "y": 69},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 117, "y": 69},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 100, "y": 50},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 100, "y": 50}
+   ]},
+  {"name": "subject-null",
+   "drags": [{"subject": "null"}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 61},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 61},
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 110, 60]]}
+   ]},
+  {"name": "subject-datum-or-null",
+   "drags": [{"subject": "datumOrNull"}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 121, "y": 71},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 61},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 61}
+   ]},
+  {"name": "subject-fixed-object",
+   "drags": [{"subject": "fixed"}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 123, "y": 75},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 123, "y": 75}
+   ]},
+  {"name": "subject-without-xy",
+   "drags": [{"subject": "noxy"}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 123, "y": 75},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 123, "y": 75}
+   ]},
+  {"name": "container-null-page-coordinates",
+   "drags": [{"container": "null"}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 123, "y": 75},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 124, "y": 76},
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[7, 110, 60]]},
+     {"op": "touch", "type": "touchmove", "target": "a", "changed": [[7, 111, 63]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[7, 111, 63]]}
+   ], "touchable": true},
+  {"name": "container-constant-body",
+   "drags": [{"container": "body"}], "apply": [["a", 0], ["inner", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "inner", "x": 160, "y": 80},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 170, "y": 85},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 170, "y": 85}
+   ]},
+  {"name": "container-function-grandparent",
+   "drags": [{"container": "grandparent"}], "apply": [["inner", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "inner", "x": 160, "y": 80},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 170, "y": 85},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 170, "y": 85}
+   ]},
+  {"name": "svg-container-ctm",
+   "drags": [{"listen": ["mutate", "pointer"]}], "apply": [["c", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "c", "x": 50, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "c", "x": 57, "y": 63},
+     {"op": "mouse", "type": "mousemove", "target": "svg", "x": 71, "y": 90},
+     {"op": "mouse", "type": "mouseup", "target": "svg", "x": 71, "y": 90},
+     {"op": "mouse", "type": "click", "target": "c", "x": 71, "y": 90}
+   ]},
+  {"name": "touch-single-then-ghost-mouse",
+   "touchable": true,
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchmove", "target": "a", "changed": [[1, 115, 66]]},
+     {"op": "touch", "type": "touchmove", "target": "body", "changed": [[1, 125, 70]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 125, 70]]},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 125, "y": 70},
+     {"op": "mouse", "type": "click", "target": "a", "x": 125, "y": 70},
+     {"op": "advance", "ms": 499},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 125, "y": 70},
+     {"op": "advance", "ms": 1},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 125, "y": 70},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 125, "y": 70}
+   ]},
+  {"name": "touch-multi-interleaved",
+   "touchable": true,
+   "drags": [{"listen": ["mutate"]}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchstart", "target": "b", "changed": [[2, 120, 70]]},
+     {"op": "touch", "type": "touchmove", "target": "a", "changed": [[1, 112, 61], [2, 125, 72]]},
+     {"op": "touch", "type": "touchmove", "target": "b", "changed": [[2, 126, 74]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 113, 62]]},
+     {"op": "touch", "type": "touchmove", "target": "b", "changed": [[1, 0, 0], [2, 127, 75]]},
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[3, 111, 61], [4, 112, 62]]},
+     {"op": "touch", "type": "touchcancel", "target": "b", "changed": [[2, 127, 75]]},
+     {"op": "advance", "ms": 300},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[3, 111, 61], [4, 112, 62]]},
+     {"op": "advance", "ms": 300},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "advance", "ms": 200},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60}
+   ]},
+  {"name": "touch-unknown-identifiers",
+   "touchable": true,
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchmove", "target": "a", "changed": [[9, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[9, 110, 60]]},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "advance", "ms": 500},
+     {"op": "touch", "type": "touchcancel", "target": "a", "changed": []},
+     {"op": "advance", "ms": 500}
+   ]},
+  {"name": "touch-and-mouse-concurrent",
+   "touchable": true,
+   "drags": [{}, {}], "apply": [["a", 0], ["b", 1]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "touch", "type": "touchmove", "target": "a", "changed": [[1, 112, 61]]},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 121, "y": 72},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 121, "y": 72},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 112, 61]]}
+   ]},
+  {"name": "mouse-second-mousedown",
+   "drags": [{}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousedown", "target": "b", "x": 120, "y": 70},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 122, "y": 73},
+     {"op": "mouse", "type": "mouseup", "target": "b", "x": 122, "y": 73},
+     {"op": "mouse", "type": "mousemove", "target": "b", "x": 123, "y": 74},
+     {"op": "mouse", "type": "click", "target": "b", "x": 123, "y": 74},
+     {"op": "advance", "ms": 0}
+   ]},
+  {"name": "touchable-default-none",
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60}
+   ]},
+  {"name": "touchable-default-ontouchstart",
+   "touch": "element",
+   "drags": [{}], "apply": [["a", 0], ["b", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchstart", "target": "b", "changed": [[2, 120, 70]]}
+   ]},
+  {"name": "touchable-default-navigator",
+   "touch": "navigator",
+   "drags": [{}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 110, 60]]}
+   ]},
+  {"name": "touchable-false",
+   "touch": "element",
+   "drags": [{"touchable": false}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[1, 110, 60]]},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60}
+   ]},
+  {"name": "event-on-during-gesture",
+   "drags": [{"listen": ["eventOn"]}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 62},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 62},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 110, "y": 60}
+   ]},
+  {"name": "drag-on-removed-during-gesture",
+   "drags": [{"listen": ["offGlobal"]}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 111, "y": 62},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 111, "y": 62},
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 115, "y": 66},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 115, "y": 66}
+   ]},
+  {"name": "nested-separate-behaviors",
+   "touchable": true,
+   "drags": [{}, {}], "apply": [["outer", 0], ["inner", 1]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "inner", "x": 160, "y": 80},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 161, "y": 82},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 161, "y": 82},
+     {"op": "mouse", "type": "mousedown", "target": "outer", "x": 152, "y": 75},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 155, "y": 79},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 155, "y": 79},
+     {"op": "touch", "type": "touchstart", "target": "inner", "changed": [[5, 160, 80]]},
+     {"op": "touch", "type": "touchmove", "target": "inner", "changed": [[5, 162, 84]]},
+     {"op": "touch", "type": "touchend", "target": "inner", "changed": [[5, 162, 84]]}
+   ]},
+  {"name": "nested-inner-rejected-by-filter",
+   "drags": [{}, {"filter": "false"}], "apply": [["outer", 0], ["inner", 1]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "inner", "x": 160, "y": 80},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 161, "y": 82},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 161, "y": 82}
+   ]},
+  {"name": "nested-same-behavior",
+   "drags": [{}], "apply": [["outer", 0], ["inner", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "inner", "x": 160, "y": 80},
+     {"op": "mouse", "type": "mousemove", "target": "inner", "x": 161, "y": 82},
+     {"op": "mouse", "type": "mouseup", "target": "inner", "x": 161, "y": 82}
+   ]},
+  {"name": "drag-disable-enable",
+   "drags": [], "apply": [],
+   "steps": [
+     {"op": "disable"},
+     {"op": "event", "type": "dragstart", "target": "a"},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1},
+     {"op": "enable", "noclick": false},
+     {"op": "event", "type": "dragstart", "target": "a"},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1},
+     {"op": "disable"},
+     {"op": "disable"},
+     {"op": "enable", "noclick": true},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1},
+     {"op": "mouse", "type": "click", "target": "b", "x": 1, "y": 1},
+     {"op": "advance", "ms": 0},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1},
+     {"op": "enable", "noclick": false}
+   ]},
+  {"name": "drag-disable-enable-selectstart",
+   "selectstart": true,
+   "drags": [], "apply": [],
+   "steps": [
+     {"op": "disable"},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "event", "type": "dragstart", "target": "a"},
+     {"op": "enable", "noclick": true},
+     {"op": "event", "type": "selectstart", "target": "a"},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1},
+     {"op": "advance", "ms": 0},
+     {"op": "mouse", "type": "click", "target": "a", "x": 1, "y": 1}
+   ]},
+  {"name": "pointer-in-listeners",
+   "touchable": true,
+   "drags": [{"listen": ["pointer"]}], "apply": [["a", 0]],
+   "steps": [
+     {"op": "mouse", "type": "mousedown", "target": "a", "x": 110, "y": 60},
+     {"op": "mouse", "type": "mousemove", "target": "a", "x": 117, "y": 64},
+     {"op": "mouse", "type": "mouseup", "target": "a", "x": 117, "y": 64},
+     {"op": "touch", "type": "touchstart", "target": "a", "changed": [[2, 110, 60]]},
+     {"op": "touch", "type": "touchend", "target": "a", "changed": [[2, 110, 60]]}
+   ]}
+]

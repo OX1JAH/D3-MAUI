@@ -1,0 +1,5166 @@
+[
+ {
+  "name": "x-draw",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 110,
+    "y": 30
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 160,
+    "y": 40
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 160,
+    "y": 40
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 160,
+    "y": 40
+   },
+   {
+    "op": "advance",
+    "ms": 1
+   },
+   {
+    "op": "bsel",
+    "target": "#gx"
+   }
+  ]
+ },
+ {
+  "name": "x-draw-leftwards-clamped",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 200.5,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100.25,
+    "y": 30
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -50,
+    "y": 40
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 5,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 5,
+    "y": 10
+   }
+  ]
+ },
+ {
+  "name": "x-drag-selection",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     50,
+     150
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .selection",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 130,
+    "y": 25
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 700,
+    "y": 25
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -300,
+    "y": 0
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -300,
+    "y": 0
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": -300,
+    "y": 0
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": -300,
+    "y": 0
+   },
+   {
+    "op": "advance",
+    "ms": 5
+   }
+  ]
+ },
+ {
+  "name": "x-handle-e-flip",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     50,
+     150
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .handle--e",
+    "x": 160,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 40,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 500,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 500,
+    "y": 50
+   }
+  ]
+ },
+ {
+  "name": "x-handle-w-flip",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     50,
+     150
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .handle--w",
+    "x": 60,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 20,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 300,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 161,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 160,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 160,
+    "y": 50
+   }
+  ]
+ },
+ {
+  "name": "x-click-clears",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     50,
+     150
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "advance",
+    "ms": 1
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "bsel",
+    "target": "#gx"
+   }
+  ]
+ },
+ {
+  "name": "x-click-empty",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "x-shift-alt-space",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .handle--e",
+    "x": 210,
+    "y": 50,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 80
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 80
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 260,
+    "y": 80
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 280,
+    "y": 80
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 65
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 300,
+    "y": 80
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 300,
+    "y": 80
+   }
+  ]
+ },
+ {
+  "name": "x-meta-on-selection",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .selection",
+    "x": 150,
+    "y": 50,
+    "meta": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 180,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 180,
+    "y": 50
+   }
+  ]
+ },
+ {
+  "name": "x-alt-overlay",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 150,
+    "y": 50,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 180,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 50
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 120,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 120,
+    "y": 50
+   }
+  ]
+ },
+ {
+  "name": "y-draw",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gy .overlay",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 70,
+    "y": 120
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 80,
+    "y": 400
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 80,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "name": "y-handle-n-flip",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gy .handle--n",
+    "x": 50,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 80
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 250
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": -20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 50,
+    "y": -20
+   }
+  ]
+ },
+ {
+  "name": "y-handle-s-center",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gy .handle--s",
+    "x": 50,
+    "y": 200,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 220
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 400
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 150
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 0
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 50,
+    "y": 0
+   }
+  ]
+ },
+ {
+  "name": "y-drag-space",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gy .selection",
+    "x": 50,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 170
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 500
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 50,
+    "y": 500
+   }
+  ]
+ },
+ {
+  "name": "xy-draw",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 300,
+    "y": 250
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 101,
+    "y": 77
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 2000,
+    "y": 2000
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 2000,
+    "y": 2000
+   },
+   {
+    "op": "bsel",
+    "target": "#gxy"
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-nw",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--nw",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-ne",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--ne",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-se",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--se",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-sw",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--sw",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-n",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--n",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-e",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--e",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-s",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--s",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-handle-w",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--w",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 230,
+    "y": 190
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "xy-drag-clamp",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .selection",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 230
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 5000,
+    "y": -5000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -5000,
+    "y": 5000
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": -5000,
+    "y": 5000
+   }
+  ]
+ },
+ {
+  "name": "xy-shift-lock-x",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 100,
+    "y": 100,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 110,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 300
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 210,
+    "y": 310
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 220,
+    "y": 400
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 220,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "name": "xy-shift-lock-y",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .selection",
+    "x": 200,
+    "y": 200,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 260,
+    "y": 210
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 300,
+    "y": 400
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 300,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "name": "xy-shift-handle-n",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--n",
+    "x": 200,
+    "y": 200,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 260,
+    "y": 210
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 16
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 300,
+    "y": 400
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 300,
+    "y": 400
+   }
+  ]
+ },
+ {
+  "name": "xy-alt-center",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--se",
+    "x": 330,
+    "y": 280,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 350,
+    "y": 300
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 500,
+    "y": 500
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 360,
+    "y": 290
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 100
+   }
+  ]
+ },
+ {
+  "name": "xy-space-then-alt",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--nw",
+    "x": 130,
+    "y": 120
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 140
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 170,
+    "y": 150
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 32,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 180,
+    "y": 170
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 190,
+    "y": 175
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 180
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 210,
+    "y": 190
+   },
+   {
+    "op": "key",
+    "type": "keyup",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 210,
+    "y": 190
+   }
+  ]
+ },
+ {
+  "name": "xy-meta-alt",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .selection",
+    "x": 200,
+    "y": 200,
+    "meta": true,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 260
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 250,
+    "y": 260
+   }
+  ]
+ },
+ {
+  "name": "xy-keymodifiers-false",
+  "brushes": [
+   {
+    "kind": "xy",
+    "keyModifiers": false
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .selection",
+    "x": 200,
+    "y": 200,
+    "meta": true,
+    "alt": true,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 260
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 32
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "body",
+    "keyCode": 18
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 260,
+    "y": 270
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 260,
+    "y": 270
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--e",
+    "x": 200,
+    "y": 200,
+    "alt": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 250,
+    "y": 200
+   }
+  ]
+ },
+ {
+  "name": "xy-pointer",
+  "brushes": [
+   {
+    "kind": "xy",
+    "listen": [
+     "pointer",
+     "pointerThis"
+    ]
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 110,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 110,
+    "y": 150
+   }
+  ]
+ },
+ {
+  "name": "filter-default",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20,
+    "ctrl": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20,
+    "button": 2
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20,
+    "button": 1
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "filter-false",
+  "brushes": [
+   {
+    "kind": "x",
+    "filter": "false"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "filter-true",
+  "brushes": [
+   {
+    "kind": "x",
+    "filter": "true"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20,
+    "ctrl": true,
+    "button": 2
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "filter-custom",
+  "brushes": [
+   {
+    "kind": "xy",
+    "filter": "noShift"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 60,
+    "y": 60,
+    "shift": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 60,
+    "y": 60,
+    "ctrl": true
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 100
+   }
+  ]
+ },
+ {
+  "name": "extent-constant",
+  "brushes": [
+   {
+    "kind": "xy",
+    "extent": [
+     [
+      10,
+      20
+     ],
+     [
+      200,
+      150
+     ]
+    ]
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -1000,
+    "y": -1000
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": -1000,
+    "y": -1000
+   }
+  ]
+ },
+ {
+  "name": "extent-function",
+  "brushes": [
+   {
+    "kind": "x",
+    "extent": "fn:byIndex"
+   }
+  ],
+  "apply": [
+   [
+    "#gm1, #gm2",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gm2 .overlay",
+    "x": 100,
+    "y": 300
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 500,
+    "y": 300
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 500,
+    "y": 300
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gm1 .overlay",
+    "x": 20,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -50,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": -50,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "extent-thirds",
+  "brushes": [
+   {
+    "kind": "xy",
+    "extent": "fn:third"
+   }
+  ],
+  "apply": [
+   [
+    "#gv2",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gv2 .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 70
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 300
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 200,
+    "y": 300
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gv2",
+    "value": [
+     [
+      0.1,
+      0.2
+     ],
+     [
+      0.3,
+      0.7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "extent-change-recall",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      350,
+      280
+     ]
+    ]
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gxy"
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--se",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 250
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 250,
+    "y": 250
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": null
+   },
+   {
+    "op": "attr",
+    "target": "#svg",
+    "name": "width",
+    "value": "123.5"
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gxy"
+   }
+  ]
+ },
+ {
+  "name": "extent-default-viewbox",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gv",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gv .overlay",
+    "x": 50,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 80,
+    "y": 90
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 1000,
+    "y": 1000
+   },
+   {
+    "op": "attr",
+    "target": "#svg2",
+    "name": "viewBox",
+    "value": "-5 -5 50 60"
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gv"
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gv .handle--nw",
+    "x": 0,
+    "y": 0
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": -100,
+    "y": -100
+   }
+  ]
+ },
+ {
+  "name": "handle-size",
+  "brushes": [
+   {
+    "kind": "xy",
+    "handleSize": 10
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "handleSize",
+    "brush": 0,
+    "value": 2.5
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      51,
+      41
+     ],
+     [
+      149,
+      119
+     ]
+    ]
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gxy"
+   }
+  ]
+ },
+ {
+  "name": "recall-other-dimension",
+  "brushes": [
+   {
+    "kind": "x"
+   },
+   {
+    "kind": "y"
+   },
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "call",
+    "brush": 1,
+    "target": "#gxy"
+   },
+   {
+    "op": "bsel",
+    "target": "#gxy"
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gxy",
+    "value": [
+     10,
+     20
+    ]
+   },
+   {
+    "op": "call",
+    "brush": 2,
+    "target": "#gxy"
+   },
+   {
+    "op": "bsel",
+    "target": "#gxy"
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .handle--sw",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 110,
+    "y": 120
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 110,
+    "y": 120
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gxy"
+   },
+   {
+    "op": "bsel",
+    "target": "#gxy"
+   }
+  ]
+ },
+ {
+  "name": "move-selection",
+  "brushes": [
+   {
+    "kind": "x"
+   },
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ],
+   [
+    "#gm1, #gm2",
+    1
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     10,
+     50
+    ],
+    "event": "custom"
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     80,
+     20
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     5
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": "fn:x"
+   },
+   {
+    "op": "clear",
+    "brush": 0,
+    "target": "#gx",
+    "event": "custom"
+   },
+   {
+    "op": "bsel",
+    "target": "#gx"
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gm1, #gm2",
+    "value": "fn:xy"
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gm1, #gm2",
+    "value": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gm1",
+    "value": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gm1",
+    "value": "fn:nul"
+   },
+   {
+    "op": "clear",
+    "brush": 1,
+    "target": "#gm2"
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     1,
+     2
+    ]
+   },
+   {
+    "op": "bsel",
+    "target": "#gm1"
+   },
+   {
+    "op": "bsel",
+    "target": "#svg"
+   },
+   {
+    "op": "bsel",
+    "target": "#div"
+   }
+  ]
+ },
+ {
+  "name": "move-in-brush-listener",
+  "brushes": [
+   {
+    "kind": "xy",
+    "listen": [
+     "moveInBrush"
+    ],
+    "moveValue": [
+     [
+      5,
+      6
+     ],
+     [
+      70,
+      80
+     ]
+    ]
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 160,
+    "y": 170
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 160,
+    "y": 170
+   }
+  ]
+ },
+ {
+  "name": "move-in-start-listener",
+  "brushes": [
+   {
+    "kind": "x",
+    "listen": [
+     "moveInStart"
+    ],
+    "moveValue": [
+     30,
+     30
+    ]
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 100
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 100
+   }
+  ]
+ },
+ {
+  "name": "transition-x-linear",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     10,
+     50
+    ]
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     210
+    ],
+    "duration": 100,
+    "linear": true
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "bsel",
+    "target": "#gx"
+   }
+  ]
+ },
+ {
+  "name": "transition-xy-cubic",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      10,
+      20
+     ],
+     [
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      100,
+      110
+     ],
+     [
+      123.4,
+      155.5
+     ]
+    ],
+    "duration": 70
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   },
+   {
+    "op": "advance",
+    "ms": 10
+   }
+  ]
+ },
+ {
+  "name": "transition-from-null",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     100,
+     200
+    ],
+    "duration": 50
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 100
+   }
+  ]
+ },
+ {
+  "name": "transition-to-null",
+  "brushes": [
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gy",
+    "value": [
+     100,
+     200
+    ]
+   },
+   {
+    "op": "tclear",
+    "brush": 0,
+    "target": "#gy",
+    "duration": 50
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 100
+   }
+  ]
+ },
+ {
+  "name": "transition-function-multi",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gm1, #gm2",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gm1, #gm2",
+    "value": [
+     [
+      0,
+      0
+     ],
+     [
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gm1, #gm2",
+    "value": "fn:xy",
+    "duration": 40,
+    "linear": true
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   }
+  ]
+ },
+ {
+  "name": "transition-interrupted-by-gesture",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     10,
+     50
+    ]
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     210
+    ],
+    "duration": 100
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 300,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 320,
+    "y": 20
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 320,
+    "y": 20
+   },
+   {
+    "op": "advance",
+    "ms": 100
+   }
+  ]
+ },
+ {
+  "name": "transition-cancelled-by-move",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     10,
+     50
+    ]
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     210
+    ],
+    "duration": 100,
+    "delay": 50
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     1,
+     2
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 100
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     100,
+     210
+    ],
+    "duration": 100
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "interrupt",
+    "target": "#gx"
+   },
+   {
+    "op": "advance",
+    "ms": 100
+   }
+  ]
+ },
+ {
+  "name": "transition-during-gesture",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     10,
+     50
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .handle--e",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "tmove",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     200,
+     300
+    ],
+    "duration": 34,
+    "linear": true
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 110,
+    "y": 20
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "advance",
+    "ms": 17
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 120,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 120,
+    "y": 20
+   }
+  ]
+ },
+ {
+  "name": "two-brushes",
+  "brushes": [
+   {
+    "kind": "x"
+   },
+   {
+    "kind": "y"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ],
+   [
+    "#gy",
+    1
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 100,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gy .overlay",
+    "x": 50,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 150,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 150,
+    "y": 150
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 1,
+    "y": 1
+   },
+   {
+    "op": "advance",
+    "ms": 1
+   },
+   {
+    "op": "bsel",
+    "target": "#gx"
+   },
+   {
+    "op": "bsel",
+    "target": "#gy"
+   }
+  ]
+ },
+ {
+  "name": "one-brush-two-nodes",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gm1, #gm2",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gm1 .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 50,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 50,
+    "y": 50
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gm2 .overlay",
+    "x": 10,
+    "y": 250
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 60,
+    "y": 260
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 60,
+    "y": 260
+   },
+   {
+    "op": "bsel",
+    "target": "#gm1"
+   },
+   {
+    "op": "bsel",
+    "target": "#gm2"
+   }
+  ]
+ },
+ {
+  "name": "touch-single",
+  "brushes": [
+   {
+    "kind": "x",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      100,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      100,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      140,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      140,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      140,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "advance",
+    "ms": 499
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "advance",
+    "ms": 1
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 30,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 30,
+    "y": 10
+   }
+  ]
+ },
+ {
+  "name": "touch-two-fingers-x",
+  "brushes": [
+   {
+    "kind": "x",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      50,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      50,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      50,
+      20
+     ],
+     [
+      2,
+      250,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      2,
+      250,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      2,
+      250,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      50,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      2,
+      260,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      2,
+      260,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      2,
+      260,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 600
+   }
+  ]
+ },
+ {
+  "name": "touch-two-fingers-y",
+  "brushes": [
+   {
+    "kind": "y",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gy .overlay",
+    "touches": [
+     [
+      7,
+      60,
+      200
+     ],
+     [
+      8,
+      160,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      7,
+      60,
+      200
+     ],
+     [
+      8,
+      160,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gy .overlay",
+    "touches": [],
+    "changed": [
+     [
+      7,
+      60,
+      200
+     ],
+     [
+      8,
+      160,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 600
+   }
+  ]
+ },
+ {
+  "name": "touch-two-fingers-x-end-at-once",
+  "brushes": [
+   {
+    "kind": "x",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ],
+     [
+      2,
+      160,
+      30
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 600
+   }
+  ]
+ },
+ {
+  "name": "touch-two-fingers-xy",
+  "brushes": [
+   {
+    "kind": "xy",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      300,
+      300
+     ],
+     [
+      2,
+      100,
+      120
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      300,
+      300
+     ],
+     [
+      2,
+      100,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      50,
+      60
+     ],
+     [
+      2,
+      100,
+      120
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      50,
+      60
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchcancel",
+    "target": "#gxy .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      50,
+      60
+     ],
+     [
+      2,
+      100,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 600
+   }
+  ]
+ },
+ {
+  "name": "touch-second-start",
+  "brushes": [
+   {
+    "kind": "xy",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      100,
+      100
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      150,
+      150
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      150,
+      150
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gxy .selection",
+    "touches": [
+     [
+      1,
+      150,
+      150
+     ],
+     [
+      2,
+      200,
+      200
+     ]
+    ],
+    "changed": [
+     [
+      2,
+      200,
+      200
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gxy .selection",
+    "touches": [
+     [
+      1,
+      150,
+      150
+     ],
+     [
+      2,
+      220,
+      230
+     ]
+    ],
+    "changed": [
+     [
+      2,
+      220,
+      230
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gxy .selection",
+    "touches": [
+     [
+      2,
+      220,
+      230
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      150,
+      150
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gxy .selection",
+    "touches": [],
+    "changed": [
+     [
+      2,
+      220,
+      230
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 250
+   },
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      3,
+      10,
+      10
+     ]
+    ],
+    "changed": [
+     [
+      3,
+      10,
+      10
+     ]
+    ],
+    "shift": true,
+    "alt": true
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      3,
+      40,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      3,
+      40,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gxy .overlay",
+    "touches": [],
+    "changed": [
+     [
+      3,
+      40,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 250
+   },
+   {
+    "op": "advance",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "name": "touch-without-gesture",
+  "brushes": [
+   {
+    "kind": "x",
+    "touchable": true
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   }
+  ]
+ },
+ {
+  "name": "touch-not-touchable",
+  "brushes": [
+   {
+    "kind": "x",
+    "touchable": false
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "touch-default-navigator",
+  "touch": "navigator",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gx .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 500
+   }
+  ]
+ },
+ {
+  "name": "touch-default-element",
+  "touch": "element",
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy, #gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      70
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      70
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchmove",
+    "target": "#gxy .overlay",
+    "touches": [
+     [
+      1,
+      90,
+      100
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      90,
+      100
+     ]
+    ]
+   },
+   {
+    "op": "touch",
+    "type": "touchend",
+    "target": "#gxy .overlay",
+    "touches": [],
+    "changed": [
+     [
+      1,
+      90,
+      100
+     ]
+    ]
+   },
+   {
+    "op": "advance",
+    "ms": 500
+   }
+  ]
+ },
+ {
+  "name": "touch-default-none",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "touch",
+    "type": "touchstart",
+    "target": "#gx .overlay",
+    "touches": [
+     [
+      1,
+      60,
+      20
+     ]
+    ],
+    "changed": [
+     [
+      1,
+      60,
+      20
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "mousedown-on-group",
+  "brushes": [
+   {
+    "kind": "x"
+   },
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ],
+   [
+    "#gxy",
+    1
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gxy",
+    "value": [
+     [
+      50,
+      40
+     ],
+     [
+      150,
+      120
+     ]
+    ]
+   },
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy",
+    "x": 200,
+    "y": 200
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 250,
+    "y": 250
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 250,
+    "y": 250
+   }
+  ]
+ },
+ {
+  "name": "mousedown-on-handle-without-selection",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .handle--e",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 10,
+    "y": 10
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gx",
+    "value": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "name": "errors",
+  "brushes": [
+   {
+    "kind": "xy"
+   },
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": []
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": null
+   },
+   {
+    "op": "extent",
+    "brush": 0,
+    "value": [
+     [
+      0
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "op": "call",
+    "brush": 0,
+    "target": "#gxy"
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gxy",
+    "value": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 1,
+    "target": "#gx",
+    "value": [
+     1,
+     2
+    ]
+   },
+   {
+    "op": "move",
+    "brush": 0,
+    "target": "#gm1",
+    "value": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "selectstart-path",
+  "selectstart": true,
+  "brushes": [
+   {
+    "kind": "xy"
+   }
+  ],
+  "apply": [
+   [
+    "#gxy",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gxy .overlay",
+    "x": 100,
+    "y": 100
+   },
+   {
+    "op": "event",
+    "type": "selectstart",
+    "target": "#gxy"
+   },
+   {
+    "op": "event",
+    "type": "dragstart",
+    "target": "#gxy"
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "body",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "body",
+    "x": 120,
+    "y": 120
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 1,
+    "y": 1
+   },
+   {
+    "op": "advance",
+    "ms": 1
+   }
+  ]
+ },
+ {
+  "name": "mouse-on-window",
+  "brushes": [
+   {
+    "kind": "x"
+   }
+  ],
+  "apply": [
+   [
+    "#gx",
+    0
+   ]
+  ],
+  "steps": [
+   {
+    "op": "mouse",
+    "type": "mousedown",
+    "target": "#gx .overlay",
+    "x": 60,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "window",
+    "x": 80,
+    "y": 20
+   },
+   {
+    "op": "key",
+    "type": "keydown",
+    "target": "window",
+    "keyCode": 32
+   },
+   {
+    "op": "mouse",
+    "type": "mousemove",
+    "target": "window",
+    "x": 90,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "mouseup",
+    "target": "window",
+    "x": 90,
+    "y": 20
+   },
+   {
+    "op": "mouse",
+    "type": "click",
+    "target": "body",
+    "x": 90,
+    "y": 20
+   }
+  ]
+ }
+]

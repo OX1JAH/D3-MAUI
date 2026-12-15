@@ -1,0 +1,3105 @@
+[
+ {
+  "path": "/data.csv",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/csv",
+  "body": "YSxiCjEsMgozLDQK",
+  "text": {
+   "ok": true,
+   "value": "a,b\n1,2\n3,4\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"a,b\n1,2\n3,4\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": "1",
+      "b": "2"
+     },
+     {
+      "a": "3",
+      "b": "4"
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a,b": "1,2"
+     },
+     {
+      "a,b": "3,4"
+     }
+    ],
+    "columns": [
+     "a,b"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a,b": "1,2"
+     },
+     {
+      "a,b": "3,4"
+     }
+    ],
+    "columns": [
+     "a,b"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": 1,
+      "b": 2
+     },
+     {
+      "a": 3,
+      "b": 4
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 12,
+    "type": "text/csv"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "YSxiCjEsMgozLDQK"
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>a,b\n1,2\n3,4\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/bom.csv",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/csv; charset=utf-8",
+  "body": "77u/YSxiDQoxLDINCg==",
+  "text": {
+   "ok": true,
+   "value": "a,b\r\n1,2\r\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"a,b\r\n1,2\r\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": "1",
+      "b": "2"
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a,b": "1,2"
+     }
+    ],
+    "columns": [
+     "a,b"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a,b": "1,2"
+     }
+    ],
+    "columns": [
+     "a,b"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": 1,
+      "b": 2
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 13,
+    "type": "text/csv;charset=utf-8"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "77u/YSxiDQoxLDINCg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">3:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">3:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>a,b\n1,2\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/quoted.csv",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/csv",
+  "body": "bmFtZSwidmFsdWUsIHdpdGggY29tbWEiCiJ4ICIieSIiIiwKLDMK",
+  "text": {
+   "ok": true,
+   "value": "name,\"value, with comma\"\n\"x \"\"y\"\"\",\n,3\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"name,\"value\"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "name": "x \"y\"",
+      "value, with comma": ""
+     },
+     {
+      "name": "",
+      "value, with comma": "3"
+     }
+    ],
+    "columns": [
+     "name",
+     "value, with comma"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "name,\"value, with comma\"": "x \"y\""
+     },
+     {
+      "name,\"value, with comma\"": ",3"
+     }
+    ],
+    "columns": [
+     "name,\"value, with comma\""
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "name,\"value, with comma\"": "x \"y\""
+     },
+     {
+      "name,\"value, with comma\"": ",3"
+     }
+    ],
+    "columns": [
+     "name,\"value, with comma\""
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "name": "x \"y\"",
+      "value, with comma": null
+     },
+     {
+      "name": null,
+      "value, with comma": 3
+     }
+    ],
+    "columns": [
+     "name",
+     "value, with comma"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 39,
+    "type": "text/csv"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "bmFtZSwidmFsdWUsIHdpdGggY29tbWEiCiJ4ICIieSIiIiwKLDMK"
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>name,\"value, with comma\"\n\"x \"\"y\"\"\",\n,3\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/data.tsv",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/tab-separated-values",
+  "body": "YQliCjEJMgoJCg==",
+  "text": {
+   "ok": true,
+   "value": "a\tb\n1\t2\n\t\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"a\tb\n1\t2\n\t\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a\tb": "1\t2"
+     },
+     {
+      "a\tb": "\t"
+     }
+    ],
+    "columns": [
+     "a\tb"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": "1",
+      "b": "2"
+     },
+     {
+      "a": "",
+      "b": ""
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a\tb": "1\t2"
+     },
+     {
+      "a\tb": "\t"
+     }
+    ],
+    "columns": [
+     "a\tb"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a\tb": "1\t2"
+     },
+     {
+      "a\tb": null
+     }
+    ],
+    "columns": [
+     "a\tb"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 10,
+    "type": "text/tab-separated-values"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "YQliCjEJMgoJCg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>a\tb\n1\t2\n\t\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/semi.txt",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/plain",
+  "body": "YTtiCjE7Mgpmb287Cg==",
+  "text": {
+   "ok": true,
+   "value": "a;b\n1;2\nfoo;\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"a;b\n1;2\nfoo;\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a;b": "1;2"
+     },
+     {
+      "a;b": "foo;"
+     }
+    ],
+    "columns": [
+     "a;b"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a;b": "1;2"
+     },
+     {
+      "a;b": "foo;"
+     }
+    ],
+    "columns": [
+     "a;b"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a": "1",
+      "b": "2"
+     },
+     {
+      "a": "foo",
+      "b": ""
+     }
+    ],
+    "columns": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "a;b": "1;2"
+     },
+     {
+      "a;b": "foo;"
+     }
+    ],
+    "columns": [
+     "a;b"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 13,
+    "type": "text/plain"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "YTtiCjE7Mgpmb287Cg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">4:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>a;b\n1;2\nfoo;\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/pipe.txt",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/plain",
+  "body": "eHx5CjF8MjAxOC0wMS0wMQo=",
+  "text": {
+   "ok": true,
+   "value": "x|y\n1|2018-01-01\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'x', \"x|y\n1|2018-01-01\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "x|y": "1|2018-01-01"
+     }
+    ],
+    "columns": [
+     "x|y"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "x|y": "1|2018-01-01"
+     }
+    ],
+    "columns": [
+     "x|y"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "x|y": "1|2018-01-01"
+     }
+    ],
+    "columns": [
+     "x|y"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "x|y": "1|2018-01-01"
+     }
+    ],
+    "columns": [
+     "x|y"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 17,
+    "type": "text/plain"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "eHx5CjF8MjAxOC0wMS0wMQo="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">3:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">3:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>x|y\n1|2018-01-01\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/data.json",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/json",
+  "body": "eyJhIjpbMSwyLjUsIngiLG51bGwsdHJ1ZSx7InoiOjFlM31dLCJiIjp7ImMiOiJcdTAwZTlcbiJ9LCJkIjpbXX0=",
+  "text": {
+   "ok": true,
+   "value": "{\"a\":[1,2.5,\"x\",null,true,{\"z\":1e3}],\"b\":{\"c\":\"\\u00e9\\n\"},\"d\":[]}"
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "json": "{\"a\":[1,2.5,\"x\",null,true,{\"z\":1000}],\"b\":{\"c\":\"é\\n\"},\"d\":[]}"
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"a\":[1",
+     "2.5",
+     "x",
+     "null",
+     "true",
+     "{\"z\":1e3}]",
+     "b",
+     "{\"c\":\"\\u00e9\\n\"}",
+     "d",
+     "[]}"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"a\":[1,2.5,\"x\",null,true,{\"z\":1e3}],\"b\":{\"c\":\"\\u00e9\\n\"},\"d\":[]}"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"a\":[1,2.5,\"x\",null,true,{\"z\":1e3}],\"b\":{\"c\":\"\\u00e9\\n\"},\"d\":[]}"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"a\":[1",
+     "2.5",
+     "x",
+     "null",
+     "true",
+     "{\"z\":1e3}]",
+     "b",
+     "{\"c\":\"\\u00e9\\n\"}",
+     "d",
+     "[]}"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 65,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "eyJhIjpbMSwyLjUsIngiLG51bGwsdHJ1ZSx7InoiOjFlM31dLCJiIjp7ImMiOiJcdTAwZTlcbiJ9LCJkIjpbXX0="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:65: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:65: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>{\"a\":[1,2.5,\"x\",null,true,{\"z\":1e3}],\"b\":{\"c\":\"\\u00e9\\n\"},\"d\":[]}</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/bom.json",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/json",
+  "body": "77u/WzEsMl0=",
+  "text": {
+   "ok": true,
+   "value": "[1,2]"
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "json": "[1,2]"
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "[1",
+     "2]"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "[1,2]"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "[1,2]"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "[1",
+     "2]"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 8,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "77u/WzEsMl0="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:5: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:5: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>[1,2]</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/null.json",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/json",
+  "body": "bnVsbA==",
+  "text": {
+   "ok": true,
+   "value": "null"
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "json": "null"
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "null"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "null"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "null"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "null"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 4,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "bnVsbA=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>null</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/string.json",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/json",
+  "body": "ImhlbGxvIg==",
+  "text": {
+   "ok": true,
+   "value": "\"hello\""
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "json": "\"hello\""
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "hello"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "hello"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "hello"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "hello"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 7,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "ImhlbGxvIg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:7: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:7: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>\"hello\"</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/invalid.json",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/json",
+  "body": "e2JhZA==",
+  "text": {
+   "ok": true,
+   "value": "{bad"
+  },
+  "json": {
+   "ok": false,
+   "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{bad"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{bad"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{bad"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{bad"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 4,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "e2JhZA=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>{bad</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/empty204",
+  "status": 204,
+  "statusText": "No Content",
+  "type": null,
+  "body": null,
+  "text": {
+   "ok": true,
+   "value": ""
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "undefined": true
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 0,
+    "type": ""
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": ""
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:0: document must contain a root element.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:0: document must contain a root element.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/reset205",
+  "status": 205,
+  "statusText": "Reset Content",
+  "type": null,
+  "body": null,
+  "text": {
+   "ok": true,
+   "value": ""
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "undefined": true
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": []
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 0,
+    "type": ""
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": ""
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:0: document must contain a root element.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:0: document must contain a root element.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/created201.json",
+  "status": 201,
+  "statusText": "Created",
+  "type": "application/json",
+  "body": "eyJpZCI6N30=",
+  "text": {
+   "ok": true,
+   "value": "{\"id\":7}"
+  },
+  "json": {
+   "ok": true,
+   "value": {
+    "json": "{\"id\":7}"
+   }
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"id\":7}"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"id\":7}"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"id\":7}"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "{\"id\":7}"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 8,
+    "type": "application/json"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "eyJpZCI6N30="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:8: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:8: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>{\"id\":7}</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/missing",
+  "status": 404,
+  "statusText": "Not Found",
+  "type": "text/html",
+  "body": "PGgxPk5vdCBGb3VuZDwvaDE+",
+  "text": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "json": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "csv": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "tsv": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "dsv": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "csvAutoType": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "blob": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "buffer": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "xml": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "svg": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  },
+  "html": {
+   "ok": false,
+   "error": "404 Not Found",
+   "name": "Error"
+  }
+ },
+ {
+  "path": "/teapot",
+  "status": 418,
+  "statusText": "I'm a teapot",
+  "type": "text/plain",
+  "body": "c2hvcnQgYW5kIHN0b3V0",
+  "text": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "json": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "csv": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "tsv": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "dsv": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "csvAutoType": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "blob": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "buffer": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "xml": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "svg": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  },
+  "html": {
+   "ok": false,
+   "error": "418 I'm a teapot",
+   "name": "Error"
+  }
+ },
+ {
+  "path": "/error500",
+  "status": 500,
+  "statusText": "Internal Server Error",
+  "type": "text/plain",
+  "body": "Ym9vbQ==",
+  "text": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "json": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "csv": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "tsv": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "dsv": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "csvAutoType": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "blob": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "buffer": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "xml": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "svg": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  },
+  "html": {
+   "ok": false,
+   "error": "500 Internal Server Error",
+   "name": "Error"
+  }
+ },
+ {
+  "path": "/nostatustext",
+  "status": 503,
+  "statusText": "",
+  "type": null,
+  "body": "",
+  "text": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "json": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "csv": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "tsv": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "dsv": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "csvAutoType": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "blob": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "buffer": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "xml": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "svg": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  },
+  "html": {
+   "ok": false,
+   "error": "503 ",
+   "name": "Error"
+  }
+ },
+ {
+  "path": "/redirect-like",
+  "status": 302,
+  "statusText": "Found",
+  "type": null,
+  "body": "",
+  "text": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "json": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "csv": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "tsv": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "dsv": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "csvAutoType": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "blob": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "buffer": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "xml": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "svg": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  },
+  "html": {
+   "ok": false,
+   "error": "302 Found",
+   "name": "Error"
+  }
+ },
+ {
+  "path": "/doc.xml",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/xml",
+  "body": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSB0b3AgLS0+Cjxyb290IHhtbG5zOng9InVybjp4IiBhPSIxJmFtcDsyIj4KICA8eDppdGVtIHg6az0idiI+dCAmYW1wOyB1ICZsdDsgJiMyMzM7PC94Oml0ZW0+CiAgPGVtcHR5Lz4KICA8IS0tIGlubmVyIC0tPgogIDxuIHhtbG5zPSJ1cm46ZGVmYXVsdCI+PG0gYXR0cj0iJnF1b3Q7cSZxdW90OyIvPjwvbj4KPC9yb290Pgo=",
+  "text": {
+   "ok": true,
+   "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- top -->\n<root xmlns:x=\"urn:x\" a=\"1&amp;2\">\n  <x:item x:k=\"v\">t &amp; u &lt; &#233;</x:item>\n  <empty/>\n  <!-- inner -->\n  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>\n</root>\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<!-- top -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<root xmlns:x=\"urn:x\" a=\"1&amp;2\">"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <x:item x:k=\"v\">t &amp; u &lt; &#233;</x:item>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <empty/>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <!-- inner -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "</root>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<!-- top -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<root xmlns:x=\"urn:x\" a=\"1&amp;2\">"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <x:item x:k=\"v\">t &amp; u &lt; &#233;</x:item>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <empty/>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <!-- inner -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "</root>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<!-- top -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<root xmlns:x=\"urn:x\" a=\"1&amp"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <x:item x:k=\"v\">t &amp"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <empty/>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <!-- inner -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <n xmlns=\"urn:default\"><m attr=\"&quot"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<!-- top -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "<root xmlns:x=\"urn:x\" a=\"1&amp;2\">"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <x:item x:k=\"v\">t &amp; u &lt; &#233;</x:item>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <empty/>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <!-- inner -->"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>"
+     },
+     {
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>": "</root>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 227,
+    "type": "application/xml"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCEtLSB0b3AgLS0+Cjxyb290IHhtbG5zOng9InVybjp4IiBhPSIxJmFtcDsyIj4KICA8eDppdGVtIHg6az0idiI+dCAmYW1wOyB1ICZsdDsgJiMyMzM7PC94Oml0ZW0+CiAgPGVtcHR5Lz4KICA8IS0tIGlubmVyIC0tPgogIDxuIHhtbG5zPSJ1cm46ZGVmYXVsdCI+PG0gYXR0cj0iJnF1b3Q7cSZxdW90OyIvPjwvbj4KPC9yb290Pgo="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<!-- top --><root xmlns:x=\"urn:x\" a=\"1&amp;2\">\n  <x:item x:k=\"v\">t &amp; u &lt; é</x:item>\n  <empty/>\n  <!-- inner -->\n  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>\n</root>",
+    "root": "root",
+    "rootNs": null
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<!-- top --><root xmlns:x=\"urn:x\" a=\"1&amp;2\">\n  <x:item x:k=\"v\">t &amp; u &lt; é</x:item>\n  <empty/>\n  <!-- inner -->\n  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"/></n>\n</root>",
+    "root": "root",
+    "rootNs": null
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body><root xmlns:x=\"urn:x\" a=\"1&amp;2\">\n  <x:item x:k=\"v\">t &amp; u &lt; é</x:item>\n  <empty>\n  <!-- inner -->\n  <n xmlns=\"urn:default\"><m attr=\"&quot;q&quot;\"></m></n>\n</empty></root>\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/entity.xml",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/xml",
+  "body": "PCFET0NUWVBFIHIgWzwhRU5USVRZIGUgImV4cGFuZGVkIj5dPjxyPiZlOzwvcj4=",
+  "text": {
+   "ok": true,
+   "value": "<!DOCTYPE r [<!ENTITY e \"expanded\">]><r>&e;</r>"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE r [<!ENTITY e \"expanded\">]><r>&e;</r>"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE r [<!ENTITY e \"expanded\">]><r>&e;</r>"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE r [<!ENTITY e \"expanded\">]><r>&e",
+     "</r>"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE r [<!ENTITY e \"expanded\">]><r>&e;</r>"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 47,
+    "type": "application/xml"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PCFET0NUWVBFIHIgWzwhRU5USVRZIGUgImV4cGFuZGVkIj5dPjxyPiZlOzwvcj4="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<!DOCTYPE r><r>expanded</r>",
+    "root": "r",
+    "rootNs": null
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<!DOCTYPE r><r>expanded</r>",
+    "root": "r",
+    "rootNs": null
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": "r",
+    "html": "<html><head></head><body>]&gt;<r>&amp;e;</r></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/image.svg",
+  "status": 200,
+  "statusText": "OK",
+  "type": "image/svg+xml",
+  "body": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAxMCAyMCI+CjxkZWZzPjxnIGlkPSJhIj48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiBmaWxsPSJyZWQiLz48L2c+PC9kZWZzPgo8dXNlIHhsaW5rOmhyZWY9IiNhIiB4PSIzIi8+Cjx0ZXh0IHg9IjEiPmEmbHQ7YjwvdGV4dD4KPC9zdmc+",
+  "text": {
+   "ok": true,
+   "value": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">\n<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>\n<use xlink:href=\"#a\" x=\"3\"/>\n<text x=\"1\">a&lt;b</text>\n</svg>"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<svg xmlns\"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<use xlink:href=\"#a\" x=\"3\"/>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<text x=\"1\">a&lt;b</text>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "</svg>"
+     }
+    ],
+    "columns": [
+     "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<use xlink:href=\"#a\" x=\"3\"/>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<text x=\"1\">a&lt;b</text>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "</svg>"
+     }
+    ],
+    "columns": [
+     "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<use xlink:href=\"#a\" x=\"3\"/>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<text x=\"1\">a&lt"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "</svg>"
+     }
+    ],
+    "columns": [
+     "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<use xlink:href=\"#a\" x=\"3\"/>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "<text x=\"1\">a&lt;b</text>"
+     },
+     {
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">": "</svg>"
+     }
+    ],
+    "columns": [
+     "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 255,
+    "type": "image/svg+xml"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAxMCAyMCI+CjxkZWZzPjxnIGlkPSJhIj48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiBmaWxsPSJyZWQiLz48L2c+PC9kZWZzPgo8dXNlIHhsaW5rOmhyZWY9IiNhIiB4PSIzIi8+Cjx0ZXh0IHg9IjEiPmEmbHQ7YjwvdGV4dD4KPC9zdmc+"
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">\n<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>\n<use xlink:href=\"#a\" x=\"3\"/>\n<text x=\"1\">a&lt;b</text>\n</svg>",
+    "root": "svg",
+    "rootNs": "http://www.w3.org/2000/svg"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">\n<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"/></g></defs>\n<use xlink:href=\"#a\" x=\"3\"/>\n<text x=\"1\">a&lt;b</text>\n</svg>",
+    "root": "svg",
+    "rootNs": "http://www.w3.org/2000/svg"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"10\" height=\"20\" viewBox=\"0 0 10 20\">\n<defs><g id=\"a\"><rect width=\"1\" height=\"2\" fill=\"red\"></rect></g></defs>\n<use xlink:href=\"#a\" x=\"3\"></use>\n<text x=\"1\">a&lt;b</text>\n</svg></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/doctype.svg",
+  "status": 200,
+  "statusText": "OK",
+  "type": "image/svg+xml",
+  "body": "PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSByPSI1Ii8+PC9zdmc+Cg==",
+  "text": {
+   "ok": true,
+   "value": "<?xml version=\"1.0\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+     },
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" standalone=\"no\"?>"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+     },
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" standalone=\"no\"?>"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+     },
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" standalone=\"no\"?>"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">"
+     },
+     {
+      "<?xml version=\"1.0\" standalone=\"no\"?>": "<svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>"
+     }
+    ],
+    "columns": [
+     "<?xml version=\"1.0\" standalone=\"no\"?>"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 199,
+    "type": "image/svg+xml"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSByPSI1Ii8+PC9zdmc+Cg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\"><svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>",
+    "root": "svg",
+    "rootNs": "http://www.w3.org/2000/svg"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\"><svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"/></svg>",
+    "root": "svg",
+    "rootNs": "http://www.w3.org/2000/svg"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": "svg",
+    "html": "<html><head></head><body><svg xmlns=\"http://www.w3.org/2000/svg\"><circle r=\"5\"></circle></svg>\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/page.html",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/html",
+  "body": "PCFET0NUWVBFIGh0bWw+PHRpdGxlPlQ8L3RpdGxlPjxwIGNsYXNzPXg+SGkgPGI+dGhlcmU8L2I+PHVsPjxsaT4xPGxpPjI8L3VsPjxzdmcgdmlld2JveD0iMCAwIDEgMSI+PGNpcmNsZSByPTE+PC9zdmc+",
+  "text": {
+   "ok": true,
+   "value": "<!DOCTYPE html><title>T</title><p class=x>Hi <b>there</b><ul><li>1<li>2</ul><svg viewbox=\"0 0 1 1\"><circle r=1></svg>"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE html><title>T</title><p class=x>Hi <b>there</b><ul><li>1<li>2</ul><svg viewbox=\"0 0 1 1\"><circle r=1></svg>"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE html><title>T</title><p class=x>Hi <b>there</b><ul><li>1<li>2</ul><svg viewbox=\"0 0 1 1\"><circle r=1></svg>"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE html><title>T</title><p class=x>Hi <b>there</b><ul><li>1<li>2</ul><svg viewbox=\"0 0 1 1\"><circle r=1></svg>"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<!DOCTYPE html><title>T</title><p class=x>Hi <b>there</b><ul><li>1<li>2</ul><svg viewbox=\"0 0 1 1\"><circle r=1></svg>"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 117,
+    "type": "text/html"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PCFET0NUWVBFIGh0bWw+PHRpdGxlPlQ8L3RpdGxlPjxwIGNsYXNzPXg+SGkgPGI+dGhlcmU8L2I+PHVsPjxsaT4xPGxpPjI8L3VsPjxzdmcgdmlld2JveD0iMCAwIDEgMSI+PGNpcmNsZSByPTE+PC9zdmc+"
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:34: documents may contain only one root.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:34: documents may contain only one root.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": "html",
+    "html": "<html><head><title>T</title></head><body><p class=\"x\">Hi <b>there</b></p><ul><li>1</li><li>2</li></ul><svg viewBox=\"0 0 1 1\"><circle r=\"1\"></circle></svg></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/bad.xml",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/xml",
+  "body": "PGE+PGI+PC9hPg==",
+  "text": {
+   "ok": true,
+   "value": "<a><b></a>"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '<', \"<a><b></a>\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<a><b></a>"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<a><b></a>"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<a><b></a>"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "<a><b></a>"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 10,
+    "type": "application/xml"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "PGE+PGI+PC9hPg=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:10: unexpected close tag.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:10: unexpected close tag.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body><a><b></b></a></body></html>"
+   }
+  }
+ },
+ {
+  "path": "/latin1.txt",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/plain; charset=iso-8859-1",
+  "body": "Y2Fm6Qo=",
+  "text": {
+   "ok": true,
+   "value": "caf�\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'c', \"caf�\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "caf�"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "caf�"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "caf�"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "caf�"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 5,
+    "type": "text/plain;charset=iso-8859-1"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "Y2Fm6Qo="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">2:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">2:0: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>caf�\n</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/utf16bom.txt",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/plain; charset=utf-16",
+  "body": "//5BAA==",
+  "text": {
+   "ok": true,
+   "value": "��A\u0000"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '�', \"��A\u0000\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "��A\u0000"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "��A\u0000"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "��A\u0000"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "��A\u0000"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 4,
+    "type": "text/plain;charset=utf-16"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "//5BAA=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:4: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>��A</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/invalid-utf8.txt",
+  "status": 200,
+  "statusText": "OK",
+  "type": "text/plain",
+  "body": "YcMoYuKCY/CfmID/",
+  "text": {
+   "ok": true,
+   "value": "a�(b�c😀�"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'a', \"a�(b�c😀�\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "a�(b�c😀�"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "a�(b�c😀�"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "a�(b�c😀�"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "a�(b�c😀�"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 12,
+    "type": "text/plain"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "YcMoYuKCY/CfmID/"
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:8: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:8: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>a�(b�c😀�</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/binary.bin",
+  "status": 200,
+  "statusText": "OK",
+  "type": "application/octet-stream",
+  "body": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+  "text": {
+   "ok": true,
+   "value": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~��������������������������������������������������������������������������������������������������������������������������������"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '\u0000', \"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\"... is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": "\u000b\f"
+     },
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": "\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+"
+     }
+    ],
+    "columns": [
+     "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b": "\u000b\f",
+      "": ""
+     },
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b": "\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~��������������������������������������������������������������������������������������������������������������������������������",
+      "": ""
+     }
+    ],
+    "columns": [
+     "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b",
+     ""
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": "\u000b\f"
+     },
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": "\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123456789:"
+     }
+    ],
+    "columns": [
+     "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": null
+     },
+     {
+      "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t": "\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&'()*+"
+     }
+    ],
+    "columns": [
+     "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 256,
+    "type": "application/octet-stream"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:1: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:1: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\n\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&amp;'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~��������������������������������������������������������������������������������������������������������������������������������</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/typed",
+  "status": 200,
+  "statusText": "OK",
+  "type": "Text/HTML; Charset=\"UTF-8\"; Foo=Bar",
+  "body": "eA==",
+  "text": {
+   "ok": true,
+   "value": "x"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'x', \"x\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "x"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "x"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "x"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "x"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 1,
+    "type": "text/html;charset=utf-8;foo=bar"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "eA=="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:1: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:1: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>x</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/notype",
+  "status": 200,
+  "statusText": "OK",
+  "type": null,
+  "body": "cGxhaW4=",
+  "text": {
+   "ok": true,
+   "value": "plain"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token 'p', \"plain\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "plain"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "plain"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "plain"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [],
+    "columns": [
+     "plain"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 5,
+    "type": ""
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "cGxhaW4="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:5: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">1:5: text data outside of root node.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>plain</body></html>"
+   }
+  }
+ },
+ {
+  "path": "/image.png",
+  "status": 200,
+  "statusText": "OK",
+  "type": "image/png",
+  "body": "iVBORw0KGgo=",
+  "text": {
+   "ok": true,
+   "value": "�PNG\r\n\u001a\n"
+  },
+  "json": {
+   "ok": false,
+   "error": "Unexpected token '�', \"�PNG\r\n\u001a\n\" is not valid JSON",
+   "name": "SyntaxError"
+  },
+  "csv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "�PNG": "\u001a"
+     }
+    ],
+    "columns": [
+     "�PNG"
+    ]
+   }
+  },
+  "tsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "�PNG": "\u001a"
+     }
+    ],
+    "columns": [
+     "�PNG"
+    ]
+   }
+  },
+  "dsv": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "�PNG": "\u001a"
+     }
+    ],
+    "columns": [
+     "�PNG"
+    ]
+   }
+  },
+  "csvAutoType": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "�PNG": "\u001a"
+     }
+    ],
+    "columns": [
+     "�PNG"
+    ]
+   }
+  },
+  "blob": {
+   "ok": true,
+   "value": {
+    "size": 8,
+    "type": "image/png"
+   }
+  },
+  "buffer": {
+   "ok": true,
+   "value": "iVBORw0KGgo="
+  },
+  "xml": {
+   "ok": true,
+   "value": {
+    "contentType": "application/xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">2:1: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "svg": {
+   "ok": true,
+   "value": {
+    "contentType": "image/svg+xml",
+    "xml": "<parsererror xmlns=\"http://www.mozilla.org/newlayout/xml/parsererror.xml\">2:1: disallowed character.</parsererror>",
+    "root": "parsererror",
+    "rootNs": "http://www.mozilla.org/newlayout/xml/parsererror.xml"
+   }
+  },
+  "html": {
+   "ok": true,
+   "value": {
+    "contentType": "text/html",
+    "doctype": null,
+    "html": "<html><head></head><body>�PNG\n\u001a\n</body></html>"
+   }
+  }
+ }
+]

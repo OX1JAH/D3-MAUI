@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless tests for D3.Maui (its net10.0 build). Skia is used here only, to export PNGs for visual checks. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>D3Net.Maui.Tests</RootNamespace>
+    <LangVersion>14.0</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
+    <PackageReference Include="Microsoft.Maui.Graphics.Skia" Version="10.0.20" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="3.119.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="D3Net" />
+    <Using Include="D3Net.Maui" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\D3.Maui\D3.Maui.csproj" />
+  </ItemGroup>
+
+  <!-- The gallery's chart code (platform-neutral by contract) is compiled in so every chart renders headlessly. -->
+  <ItemGroup>
+    <Compile Include="..\..\samples\D3.Gallery\Charts\**\*.cs" Link="Gallery\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\samples\D3.Gallery\Charts\Data\*" LogicalName="D3Gallery.%(Filename)%(Extension)" Link="Gallery\Data\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
