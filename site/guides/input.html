@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input · D3-MAUI</title>
+<meta name="description" content="Hover, tap, drag, zoom and brush with mouse, trackpad and touch.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/input.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Input · D3-MAUI">
+<meta property="og:description" content="Hover, tap, drag, zoom and brush with mouse, trackpad and touch.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/input.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Input · D3-MAUI">
+<meta name="twitter:description" content="Hover, tap, drag, zoom and brush with mouse, trackpad and touch.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html" aria-current="page">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Input</h1><p class="lede">Mouse, trackpad and touch reach d3-drag, d3-zoom and d3-brush as DOM events.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#how">How input reaches D3</a></li><li><a href="#hover">Hover and tap</a></li><li><a href="#drag">Drag</a></li><li><a href="#zoom">Zoom and pan</a></li><li><a href="#brush">Brush</a></li><li><a href="#gestures">Tooltips during gestures</a></li></ol></nav>
+<h2 id="how">How input reaches D3</h2>
+<p>A chart turns MAUI pointer, touch, wheel and pinch input into the DOM events d3-drag, d3-zoom and d3-brush expect, on its C# element tree. On iOS and Mac Catalyst platform gesture recognizers feed it; elsewhere the <code>GraphicsView</code> interaction events drive a single mouse pointer, so drag, brush and pan still work there. You write the same D3 code as in a browser.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>iOS</th><th>Mac Catalyst</th></tr></thead><tbody><tr><td>Touch</td><td>Multi-touch as touch events (up to 5)</td><td>n/a</td></tr><tr><td>Mouse / trackpad</td><td>Pointer as mouse events</td><td>Primary and secondary buttons</td></tr><tr><td>Wheel / scroll</td><td>Scroll gestures</td><td>Scroll gestures</td></tr><tr><td>Pinch</td><td>Two-finger touch (d3-zoom)</td><td>Trackpad pinch as ctrl+wheel, the browser convention</td></tr><tr><td>Hover</td><td>With a pointer device</td><td>Yes</td></tr><tr><td>Modifier keys</td><td>From a hardware keyboard</td><td>Yes</td></tr></tbody></table></div>
+
+<h2 id="hover">Hover and tap</h2>
+<p>Hover and tap drive the tooltip (<a href="../guides/tooltips.html">Tooltips</a>). To style the hovered mark, set <code>HoverClass</code> and add a style sheet rule; to react in code, handle <code>HoveredChanged</code>. From the map, which outlines the hovered state and raises it above its neighbours:</p>
+<div class="code" data-lang="csharp"><pre><code>HoverClass = &quot;hover&quot;;
+Renderer.StyleSheet.Add(&quot;path.state.hover&quot;, &quot;stroke: var(--ink); stroke-width: 1.5&quot;);
+<span class="c">// The hovered state is drawn last so its outline is not covered by its neighbours.</span>
+HoveredChanged += (_, e) =&gt;
+{
+    if (e.Current is { LocalName: &quot;path&quot; } p) D3.Select(p).Raise();
+};</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Ordinary D3 event listeners work too: <code>selection.On("click", (DomEvent e, T d) =&gt; …)</code>.</p>
+
+<h2 id="drag">Drag</h2>
+<p>d3-drag, as in the force graph: dragging a node fixes it under the pointer and reheats the simulation. Nodes implement <code>IDragSubject</code> so d3-drag can read and write their position.</p>
+<div class="code" data-lang="csharp"><pre><code>_nodes.Call(D3.Drag()
+    .On(&quot;start&quot;, (DragEvent e) =&gt;
+    {
+        if (e.Active == 0) sim.AlphaTarget(0.3).Restart();
+        if (e.Subject is GraphNode n) { n.Fx = n.X; n.Fy = n.Y; }
+    })
+    .On(&quot;drag&quot;, (DragEvent e) =&gt;
+    {
+        if (e.Subject is GraphNode n) { n.Fx = e.X; n.Fy = e.Y; }
+    })
+    .On(&quot;end&quot;, (DragEvent e) =&gt;
+    {
+        if (e.Active == 0) sim.AlphaTarget(0);
+        if (e.Subject is GraphNode n) { n.Fx = null; n.Fy = null; }
+    }));</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="zoom">Zoom and pan</h2>
+<p>d3-zoom handles wheel, pinch, drag and double-click. The scatter chart keeps the transform, rescales its axes with it and repositions the dots:</p>
+<div class="code" data-lang="csharp"><pre><code>private readonly ZoomBehavior _zoom = D3.Zoom().ScaleExtent(new double[] { 0.5, 40 });</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code" data-lang="csharp"><pre><code>_zoom.Extent(new double[][] { [bounds.Left, bounds.Top], [bounds.Right, bounds.Bottom] })
+     .On(&quot;zoom&quot;, (ZoomEvent e) =&gt;
+     {
+         _transform = e.Transform;
+         Axes.X!.Zoom(e.Transform);
+         Axes.Y!.Zoom(e.Transform);
+         InvalidateAxes();
+         Draw();
+     });
+svg.Call(_zoom);</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="brush">Brush</h2>
+<p>d3.brushX selects a range; the chart shows it as badges on the time axis (<code>Axes.X.Range</code>) and a summary in the subtitle:</p>
+<div class="code" data-lang="csharp"><pre><code>_brush.Extent(new double[][] { [bounds.Left, bounds.Top], [bounds.Right, bounds.Bottom] })
+      .On(&quot;start brush end&quot;, (BrushEvent&lt;double[]&gt; e) =&gt; ShowRange(e.Selection));
+var gb = ChartKit.Layer(svg, &quot;brush&quot;).Call(_brush);
+if (!_placed)
+{
+    _placed = true;
+    _brush.Move(gb, new[] { x.Invoke(data[40].Date), x.Invoke(data[85].Date) });
+}
+else
+{
+    ShowRange(D3.BrushSelection&lt;double[]&gt;(gb.Node()!));
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="gestures">Tooltips during gestures</h2>
+<p>While d3-drag, d3-zoom or d3-brush handles a gesture (they call <code>preventDefault</code> on the moves), the tooltip is hidden. It is looked up again after a zoom, and badges follow zoomed axes.</p>
+<p>Real input on a device was tested by hand in the gallery; automated tests send synthetic event sequences through the same input path.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/labels.html"><span>Previous</span>Labels</a><a class="pager-next" rel="next" href="../guides/transitions.html"><span>Next</span>Transitions and timers</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

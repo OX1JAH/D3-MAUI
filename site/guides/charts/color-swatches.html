@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour scales · D3-MAUI</title>
+<meta name="description" content="Colour scales: d3-scale-chromatic: sequential, diverging and cyclical interpolators and categorical schemes. Source, data shape and how to use it.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/charts/color-swatches.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Colour scales · D3-MAUI">
+<meta property="og:description" content="Colour scales: d3-scale-chromatic: sequential, diverging and cyclical interpolators and categorical schemes. Source, data shape and how to use it.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/charts/color-swatches.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/color-swatches.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colour scales, drawn by D3-MAUI">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colour scales · D3-MAUI">
+<meta name="twitter:description" content="Colour scales: d3-scale-chromatic: sequential, diverging and cyclical interpolators and categorical schemes. Source, data shape and how to use it.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/color-swatches.png">
+<meta name="twitter:image:alt" content="Colour scales, drawn by D3-MAUI">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html"><img src="../../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../../charts.html">Charts</a><a href="../../guides/index.html" aria-current="page">Guides</a><a href="../../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../../guides/index.html">Guides</a><a class="docnav-a" href="../../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../../guides/charts/color-swatches.html" aria-current="page">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../../guides/labels.html">Labels</a><a class="docnav-a" href="../../guides/input.html">Input</a><a class="docnav-a" href="../../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../../guides/theming.html">Theming</a><a class="docnav-a" href="../../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Chart cookbook · D3 demos</p><h1>Colour scales</h1><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#shows">What it shows</a></li><li><a href="#renders">Renders</a></li><li><a href="#uses">What it uses</a></li><li><a href="#data">Data</a></li><li><a href="#source">Source</a></li><li><a href="#use">Put it on a page</a></li><li><a href="#adapt">Adapt it</a></li></ol></nav>
+<div class="chart-hero"><picture><source media="(max-width: 560px)" data-light="../../assets/charts/color-swatches-390x300-light-hover.png" data-dark="../../assets/charts/color-swatches-390x300-dark-hover.png" srcset="../../assets/charts/color-swatches-390x300-light-hover.png" width="780" height="600"><img data-light="../../assets/charts/color-swatches-900x520-light-hover.png" data-dark="../../assets/charts/color-swatches-900x520-dark-hover.png" src="../../assets/charts/color-swatches-900x520-light-hover.png" alt="Colour scales chart with a tooltip" width="1800" height="1040"></picture></div>
+<h2 id="shows">What it shows</h2>
+<p>d3-scale-chromatic interpolators and schemes as swatch rows (canvas host), on a t axis (0…1, the interpolator parameter, with minor ticks) and a band axis of scheme names. Hover a swatch: the crosshair reads t on the bottom axis and highlights the scheme's row; the tooltip gives the position and the colour in hex and rgb.</p>
+<p>Host: <a href="../../api/maui-charts.html#D3CanvasChart"><code>D3CanvasChart</code></a> · file: <a href="https://github.com/OX1JAH/D3-MAUI/blob/main/samples/D3.Gallery/Charts/Demos/ColorSwatchesChart.cs"><code>samples/D3.Gallery/Charts/Demos/ColorSwatchesChart.cs</code></a></p>
+
+<h2 id="renders">Renders</h2>
+<p>Drawn by the library on the Apple canvas, light and dark, with and without a tooltip.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Size"><button role="tab" id="sz-t0" aria-controls="sz-p0" aria-selected="true" tabindex="0">Desktop 900×520</button><button role="tab" id="sz-t1" aria-controls="sz-p1" aria-selected="false" tabindex="-1">Phone 390×300</button></div><div role="tabpanel" id="sz-p0" aria-labelledby="sz-t0"><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-900x520-light-hover.png" alt="Colour scales, Light, tooltip" width="1800" height="1040"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-900x520-light-plain.png" alt="Colour scales, Light, plain" width="1800" height="1040"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-900x520-dark-hover.png" alt="Colour scales, Dark, tooltip" width="1800" height="1040"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-900x520-dark-plain.png" alt="Colour scales, Dark, plain" width="1800" height="1040"><figcaption>Dark, plain</figcaption></figure></div></div><div role="tabpanel" id="sz-p1" aria-labelledby="sz-t1" hidden><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-390x300-light-hover.png" alt="Colour scales, Light, tooltip" width="780" height="600"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-390x300-light-plain.png" alt="Colour scales, Light, plain" width="780" height="600"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-390x300-dark-hover.png" alt="Colour scales, Dark, tooltip" width="780" height="600"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/color-swatches-390x300-dark-plain.png" alt="Colour scales, Dark, plain" width="780" height="600"><figcaption>Dark, plain</figcaption></figure></div></div></div>
+
+<h2 id="uses">What it uses</h2>
+<div class="table-wrap kv"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>D3 modules</td><td>d3-color, d3-scale</td></tr><tr><td>D3 calls</td><td><a href="../../api/color.html#Rgb"><code>D3.Rgb</code></a>, <a href="../../api/scale.html#ScaleBand"><code>D3.ScaleBand</code></a>, <a href="../../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a></td></tr><tr><td>MAUI layer</td><td><a href="../../api/maui-axes.html#ChartAxis"><code>ChartAxis</code></a>, <a href="../../api/maui-charts.html#D3CanvasChart"><code>D3CanvasChart</code></a>, <a href="../../api/maui-drawing.html#MauiColors"><code>MauiColors</code></a>, <a href="../../api/maui-tooltips.html#TooltipContent"><code>TooltipContent</code></a>, <a href="../../api/maui-tooltips.html#TooltipCrosshair"><code>TooltipCrosshair</code></a>, <a href="../../api/maui-tooltips.html#TooltipHit"><code>TooltipHit</code></a></td></tr></tbody></table></div>
+
+<h2 id="data">Data</h2>
+<p>The chart is a <code>D3CanvasChart&lt;IReadOnlyList&lt;SwatchRow&gt;&gt;</code>, so it takes <code>IReadOnlyList&lt;SwatchRow&gt;</code>.</p><div class="code" data-lang="csharp"><pre><code>public sealed record SwatchRow(string Name, IReadOnlyList&lt;string&gt; Colors);</code></pre><button class="copy" type="button">Copy</button></div><p>The gallery feeds it <code>SampleData.Swatches()</code> from <code>samples/D3.Gallery/Charts/SampleData.cs</code>.</p>
+
+<h2 id="source">Source</h2>
+
+<p>The complete file, as it is in the repository.</p>
+<div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;d3-scale-chromatic interpolators and schemes as swatch rows (canvas host), on a t axis (0…1, the</span>
+<span class="c">/// interpolator parameter, with minor ticks) and a band axis of scheme names. Hover a swatch: the crosshair reads t</span>
+<span class="c">/// on the bottom axis and highlights the scheme&#x27;s row; the tooltip gives the position and the colour in hex and</span>
+<span class="c">/// rgb.&lt;/summary&gt;</span>
+public sealed class ColorSwatchesChart : D3CanvasChart&lt;IReadOnlyList&lt;SwatchRow&gt;&gt;
+{
+    public ColorSwatchesChart() =&gt; TooltipCrosshair = TooltipCrosshair.Both;
+
+    protected override void ConfigureAxes(IReadOnlyList&lt;SwatchRow&gt; data)
+    {
+        Axes.X = ChartAxis.Bottom(D3.ScaleLinear().Domain([0, 1])).WithTitle(&quot;t&quot;).WithFormat(null, &quot;.2f&quot;).WithMinorTicks(1);
+        Axes.X.ShowGridLines = false;
+        Axes.Y = ChartAxis.Left(D3.ScaleBand&lt;string&gt;().Domain(data.Select(r =&gt; r.Name)).PaddingInner(0.2).PaddingOuter(0.1));
+        Axes.Y.TickSize = 0;
+        Axes.Y.ShowDomainLine = false;
+    }
+
+    private RectF Cell(SwatchRow row, int i)
+    {
+        var x = Axes.X!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
+        var y = Axes.Y!.ScaleAs&lt;ScaleBand&lt;string&gt;&gt;();
+        double x0 = x.Invoke(0), w = (x.Invoke(1) - x0) / Math.Max(1, row.Colors.Count);
+        return new RectF((float)(x0 + i * w), (float)(y.Invoke(row.Name) ?? 0), (float)w, (float)y.Bandwidth());
+    }
+
+    protected override TooltipHit? FindTooltip(PointF position)
+    {
+        if (Data is not { } data || Axes.HoverAt(position) is not { } hover || hover.Value is not string name) return null;
+        var row = data.FirstOrDefault(r =&gt; r.Name == name);
+        if (row is null) return null;
+        double t = Math.Clamp(Convert.ToDouble(hover.IndexValue, System.Globalization.CultureInfo.InvariantCulture), 0, 1);
+        int i = Math.Clamp((int)(t * row.Colors.Count), 0, row.Colors.Count - 1);
+        string css = row.Colors[i];
+        var rgb = D3.Rgb(css);
+        bool continuous = row.Colors.Count &gt; 12;
+        var content = TooltipContent.Create(row.Name, css)
+            .Row(&quot;t&quot;, Axes.X!.FormatValue(t), css)
+            .Row(continuous ? &quot;Step&quot; : &quot;Colour&quot;, (i + 1) + &quot; of &quot; + row.Colors.Count)
+            .Row(&quot;Hex&quot;, rgb.FormatHex())
+            .Row(&quot;RGB&quot;, $&quot;{rgb.R:0}, {rgb.G:0}, {rgb.B:0}&quot;);
+        return new TooltipHit(content) { Key = (name, i, Math.Round(t, 2)), Hover = hover, Avoid = [Cell(row, i)], FollowPointer = true };
+    }
+
+    protected override void Draw(ICanvas canvas, RectF bounds, IReadOnlyList&lt;SwatchRow&gt; data)
+    {
+        foreach (var row in data)
+        {
+            for (int i = 0; i &lt; row.Colors.Count; i++)
+            {
+                canvas.FillColor = MauiColors.ParseCss(row.Colors[i]) ?? Colors.Black;
+                var c = Cell(row, i);
+<span class="c">                // Overlap by half a pixel so continuous ramps have no seams.</span>
+                canvas.FillRectangle(c.X, c.Y, c.Width + (i &lt; row.Colors.Count - 1 ? 0.5f : 0), c.Height);
+            }
+        }
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+
+<h2 id="use">Put it on a page</h2>
+<p>Compile the gallery's chart folder into your app (see <a href="../../guides/getting-started.html#gallery">Getting started</a>) or copy the file and the types it uses. Then, in C#:</p>
+<div class="code" data-lang="csharp"><pre><code>var chart = new ColorSwatchesChart { HeightRequest = 320 };
+chart.Show(SampleData.Swatches());
+var page = new ContentPage { Content = new VerticalStackLayout { Padding = 16, Children = { chart } } };</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or in XAML, with <code>xmlns:charts="clr-namespace:D3Gallery.Charts"</code> and a view model property of type <code>IReadOnlyList&lt;SwatchRow&gt;</code>:</p>
+<div class="code" data-lang="xml"><pre><code>&lt;charts:ColorSwatchesChart HeightRequest=&quot;320&quot; Data=&quot;{Binding Swatches}&quot; /&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="adapt">Adapt it</h2>
+<ul><li>Each row is a name and its colours as CSS strings; continuous ramps are sampled interpolators.</li><li>Custom hover: <code>FindTooltip</code> is overridden to read the swatch under the pointer from the axes (<code>Axes.HoverAt</code>).</li></ul>
+<p>See also: <a href="../../guides/charts/line-update.html">Line with animated update</a>, <a href="../../guides/charts/stacked-area.html">Stacked area</a>, <a href="../../guides/charts/donut.html">Donut with labels</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../../guides/charts/us-map.html"><span>Previous</span>US states map</a><a class="pager-next" rel="next" href="../../guides/scales-axes.html"><span>Next</span>Scales and axes</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../../guides/index.html">Guides</a></li><li><a href="../../api/index.html">API</a></li><li><a href="../../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../../js/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coming from D3 in JavaScript · D3-MAUI</title>
+<meta name="description" content="How D3 names map to C#, and what is different.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/from-javascript.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Coming from D3 in JavaScript · D3-MAUI">
+<meta property="og:description" content="How D3 names map to C#, and what is different.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/from-javascript.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coming from D3 in JavaScript · D3-MAUI">
+<meta name="twitter:description" content="How D3 names map to C#, and what is different.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html" aria-current="page">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Coming from D3 in JavaScript</h1><p class="lede">Same functions, same names in C# casing, on a C# element tree instead of a browser DOM.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#names">Names</a></li><li><a href="#side-by-side">Side by side</a></li><li><a href="#differences">What is different</a></li><li><a href="#verified">How faithful</a></li></ol></nav>
+<h2 id="names">Names</h2>
+<p>Every D3 export is a static member of one class, <code>D3</code>, with its D3 name in C# casing: <code>d3.scaleLinear()</code> is <code>D3.ScaleLinear()</code>. Methods keep their names too: <code>.domain()</code> is <code>.Domain()</code>, <code>.attr()</code> is <code>.Attr()</code>. All 578 exports of d3 7.9.2 are covered.</p>
+<div class="table-wrap"><table><thead><tr><th>JavaScript</th><th>C#</th></tr></thead><tbody><tr><td><code>d3.scaleLinear()</code></td><td><a href="../api/scale.html#ScaleLinear"><code>D3.ScaleLinear()</code></a></td></tr><tr><td><code>d3.scaleBand()</code></td><td><a href="../api/scale.html#ScaleBand"><code>D3.ScaleBand&lt;string&gt;()</code></a></td></tr><tr><td><code>d3.line()</code></td><td><a href="../api/shape.html#Line"><code>D3.Line&lt;T&gt;(x, y)</code></a></td></tr><tr><td><code>d3.arc()</code></td><td><a href="../api/shape.html#Arc"><code>D3.Arc()</code></a></td></tr><tr><td><code>d3.select(node)</code></td><td><a href="../api/selection.html#Select"><code>D3.Select(node)</code></a></td></tr><tr><td><code>d3.format(&quot;,.2f&quot;)</code></td><td><a href="../api/format.html#Format"><code>D3.Format(&quot;,.2f&quot;)</code></a></td></tr><tr><td><code>d3.timeFormat(&quot;%b %-d&quot;)</code></td><td><a href="../api/time-format.html#TimeFormat"><code>D3.TimeFormat(&quot;%b %-d&quot;)</code></a></td></tr><tr><td><code>d3.schemeTableau10</code></td><td><a href="../api/scale-chromatic.html#SchemeTableau10"><code>D3.SchemeTableau10</code></a></td></tr><tr><td><code>d3.interpolateBlues</code></td><td><a href="../api/scale-chromatic.html#InterpolateBlues"><code>D3.InterpolateBlues</code></a></td></tr><tr><td><code>d3.forceSimulation(nodes)</code></td><td><a href="../api/force.html#ForceSimulation"><code>D3.ForceSimulation(nodes)</code></a></td></tr><tr><td><code>d3.zoom()</code></td><td><a href="../api/zoom.html#Zoom"><code>D3.Zoom()</code></a></td></tr><tr><td><code>d3.geoAlbersUsa()</code></td><td><a href="../api/geo.html#GeoAlbersUsa"><code>D3.GeoAlbersUsa()</code></a></td></tr></tbody></table></div>
+
+<h2 id="side-by-side">Side by side</h2>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Language"><button role="tab" id="js1-t0" aria-controls="js1-p0" aria-selected="true" tabindex="0">C#</button><button role="tab" id="js1-t1" aria-controls="js1-p1" aria-selected="false" tabindex="-1">JavaScript</button></div><div role="tabpanel" id="js1-p0" aria-labelledby="js1-t0"><div class="code" data-lang="csharp"><pre><code>var x = D3.ScaleLinear().Domain([0, 10]).Range([0, 300]);
+var line = D3.Line&lt;Reading&gt;(d =&gt; x.Invoke(d.T), d =&gt; y.Invoke(d.V)).Curve(D3.CurveMonotoneX);
+svg.SelectAll(&quot;path&quot;).Data([rows]).Join(&quot;path&quot;).Attr(&quot;d&quot;, line.Invoke(rows));</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="js1-p1" aria-labelledby="js1-t1" hidden><div class="code" data-lang="js"><pre><code>const x = d3.scaleLinear().domain([0, 10]).range([0, 300]);
+const line = d3.line().x(d =&gt; x(d.t)).y(d =&gt; y(d.v)).curve(d3.curveMonotoneX);
+svg.selectAll(&quot;path&quot;).data([rows]).join(&quot;path&quot;).attr(&quot;d&quot;, line);</code></pre><button class="copy" type="button">Copy</button></div></div></div>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Language"><button role="tab" id="js2-t0" aria-controls="js2-p0" aria-selected="true" tabindex="0">C#</button><button role="tab" id="js2-t1" aria-controls="js2-p1" aria-selected="false" tabindex="-1">JavaScript</button></div><div role="tabpanel" id="js2-p0" aria-labelledby="js2-t0"><div class="code" data-lang="csharp"><pre><code>var extent = D3.Extent(rows, d =&gt; d.V);                  <span class="c">// double?[] { min, max }</span>
+var money = D3.Format(&quot;$,.2f&quot;).Invoke(1234.5);           <span class="c">// &quot;$1,234.50&quot;</span>
+var day = D3.TimeFormat(&quot;%b %-d&quot;).Invoke(new DateTime(2026, 5, 4));   <span class="c">// &quot;May 4&quot;</span>
+var color = D3.InterpolateBlues(0.5);                    <span class="c">// &quot;rgb(...)&quot; string</span>
+
+svg.Append(&quot;g&quot;).Attr(&quot;class&quot;, &quot;dots&quot;)
+    .SelectAll(&quot;circle&quot;).Data(rows).Join(&quot;circle&quot;)
+    .Attr(&quot;cx&quot;, (Reading d) =&gt; d.T).Attr(&quot;cy&quot;, (Reading d) =&gt; d.V).Attr(&quot;r&quot;, 3)
+    .On(&quot;click&quot;, (DomEvent e, Reading d) =&gt; Console.WriteLine(d.V));</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="js2-p1" aria-labelledby="js2-t1" hidden><div class="code" data-lang="js"><pre><code>const extent = d3.extent(rows, d =&gt; d.v);
+const money = d3.format(&quot;$,.2f&quot;)(1234.5);
+const day = d3.timeFormat(&quot;%b %-d&quot;)(new Date(2026, 4, 4));
+const color = d3.interpolateBlues(0.5);
+
+svg.append(&quot;g&quot;).attr(&quot;class&quot;, &quot;dots&quot;)
+  .selectAll(&quot;circle&quot;).data(rows).join(&quot;circle&quot;)
+    .attr(&quot;cx&quot;, d =&gt; d.t).attr(&quot;cy&quot;, d =&gt; d.v).attr(&quot;r&quot;, 3)
+    .on(&quot;click&quot;, (event, d) =&gt; console.log(d.v));</code></pre><button class="copy" type="button">Copy</button></div></div></div>
+
+<h2 id="differences">What is different</h2>
+<ul>
+<li><strong>Calling.</strong> Scales, shapes, formats and interpolators are objects; call them with <code>Invoke</code>: <code>x.Invoke(d.T)</code>, <code>line.Invoke(rows)</code>, <code>D3.Format("$,.0f").Invoke(v)</code>.</li>
+<li><strong>Types.</strong> Generators are generic over your data (<code>D3.Line&lt;Reading&gt;</code>), and data callbacks name the datum type: <code>.Attr("cx", (Reading d) =&gt; …)</code>, or <code>(Reading d, int i) =&gt; …</code> with the index.</li>
+<li><strong>Missing values.</strong> Where D3 returns <code>undefined</code>, C# returns null: a band scale gives <code>double?</code>, so write <code>x.Invoke(name) ?? 0</code>.</li>
+<li><strong>Arrays.</strong> Use collection expressions: <code>.Domain([0, 10])</code>.</li>
+<li><strong>The document.</strong> Selections work on a C# element tree, not a browser DOM. Each chart has its own document with an <code>&lt;svg&gt;</code> root sized to the view; the MAUI layer paints it on the canvas, measures it (<code>getBBox</code>, <code>getBoundingClientRect</code>) and hit-tests it. There is no HTML, and no CSS beyond SVG presentation attributes, inline <code>style</code>, <code>var()</code> tokens and a small style sheet.</li>
+<li><strong>Events.</strong> <code>.On("click", (DomEvent e, T d) =&gt; …)</code>. Pointer, touch, wheel and pinch come from MAUI (<a href="../guides/input.html">Input</a>).</li>
+<li><strong>Time.</strong> Dates are <code>DateTime</code>. Timers need <code>UseD3()</code> (<a href="../guides/transitions.html">Transitions and timers</a>).</li>
+<li><strong>Not drawn.</strong> Some SVG features are not painted yet (<a href="../guides/platforms.html#svg">Platforms and limits</a>).</li>
+<li><strong>Charts.</strong> On top of plain D3, the chart hosts add measured axes, crosshair, tooltips, labels, legends and tokens. You can ignore them and draw everything with D3, or use them and keep your D3 code for the marks.</li>
+</ul>
+
+<h2 id="verified">How faithful</h2>
+<p>The port follows D3's source module by module. The upstream test suites are ported, and outputs are compared with values produced by D3 7.9.2 itself; the library has more than 6,000 tests.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/light-dark.html"><span>Previous</span>Light and dark</a><a class="pager-next" rel="next" href="../guides/platforms.html"><span>Next</span>Platforms and limits</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

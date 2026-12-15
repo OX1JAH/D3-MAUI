@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tooltips and crosshair · D3-MAUI</title>
+<meta name="description" content="Element and nearest-point tooltips, the axis-aware crosshair and its badges, and how to change them.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/tooltips.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Tooltips and crosshair · D3-MAUI">
+<meta property="og:description" content="Element and nearest-point tooltips, the axis-aware crosshair and its badges, and how to change them.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/tooltips.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tooltips and crosshair · D3-MAUI">
+<meta name="twitter:description" content="Element and nearest-point tooltips, the axis-aware crosshair and its badges, and how to change them.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html" aria-current="page">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Tooltips and crosshair</h1><p class="lede">Hover on a Mac, touch on iOS: the crosshair snaps to data and every axis reads its value.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#axis">Axis hover</a></li><li><a href="#modes">Modes</a></li><li><a href="#element">Tooltips on marks</a></li><li><a href="#nearest">Nearest-point tooltips without axes</a></li><li><a href="#settings">Settings and events</a></li><li><a href="#behaviour">Behaviour</a></li></ol></nav>
+<h2 id="axis">Axis hover</h2>
+<p>When a chart has axes and series, hover is axis-aware. The crosshair snaps to the data (or follows the pointer with <code>CrosshairSnap = false</code>), a badge on each axis reads the exact value with the axis format and unit, category axes highlight the hovered band, and the tooltip is generated from the axes: the x title and value as the header, then one row per series with its swatch, name and formatted value. <code>Series.TotalLabel</code> adds a total row, <code>Series.ShowPercent</code> adds shares.</p>
+<p>Override <code>ComposeTooltip</code> to add rows to the generated content, or return null for none:</p>
+<div class="code" data-lang="csharp"><pre><code>protected override TooltipContent? ComposeTooltip(AxisHover hover)
+{
+    var c = hover.CreateDefaultContent();          <span class="c">// &quot;Day: Mon, May 4, 2026&quot; + one row per series</span>
+    if (hover.Points.FirstOrDefault()?.Datum is Day d) c.Row(&quot;Change&quot;, D3.Format(&quot;+$,.0f&quot;).Invoke(d.Change));
+    return c;
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="shots shots--2">
+<figure class="shot"><img loading="lazy" decoding="async" src="../assets/charts/forecast-line-900x520-light-hover.png" alt="Forecast line with crosshair, badges and a shared tooltip" width="1800" height="1040"><figcaption>Shared rows, badges on both axes</figcaption></figure>
+<figure class="shot"><img loading="lazy" decoding="async" src="../assets/charts/pair-bars-900x520-light-hover.png" alt="Bars with the hovered month highlighted" width="1800" height="1040"><figcaption>Band highlight on a category axis</figcaption></figure>
+</div>
+
+<h2 id="modes">Modes</h2>
+<div class="table-wrap"><table><thead><tr><th><code>TooltipMode</code></th><th>Finds</th></tr></thead><tbody><tr><td><code>Element</code></td><td>The mark under the pointer, walking up to the nearest element with a tooltip (the default on views).</td></tr><tr><td><code>Nearest</code></td><td>The nearest point within <code>TooltipMaxDistance</code> (d3-quadtree).</td></tr><tr><td><code>NearestX</code></td><td>The nearest x value (d3.bisector), then rows for every series there.</td></tr></tbody></table></div>
+<p>Crosshair (<code>TooltipCrosshair</code>): <code>Auto</code>, <code>None</code>, <code>Vertical</code>, <code>Horizontal</code>, <code>Both</code>. Placement (<code>TooltipPlacement</code>): <code>Auto</code>, <code>FollowPointer</code>, <code>Anchor</code>.</p>
+
+<h2 id="element">Tooltips on marks</h2>
+<p>For charts without axes, attach content to the marks. The view finds the element under the pointer.</p>
+<div class="code" data-lang="csharp"><pre><code>var bars = svg.SelectAll(&quot;rect&quot;).Data(data).Join(&quot;rect&quot;)
+    .Attr(&quot;fill&quot;, &quot;var(--accent)&quot;)
+    .Attr(&quot;x&quot;, (Row r) =&gt; x.Invoke(r.Name) ?? 0).Attr(&quot;width&quot;, x.Bandwidth())
+    .Attr(&quot;y&quot;, (Row r) =&gt; y.Invoke(r.Value)).Attr(&quot;height&quot;, (Row r) =&gt; bounds.Bottom - y.Invoke(r.Value))
+    .Tooltip((Row r) =&gt; TooltipContent.Create(r.Name, r)
+        .Row(&quot;Amount&quot;, r.Value, &quot;$,.0f&quot;, &quot;var(--accent)&quot;)   <span class="c">// label, value, d3-format, swatch</span>
+        .Row(&quot;Share&quot;, r.Value / total, &quot;.1%&quot;));</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>TooltipContent.Row</code> takes a string, a number with a d3-format specifier, or a date with a d3-time-format specifier, and an optional swatch colour. <code>MarkOn(scale, value[, to])</code> marks a value or range on a <code>ChartAxis</code>, <code>RadialAxis</code> or <code>ColorScaleLegend</code>, as the donut does for its slices:</p>
+<div class="code" data-lang="csharp"><pre><code>.Tooltip((PieArc&lt;Slice&gt; a) =&gt; TooltipContent.Create(a.Data.Label, a.Data)
+    .Row(&quot;Amount&quot;, a.Value, &quot;$,.0f&quot;, ColorOf(a))
+    .Row(&quot;Share&quot;, a.Value / total, &quot;.1%&quot;)
+    .Row(&quot;Range&quot;, D3.Format(&quot;.1%&quot;).Invoke(a.StartAngle / (2 * Math.PI)) + &quot; – &quot; + D3.Format(&quot;.1%&quot;).Invoke(a.EndAngle / (2 * Math.PI)))
+<span class="c">    // The slice&#x27;s span on the percent ring (with a badge when the slice labels are off).</span>
+    .MarkOn(ring, a.StartAngle / (2 * Math.PI), a.EndAngle / (2 * Math.PI), ShowDataLabels ? &quot;&quot; : D3.Format(&quot;.1%&quot;).Invoke(a.Value / total), ColorOf(a)));</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="nearest">Nearest-point tooltips without axes</h2>
+<p>Register points in view coordinates during <code>Render</code>; they are cleared before each render.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed class PointsChart : D3Chart&lt;IReadOnlyList&lt;Point&gt;&gt;
+{
+    public PointsChart()
+    {
+        TooltipMode = TooltipMode.NearestX;            <span class="c">// a vertical rule, a marker and the nearest point&#x27;s values</span>
+        TooltipCrosshair = TooltipCrosshair.Vertical;
+    }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;Point&gt; points, RectF bounds)
+    {
+        var x = D3.ScaleTime().Domain([points[0].Date, points[^1].Date]).Range([bounds.Left, bounds.Right]);
+        var y = D3.ScaleLinear().Domain([0, points.Max(p =&gt; p.Value)]).Range([bounds.Bottom, bounds.Top]);
+        svg.SelectAll(&quot;path&quot;).Data([points]).Join(&quot;path&quot;).Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;)
+            .Attr(&quot;d&quot;, D3.Line&lt;Point&gt;(p =&gt; x.Invoke(p.Date), p =&gt; y.Invoke(p.Value)).Invoke(points));
+
+<span class="c">        // Points in view coordinates, registered on every render (the host clears them first).</span>
+        TooltipTargets.AddRange(points, p =&gt; x.Invoke(p.Date), p =&gt; y.Invoke(p.Value),
+            p =&gt; TooltipContent.Create(D3.TimeFormat(&quot;%b %-d&quot;).Invoke(p.Date), p).Row(&quot;Balance&quot;, p.Value, &quot;$,.0f&quot;));
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p>For other shapes, override <code>FindTooltip(PointF)</code> and return a <code>TooltipHit</code>: the score gauge and the colour swatches do this.</p>
+
+<h2 id="settings">Settings and events</h2>
+<div class="code" data-lang="csharp"><pre><code>chart.IsTooltipEnabled = true;
+chart.TooltipPlacement = TooltipPlacement.FollowPointer;
+chart.TooltipFontSize = 12;
+chart.TooltipShown += (_, _) =&gt; { /* e.g. haptics, or show details elsewhere */ };
+chart.TooltipHidden += (_, _) =&gt; { };</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>What</th></tr></thead><tbody><tr><td><code>IsTooltipEnabled</code></td><td>Whether tooltips show (default true).</td></tr><tr><td><code>TooltipMode</code></td><td>How the pointer finds what to describe (default <code>Element</code>).</td></tr><tr><td><code>TooltipPlacement</code></td><td>Where the panel goes (default <code>Auto</code>).</td></tr><tr><td><code>TooltipCrosshair</code></td><td>Guide lines through the hovered point (default <code>Auto</code>).</td></tr><tr><td><code>TooltipMaxDistance</code></td><td>Largest pointer distance for <code>Nearest</code> (default 48).</td></tr><tr><td><code>ShowTooltipCaret</code></td><td>Whether an anchored panel has a caret (default true).</td></tr><tr><td><code>TooltipTemplate</code></td><td>A custom panel template (null: <code>Default</code>).</td></tr><tr><td><code>TooltipFontSize</code></td><td>Tooltip font size (default 12).</td></tr><tr><td><code>TooltipCornerRadius</code></td><td>Tooltip corner radius (default 6).</td></tr><tr><td><code>TouchTooltipDuration</code></td><td>How long a touch tooltip stays after the finger lifts, in ms (default 1600).</td></tr><tr><td><code>TooltipBackground</code></td><td>Tooltip panel colour (<code>--tooltip-bg</code>; null: from the theme).</td></tr><tr><td><code>TooltipInk</code></td><td>Tooltip text colour (<code>--tooltip-ink</code>).</td></tr><tr><td><code>TooltipBorder</code></td><td>Tooltip border colour (<code>--tooltip-border</code>).</td></tr><tr><td><code>HoverClass</code></td><td>A class added to the hovered mark (the element owning the tooltip) and removed when it is left; style it with <code>Renderer.StyleSheet.Add(".hover", "stroke: var(--ink)")</code>. Null (default): none.</td></tr></tbody></table></div>
+<p>Colours come from the tokens <code>tooltip-bg</code>, <code>tooltip-ink</code>, <code>tooltip-muted</code>, <code>tooltip-border</code> and <code>tooltip-shadow</code> (see <a href="../guides/theming.html">Theming</a>). <code>HoveredChanged</code> reports the hovered element; <code>DrawTooltip</code> and <code>PaintOverlay</code> can be overridden.</p>
+
+<h2 id="behaviour">Behaviour</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Mac Catalyst</th><th>iOS</th></tr></thead><tbody><tr><td>Show</td><td>Hover, no button needed</td><td>Touch down, then follow the finger</td></tr><tr><td>Hide</td><td>Pointer leaves the view; click on empty space</td><td>Tap on empty space; <code>TouchTooltipDuration</code> after the finger lifts</td></tr><tr><td>During gestures</td><td>Hidden while d3-drag, d3-zoom or d3-brush handles a drag, shown again after</td><td>Same; two or more fingers count as a gesture</td></tr></tbody></table></div>
+<ul>
+<li>Moving the pointer repaints only the overlay; the chart is not rendered again.</li>
+<li>Panels are placed beside the hovered marks, on the side with more room, inside the view, avoiding badges, axes and data labels where they can. Below 480 px of width they are compact, and shared tooltips with three rows or more dock at the top.</li>
+<li>Tooltip text is announced to screen readers on press and touch.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/scales-axes.html"><span>Previous</span>Scales and axes</a><a class="pager-next" rel="next" href="../guides/labels.html"><span>Next</span>Labels</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

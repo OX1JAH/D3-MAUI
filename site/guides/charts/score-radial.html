@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score gauge · D3-MAUI</title>
+<meta name="description" content="Score gauge: A 270° radial score: track, risk bands, tick marks, the fill with an ink end bar and the number in the centre (SVG host). Source, data shape and how to use it.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/charts/score-radial.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Score gauge · D3-MAUI">
+<meta property="og:description" content="Score gauge: A 270° radial score: track, risk bands, tick marks, the fill with an ink end bar and the number in the centre (SVG host). Source, data shape and how to use it.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/charts/score-radial.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/score-radial.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Score gauge, drawn by D3-MAUI">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Score gauge · D3-MAUI">
+<meta name="twitter:description" content="Score gauge: A 270° radial score: track, risk bands, tick marks, the fill with an ink end bar and the number in the centre (SVG host). Source, data shape and how to use it.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/score-radial.png">
+<meta name="twitter:image:alt" content="Score gauge, drawn by D3-MAUI">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html"><img src="../../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../../charts.html">Charts</a><a href="../../guides/index.html" aria-current="page">Guides</a><a href="../../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../../guides/index.html">Guides</a><a class="docnav-a" href="../../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../../guides/charts/score-radial.html" aria-current="page">Score gauge</a><a class="docnav-a docnav-sub" href="../../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../../guides/labels.html">Labels</a><a class="docnav-a" href="../../guides/input.html">Input</a><a class="docnav-a" href="../../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../../guides/theming.html">Theming</a><a class="docnav-a" href="../../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Chart cookbook · Finance</p><h1>Score gauge</h1><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#shows">What it shows</a></li><li><a href="#renders">Renders</a></li><li><a href="#uses">What it uses</a></li><li><a href="#data">Data</a></li><li><a href="#source">Source</a></li><li><a href="#use">Put it on a page</a></li><li><a href="#adapt">Adapt it</a></li></ol></nav>
+<div class="chart-hero"><picture><source media="(max-width: 560px)" data-light="../../assets/charts/score-radial-390x300-light-hover.png" data-dark="../../assets/charts/score-radial-390x300-dark-hover.png" srcset="../../assets/charts/score-radial-390x300-light-hover.png" width="780" height="600"><img data-light="../../assets/charts/score-radial-900x520-light-hover.png" data-dark="../../assets/charts/score-radial-900x520-dark-hover.png" src="../../assets/charts/score-radial-900x520-light-hover.png" alt="Score gauge chart with a tooltip" width="1800" height="1040"></picture></div>
+<h2 id="shows">What it shows</h2>
+<p>A 270° score gauge (SVG host), drawn on a 300-unit square scaled to fit: zero at lower left, 100 at lower right, clockwise; track, coloured bands, the fill and a centre number. The scale is a <code>RadialAxis</code> outside the bands (major ticks every 10 with labels, minor every 5). Hover over the fill: the score, badged on the scale; over the track, bands or scale: the scale value under the pointer, badged there, with its band highlighted. The tooltip docks in the gauge's opening at the bottom.</p>
+<p>Host: <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a> · file: <a href="https://github.com/OX1JAH/D3-MAUI/blob/main/samples/D3.Gallery/Charts/Finance/ScoreRadialChart.cs"><code>samples/D3.Gallery/Charts/Finance/ScoreRadialChart.cs</code></a></p>
+
+<h2 id="renders">Renders</h2>
+<p>Drawn by the library on the Apple canvas, light and dark, with and without a tooltip.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Size"><button role="tab" id="sz-t0" aria-controls="sz-p0" aria-selected="true" tabindex="0">Desktop 900×520</button><button role="tab" id="sz-t1" aria-controls="sz-p1" aria-selected="false" tabindex="-1">Phone 390×300</button></div><div role="tabpanel" id="sz-p0" aria-labelledby="sz-t0"><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-900x520-light-hover.png" alt="Score gauge, Light, tooltip" width="1800" height="1040"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-900x520-light-plain.png" alt="Score gauge, Light, plain" width="1800" height="1040"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-900x520-dark-hover.png" alt="Score gauge, Dark, tooltip" width="1800" height="1040"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-900x520-dark-plain.png" alt="Score gauge, Dark, plain" width="1800" height="1040"><figcaption>Dark, plain</figcaption></figure></div></div><div role="tabpanel" id="sz-p1" aria-labelledby="sz-t1" hidden><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-390x300-light-hover.png" alt="Score gauge, Light, tooltip" width="780" height="600"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-390x300-light-plain.png" alt="Score gauge, Light, plain" width="780" height="600"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-390x300-dark-hover.png" alt="Score gauge, Dark, tooltip" width="780" height="600"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/score-radial-390x300-dark-plain.png" alt="Score gauge, Dark, plain" width="780" height="600"><figcaption>Dark, plain</figcaption></figure></div></div></div>
+
+<h2 id="uses">What it uses</h2>
+<div class="table-wrap kv"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>D3 modules</td><td>d3-scale, d3-shape</td></tr><tr><td>D3 calls</td><td><a href="../../api/shape.html#Arc"><code>D3.Arc</code></a>, <a href="../../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a></td></tr><tr><td>MAUI layer</td><td><a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a>, <a href="../../api/maui-axes.html#RadialAxis"><code>RadialAxis</code></a>, <a href="../../api/maui-tooltips.html#TooltipContent"><code>TooltipContent</code></a>, <a href="../../api/maui-tooltips.html#TooltipDock"><code>TooltipDock</code></a>, <a href="../../api/maui-tooltips.html#TooltipHit"><code>TooltipHit</code></a>, <a href="../../api/maui-tooltips.html#TooltipMode"><code>TooltipMode</code></a>, <a href="../../api/maui-labels.html#LabelSelectionExtensions.CenterLabel"><code>.CenterLabel()</code></a></td></tr></tbody></table></div>
+
+<h2 id="data">Data</h2>
+<p>The chart is a <code>D3Chart&lt;double&gt;</code>, so it takes <code>double</code>.</p><p>A single number: the score, 0 to 100.</p><p>The gallery feeds it <code>SampleData.Score</code> from <code>samples/D3.Gallery/Charts/SampleData.cs</code>.</p>
+
+<h2 id="source">Source</h2>
+
+<p>The complete file, as it is in the repository.</p>
+<div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Linq;
+using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;A 270° score gauge (SVG host), drawn on a 300-unit square scaled to fit: zero at lower left,</span>
+<span class="c">/// 100 at lower right, clockwise; track, coloured bands, the fill and a centre number. The scale is a</span>
+<span class="c">/// &lt;see cref=&quot;RadialAxis&quot;/&gt; outside the bands (major ticks every 10 with labels, minor every 5). Hover over the fill:</span>
+<span class="c">/// the score, badged on the scale; over the track, bands or scale: the scale value under the pointer, badged there,</span>
+<span class="c">/// with its band highlighted. The tooltip docks in the gauge&#x27;s opening at the bottom.&lt;/summary&gt;</span>
+public sealed class ScoreRadialChart : D3Chart&lt;double&gt;
+{
+    private const double R = 98, Thickness = 16;
+    private static readonly (double From, double To, string Color)[] Bands = [(0, 45, &quot;var(--negative)&quot;), (45, 80, &quot;var(--warning)&quot;), (80, 100, &quot;var(--positive)&quot;)];
+    private RadialAxis? _axis;
+
+<span class="c">    /// &lt;summary&gt;Score (0…100) to d3 angle (radians, 0 = 12 o&#x27;clock, clockwise).&lt;/summary&gt;</span>
+    private static double Angle(double score) =&gt; (-135 + 270 * Math.Clamp(score, 0, 100) / 100) * Math.PI / 180;
+
+    private static string ArcPath(double from, double to, double inner, double outer) =&gt;
+        D3.Arc().Invoke(new ArcDatum { InnerRadius = inner, OuterRadius = outer, StartAngle = Angle(from), EndAngle = Angle(to) }) ?? &quot;&quot;;
+
+    private static string BandName(double from) =&gt; from switch { &lt; 45 =&gt; &quot;At risk&quot;, &lt; 80 =&gt; &quot;Fair&quot;, _ =&gt; &quot;Good&quot; };
+
+    protected override string? Describe(double data) =&gt; $&quot;Score {Math.Round(data)} out of 100.&quot;;
+
+    private PointF _centre;
+    private double _k = 1;
+
+    public ScoreRadialChart() =&gt; TooltipMode = TooltipMode.Nearest;
+
+<span class="c">    /// &lt;summary&gt;Hit-tests the gauge by radius and angle. Over the fill: the score (badge on the scale at the score).</span>
+<span class="c">    /// Over the unfilled track, the bands or the scale: the scale reading at the pointer (badge at the pointer&#x27;s</span>
+<span class="c">    /// value, the band it falls in highlighted) and how the score compares — one reading, never two. The panel docks</span>
+<span class="c">    /// at the bottom centre, in the gauge&#x27;s opening, clear of the numbers and the badge.&lt;/summary&gt;</span>
+    protected override TooltipHit? FindTooltip(PointF position)
+    {
+        if (_axis is not { } axis) return null;
+        double score = Data;
+        double r = Math.Sqrt(Math.Pow(position.X - _centre.X, 2) + Math.Pow(position.Y - _centre.Y, 2)) / _k;
+        if (r &lt; R - Thickness - 3 || r &gt; R + 12 || axis.ValueAt(position) is not double v) return null;
+        v = Math.Clamp(Math.Round(v), 0, 100);
+        var band = Bands.Last(b =&gt; v &gt;= b.From);
+        TooltipContent content;
+        object key;
+        bool onFill = r &lt;= R + 1 &amp;&amp; v &lt;= score;
+        if (onFill)
+        {
+            var mine = Bands.Last(b =&gt; score &gt;= b.From);
+            content = TooltipContent.Create(&quot;Your score&quot;, score)
+                .Row(&quot;Score&quot;, $&quot;{Math.Round(score)} / 100&quot;, &quot;var(--accent)&quot;)
+                .Row(&quot;Band&quot;, $&quot;{BandName(mine.From)} ({mine.From:0}–{mine.To:0})&quot;, mine.Color)
+                .MarkOn(axis, score, text: ChartKit.Num(Math.Round(score)));
+            key = &quot;score&quot;;
+        }
+        else
+        {
+            double diff = Math.Round(score) - v;
+            content = TooltipContent.Create($&quot;Scale at {v:0}&quot;, v)
+                .Row(&quot;Band&quot;, $&quot;{BandName(band.From)} ({band.From:0}–{band.To:0})&quot;, band.Color)
+                .Row(&quot;Your score&quot;, $&quot;{Math.Round(score)} ({(diff == 0 ? &quot;here&quot; : diff &gt; 0 ? $&quot;{diff:0} above&quot; : $&quot;{-diff:0} below&quot;)})&quot;, &quot;var(--accent)&quot;)
+                .MarkOn(axis, band.From, band.To, &quot;&quot;, band.Color)
+                .MarkOn(axis, v, text: ChartKit.Num(v));
+            key = (&quot;scale&quot;, v);
+        }
+        return new TooltipHit(content)
+        {
+            Key = key,
+            Dock = TooltipDock.Bottom,
+            Avoid = [new RectF(position.X - 6, position.Y - 6, 12, 12)],
+        };
+    }
+
+    protected override void Render(Selection svg, double score, RectF bounds)
+    {
+        double size = Math.Min(bounds.Width, bounds.Height);
+        double k = size / 300;
+        var centre = new PointF(bounds.Center.X, (float)(bounds.Center.Y + 12 * k));
+        var g = ChartKit.Layer(svg, &quot;gauge&quot;)
+            .Attr(&quot;transform&quot;, $&quot;translate({ChartKit.Num(centre.X)},{ChartKit.Num(centre.Y)}) scale({ChartKit.Num(k, &quot;0.####&quot;)})&quot;);
+        _centre = centre;
+        _k = k;
+        var axis = _axis = new RadialAxis(D3.ScaleLinear().Domain([0, 100]))
+        {
+            StartAngle = Angle(0), EndAngle = Angle(100), Center = centre, Radius = (float)((R + 10) * k),
+            TickStep = 10, MinorTicks = 1, TickSize = (float)(7 * k), MinorTickSize = (float)(4 * k), LabelOffset = (float)(10 * k) + 4,
+            LabelFontSize = (float)Math.Clamp(12 * k, 9, 12), ValueFormat = &quot;.0f&quot;,
+        };
+        Axes.Radial.Add(axis);
+        string Rounded() =&gt; ChartKit.Num(Math.Round(score));
+
+        ChartKit.Layer(g, &quot;track&quot;, &quot;path&quot;).Attr(&quot;d&quot;, ArcPath(0, 100, R - Thickness, R)).Attr(&quot;fill&quot;, &quot;var(--rule-faint)&quot;);
+        ChartKit.Layer(g, &quot;bands&quot;).SelectAll(&quot;path&quot;).Data(Bands).Join(&quot;path&quot;)
+            .Attr(&quot;d&quot;, ((double From, double To, string Color) b) =&gt; ArcPath(b.From, b.To, R + 3, R + 7))
+            .Attr(&quot;fill&quot;, ((double From, double To, string Color) b) =&gt; b.Color);
+        ChartKit.Layer(g, &quot;fill&quot;, &quot;path&quot;).Attr(&quot;d&quot;, ArcPath(0, score, R - Thickness, R)).Attr(&quot;fill&quot;, &quot;var(--accent)&quot;);
+
+        double e = Angle(score);
+        ChartKit.Layer(g, &quot;end&quot;, &quot;line&quot;)
+            .Attr(&quot;x1&quot;, Math.Sin(e) * (R - Thickness - 4)).Attr(&quot;y1&quot;, -Math.Cos(e) * (R - Thickness - 4))
+            .Attr(&quot;x2&quot;, Math.Sin(e) * (R + 4)).Attr(&quot;y2&quot;, -Math.Cos(e) * (R + 4))
+            .Attr(&quot;stroke&quot;, &quot;var(--ink)&quot;).Attr(&quot;stroke-width&quot;, 3);
+
+<span class="c">        // Centre label: the score and its caption (a data label: hidden with the labels toggle).</span>
+        ChartKit.Layer(g, &quot;centre&quot;).Call(c =&gt;
+        {
+            if (ShowDataLabels) c.CenterLabel(Rounded(), &quot;SCORE / 100&quot;, new PointF(0, -4), 56, 12);
+            else c.SelectAll(&quot;*&quot;).Remove();
+        });
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<details class='more'><summary>Helpers it uses: ChartKit.cs</summary><div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using D3Net;
+using D3Net.Maui;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;Small helpers shared by the gallery charts.&lt;/summary&gt;</span>
+internal static class ChartKit
+{
+<span class="c">    /// &lt;summary&gt;The one element &lt;c&gt;&amp;lt;tag class=&quot;cls&quot;&amp;gt;&lt;/c&gt; under &lt;paramref name=&quot;parent&quot;/&gt;, created on first use</span>
+<span class="c">    /// (a one-datum join, so re-renders reuse it).&lt;/summary&gt;</span>
+    public static Selection Layer(Selection parent, string cls, string tag = &quot;g&quot;) =&gt;
+        parent.SelectAll(tag + &quot;.&quot; + cls).Data([0]).Join(tag).Attr(&quot;class&quot;, cls);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s plot group: a &lt;c&gt;g&lt;/c&gt; translated to the plot rectangle&#x27;s corner, so the chart can draw</span>
+<span class="c">    /// in local coordinates (0…width, 0…height) while the host reserves room for titles and legends.&lt;/summary&gt;</span>
+    public static Selection Plot(Selection svg, Microsoft.Maui.Graphics.RectF bounds) =&gt;
+        Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, $&quot;translate({Num(bounds.X)},{Num(bounds.Y)})&quot;);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s root group for host-managed axes: the axes&#x27; scales are ranged in view coordinates, so the</span>
+<span class="c">    /// group is not translated.&lt;/summary&gt;</span>
+    public static Selection Root(Selection svg) =&gt; Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, &quot;translate(0,0)&quot;);
+
+<span class="c">    /// &lt;summary&gt;Money tick labels per value (&quot;$200&quot;, &quot;$1.5k&quot;, &quot;$12k&quot;): d3&#x27;s &lt;c&gt;scale.tickFormat(count, &quot;$~s&quot;)&lt;/c&gt; fixes</span>
+<span class="c">    /// the SI prefix of the largest tick for every label (&quot;$0.2k&quot;); this formats each tick on its own.&lt;/summary&gt;</span>
+    public static ChartAxis MoneyTicks(this ChartAxis axis)
+    {
+        var f = D3.Format(&quot;$~s&quot;);
+        axis.Formatter = v =&gt; f.Invoke(Convert.ToDouble(v, CultureInfo.InvariantCulture));
+        return axis;
+    }
+
+<span class="c">    /// &lt;summary&gt;d3-format a number (&quot;$,.0f&quot;, &quot;.1%&quot;, &quot;~s&quot;…).&lt;/summary&gt;</span>
+    public static string Fmt(string specifier, double v) =&gt; D3.Format(specifier).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;&quot;$1,234&quot;.&lt;/summary&gt;</span>
+    public static string Usd(double v) =&gt; D3.Format(&quot;$,.0f&quot;).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;d3-time-format a date (&quot;%b %-d&quot;…).&lt;/summary&gt;</span>
+    public static string Date(string specifier, DateTime d) =&gt; D3.TimeFormat(specifier).Invoke(d);
+
+<span class="c">    /// &lt;summary&gt;An empty list when labels are off (a label join with no data removes the labels).&lt;/summary&gt;</span>
+    public static IReadOnlyList&lt;T&gt; When&lt;T&gt;(bool on, IReadOnlyList&lt;T&gt; items) =&gt; on ? items : Array.Empty&lt;T&gt;();
+
+<span class="c">    /// &lt;summary&gt;An embedded data file (&lt;c&gt;Charts/Data/&amp;lt;name&amp;gt;&lt;/c&gt;) as text.&lt;/summary&gt;</span>
+    public static string Resource(string name)
+    {
+        using var stream = typeof(GalleryCatalog).Assembly.GetManifestResourceStream(&quot;D3Gallery.&quot; + name)
+            ?? throw new FileNotFoundException(&quot;Missing embedded resource D3Gallery.&quot; + name);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+<span class="c">    /// &lt;summary&gt;&quot;$7k&quot;, &quot;$950&quot;, &quot;-$1.2k&quot;.&lt;/summary&gt;</span>
+    public static string Money(double v)
+    {
+        string sign = v &lt; 0 ? &quot;-&quot; : &quot;&quot;;
+        v = Math.Abs(v);
+        if (v &gt;= 1000)
+        {
+            double k = v / 1000;
+            return sign + &quot;$&quot; + (k &gt;= 10 || Math.Abs(k - Math.Round(k)) &lt; 0.05 ? Math.Round(k).ToString(CultureInfo.InvariantCulture) : k.ToString(&quot;0.0&quot;, CultureInfo.InvariantCulture)) + &quot;k&quot;;
+        }
+        return sign + &quot;$&quot; + Math.Round(v).ToString(CultureInfo.InvariantCulture);
+    }
+
+    public static string Num(double v, string format = &quot;0.##&quot;) =&gt; v.ToString(format, CultureInfo.InvariantCulture);
+
+<span class="c">    /// &lt;summary&gt;The points of a polyline as an SVG path (&quot;M x,y L x,y …&quot;).&lt;/summary&gt;</span>
+    public static string PathOf(IEnumerable&lt;(double X, double Y)&gt; points)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var (x, y) in points)
+            sb.Append(sb.Length == 0 ? &#x27;M&#x27; : &#x27;L&#x27;).Append(Num(x, &quot;0.###&quot;)).Append(&#x27;,&#x27;).Append(Num(y, &quot;0.###&quot;));
+        return sb.ToString();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></details>
+
+<h2 id="use">Put it on a page</h2>
+<p>Compile the gallery's chart folder into your app (see <a href="../../guides/getting-started.html#gallery">Getting started</a>) or copy the file and the types it uses. Then, in C#:</p>
+<div class="code" data-lang="csharp"><pre><code>var chart = new ScoreRadialChart { HeightRequest = 320 };
+chart.Show(SampleData.Score);
+var page = new ContentPage { Content = new VerticalStackLayout { Padding = 16, Children = { chart } } };</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or in XAML, with <code>xmlns:charts="clr-namespace:D3Gallery.Charts"</code> and a view model property of type <code>double</code>:</p>
+<div class="code" data-lang="xml"><pre><code>&lt;charts:ScoreRadialChart HeightRequest=&quot;320&quot; Data=&quot;{Binding Score}&quot; /&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="adapt">Adapt it</h2>
+<ul><li>The gauge spans 270°: change <code>Angle</code> for another sweep, and the axis <code>StartAngle</code> / <code>EndAngle</code> follow it.</li><li>Bands: edit <code>Bands</code> (ranges and token colours); the tooltip names come from <code>BandName</code>.</li><li>Ticks come from the <code>RadialAxis</code> (<code>TickStep = 10</code>, <code>MinorTicks = 1</code>), never typed by hand.</li></ul>
+<p>See also: <a href="../../guides/charts/forecast-line.html">Balance forecast</a>, <a href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a>, <a href="../../guides/charts/pair-bars.html">Money in / out</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../../guides/charts/burndown.html"><span>Previous</span>Debt burndown</a><a class="pager-next" rel="next" href="../../guides/charts/line-update.html"><span>Next</span>Line with animated update</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../../guides/index.html">Guides</a></li><li><a href="../../api/index.html">API</a></li><li><a href="../../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../../js/site.js" defer></script>
+
+</body></html>

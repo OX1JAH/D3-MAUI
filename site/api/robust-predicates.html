@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>robust-predicates API · D3-MAUI</title>
+<meta name="description" content="API reference for robust-predicates (support module) in D3-MAUI: 1 types, 8 members.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/api/robust-predicates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="robust-predicates API · D3-MAUI">
+<meta property="og:description" content="API reference for robust-predicates (support module) in D3-MAUI: 1 types, 8 members.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/api/robust-predicates.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="robust-predicates API · D3-MAUI">
+<meta name="twitter:description" content="API reference for robust-predicates (support module) in D3-MAUI: 1 types, 8 members.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../css/api.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html">Guides</a><a href="../api/index.html" aria-current="page">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap api" data-api><div class="api-layout"><aside class="api-side"><details class="api-toc" data-toc><summary>On this page</summary><nav aria-label="On this page"><ol><li><a class="sec" href="#s-types">Types</a><ol><li><a href="#RobustPredicates"><code>RobustPredicates</code></a></li></ol></li></ol></nav></details><details class="api-mods"><summary>All modules</summary><nav aria-label="API modules"><p class="lbl">D3 modules</p><ul><li><a href="array.html">d3-array</a></li><li><a href="axis.html">d3-axis</a></li><li><a href="brush.html">d3-brush</a></li><li><a href="chord.html">d3-chord</a></li><li><a href="color.html">d3-color</a></li><li><a href="contour.html">d3-contour</a></li><li><a href="delaunay.html">d3-delaunay</a></li><li><a href="dispatch.html">d3-dispatch</a></li><li><a href="drag.html">d3-drag</a></li><li><a href="dsv.html">d3-dsv</a></li><li><a href="ease.html">d3-ease</a></li><li><a href="fetch.html">d3-fetch</a></li><li><a href="force.html">d3-force</a></li><li><a href="format.html">d3-format</a></li><li><a href="geo.html">d3-geo</a></li><li><a href="hierarchy.html">d3-hierarchy</a></li><li><a href="interpolate.html">d3-interpolate</a></li><li><a href="path.html">d3-path</a></li><li><a href="polygon.html">d3-polygon</a></li><li><a href="quadtree.html">d3-quadtree</a></li><li><a href="random.html">d3-random</a></li><li><a href="scale.html">d3-scale</a></li><li><a href="scale-chromatic.html">d3-scale-chromatic</a></li><li><a href="selection.html">d3-selection</a></li><li><a href="shape.html">d3-shape</a></li><li><a href="time.html">d3-time</a></li><li><a href="time-format.html">d3-time-format</a></li><li><a href="timer.html">d3-timer</a></li><li><a href="transition.html">d3-transition</a></li><li><a href="zoom.html">d3-zoom</a></li></ul><p class="lbl">Support</p><ul><li><a href="core.html">Core</a></li><li><a href="dom.html">Dom</a></li><li><a href="internmap.html">internmap</a></li><li><a href="delaunator.html">delaunator</a></li><li><a href="robust-predicates.html" aria-current="page">robust-predicates</a></li></ul><p class="lbl">D3.Maui</p><ul><li><a href="maui-views.html">D3.Maui Views</a></li><li><a href="maui-charts.html">D3.Maui Charts</a></li><li><a href="maui-axes.html">D3.Maui Axes</a></li><li><a href="maui-tooltips.html">D3.Maui Tooltips</a></li><li><a href="maui-labels.html">D3.Maui Labels</a></li><li><a href="maui-input.html">D3.Maui Input</a></li><li><a href="maui-rendering.html">D3.Maui Rendering</a></li><li><a href="maui-drawing.html">D3.Maui Drawing</a></li><li><a href="maui-layout.html">D3.Maui Layout</a></li><li><a href="maui-timing.html">D3.Maui Timing</a></li></ul></nav></details></aside><article class="api-main"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">API</a> <span aria-hidden="true">/</span> <span>robust-predicates</span></nav><div class="api-search" data-api-search hidden><label for="api-q" class="lbl">Search the API</label><div class="api-search__box"><input id="api-q" type="search" role="combobox" aria-expanded="false" aria-controls="api-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type a name, e.g. ScaleLinear or scaleLinear"><kbd>/</kbd></div><ul id="api-results" role="listbox" aria-label="Search results" hidden></ul><p class="api-search__status" role="status" aria-live="polite"></p></div><header class="api-head"><p class="eyebrow">Support · namespace D3Net</p><h1>robust-predicates</h1><p class="lede">Exact orientation and in-circle tests (port of the robust-predicates package).</p><p class="facts">1 type · 8 members · <a href="https://github.com/OX1JAH/D3-MAUI/tree/main/src/D3/RobustPredicates" rel="external">src/D3/RobustPredicates</a></p></header><section class="api-sec" aria-labelledby="s-types"><h2 id="s-types">Types</h2><section class="type" id="RobustPredicates"><h3 class="th"><a class="anchor" href="#RobustPredicates">RobustPredicates</a></h3><p class="meta"><span class="kind">class</span><span class="kind">D3Net</span></p><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">class</span> <a class="t" href="#RobustPredicates">RobustPredicates</a></code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Fast robust predicates for computational geometry (port of the robust-predicates package v3.0.3 by Vladimir Agafonkin, itself a port of Jonathan Shewchuk&#x27;s adaptive-precision floating-point predicates). Exported members: <a href="#RobustPredicates.Orient2D"><code>Orient2D</code></a>, <a href="#RobustPredicates.Orient2DFast"><code>Orient2DFast</code></a>, <a href="#RobustPredicates.Orient3D"><code>Orient3D</code></a>, <a href="#RobustPredicates.Orient3DFast"><code>Orient3DFast</code></a>, <a href="#RobustPredicates.InCircle"><code>InCircle</code></a>, <a href="#RobustPredicates.InCircleFast"><code>InCircleFast</code></a>, <a href="#RobustPredicates.InSphere"><code>InSphere</code></a>, <a href="#RobustPredicates.InSphereFast"><code>InSphereFast</code></a>. Unlike Shewchuk&#x27;s original code, all functions assume the y axis is oriented downwards.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Incircle.cs#L8" rel="external">Source</a></p><div class="type-index"><span class="lbl">Members</span><ul class="chips"><li><a href="#RobustPredicates.InCircle"><code>InCircle()</code></a></li><li><a href="#RobustPredicates.InCircleFast"><code>InCircleFast()</code></a></li><li><a href="#RobustPredicates.InSphere"><code>InSphere()</code></a></li><li><a href="#RobustPredicates.InSphereFast"><code>InSphereFast()</code></a></li><li><a href="#RobustPredicates.Orient2D"><code>Orient2D()</code></a></li><li><a href="#RobustPredicates.Orient2DFast"><code>Orient2DFast()</code></a></li><li><a href="#RobustPredicates.Orient3D"><code>Orient3D()</code></a></li><li><a href="#RobustPredicates.Orient3DFast"><code>Orient3DFast()</code></a></li></ul></div><h4 class="gh">Methods</h4><section class="member" id="RobustPredicates.InCircle"><h5 class="mh"><a class="anchor" href="#RobustPredicates.InCircle">RobustPredicates.InCircle()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">InCircle</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Robust 2D in-circle test. Returns a positive value if the point d lies outside the circle passing through a, b and c, a negative value if it lies inside, and zero if the four points are cocircular. The points a, b and c must be in counterclockwise order, or the sign of the result will be reversed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Incircle.cs#L737" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.InCircleFast"><h5 class="mh"><a class="anchor" href="#RobustPredicates.InCircleFast">RobustPredicates.InCircleFast()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">InCircleFast</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Simple, approximate, non-robust version of <a href="#RobustPredicates.InCircle"><code>InCircle</code></a>. Use when robustness isn&#x27;t needed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Incircle.cs#L777" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.InSphere"><h5 class="mh"><a class="anchor" href="#RobustPredicates.InSphere">RobustPredicates.InSphere()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">InSphere</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">az</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">bz</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">cz</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>,
+    <span class="k">double</span> <span class="p">dz</span>,
+    <span class="k">double</span> <span class="p">ex</span>,
+    <span class="k">double</span> <span class="p">ey</span>,
+    <span class="k">double</span> <span class="p">ez</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Robust 3D in-sphere test. Returns a positive value if the point e lies outside the sphere passing through a, b, c and d, a negative value if it lies inside, and zero if the five points are cospherical. The points a, b, c and d must have a positive orientation (as defined by <a href="#RobustPredicates.Orient3D"><code>Orient3D</code></a>), or the sign of the result will be reversed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Insphere.cs#L699" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.InSphereFast"><h5 class="mh"><a class="anchor" href="#RobustPredicates.InSphereFast">RobustPredicates.InSphereFast()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">InSphereFast</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">az</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">bz</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">cz</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>,
+    <span class="k">double</span> <span class="p">dz</span>,
+    <span class="k">double</span> <span class="p">ex</span>,
+    <span class="k">double</span> <span class="p">ey</span>,
+    <span class="k">double</span> <span class="p">ez</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Simple, approximate, non-robust version of <a href="#RobustPredicates.InSphere"><code>InSphere</code></a>. Use when robustness isn&#x27;t needed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Insphere.cs#L766" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.Orient2D"><h5 class="mh"><a class="anchor" href="#RobustPredicates.Orient2D">RobustPredicates.Orient2D()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">Orient2D</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Robust 2D orientation test. Returns a positive value if the points a, b and c occur in counterclockwise order (c lies to the left of the directed line ab), a negative value if they occur in clockwise order (c lies to the right of ab), and zero if they are collinear. The result is also an approximation of twice the signed area of the triangle abc. Unlike Shewchuk&#x27;s original code, the y axis is assumed to point downwards.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Orient2d.cs#L197" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.Orient2DFast"><h5 class="mh"><a class="anchor" href="#RobustPredicates.Orient2DFast">RobustPredicates.Orient2DFast()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">Orient2DFast</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Simple, approximate, non-robust version of <a href="#RobustPredicates.Orient2D"><code>Orient2D</code></a>. Use when robustness isn&#x27;t needed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Orient2d.cs#L210" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.Orient3D"><h5 class="mh"><a class="anchor" href="#RobustPredicates.Orient3D">RobustPredicates.Orient3D()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">Orient3D</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">az</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">bz</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">cz</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>,
+    <span class="k">double</span> <span class="p">dz</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Robust 3D orientation test. Returns a positive value if the point d lies above the plane passing through a, b and c (a, b and c appear in counterclockwise order when viewed from d), a negative value if d lies below the plane, and zero if the points are coplanar. The result is also an approximation of six times the signed volume of the tetrahedron abcd.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Orient3d.cs#L436" rel="external">Source</a></p></div></section><section class="member" id="RobustPredicates.Orient3DFast"><h5 class="mh"><a class="anchor" href="#RobustPredicates.Orient3DFast">RobustPredicates.Orient3DFast()</a></h5><p class="meta"><span class="kind">method</span></p><div class="overload"><div class="code sig" translate="no"><pre><code><span class="k">public</span> <span class="k">static</span> <span class="k">double</span> <span class="m">Orient3DFast</span>(
+    <span class="k">double</span> <span class="p">ax</span>,
+    <span class="k">double</span> <span class="p">ay</span>,
+    <span class="k">double</span> <span class="p">az</span>,
+    <span class="k">double</span> <span class="p">bx</span>,
+    <span class="k">double</span> <span class="p">by</span>,
+    <span class="k">double</span> <span class="p">bz</span>,
+    <span class="k">double</span> <span class="p">cx</span>,
+    <span class="k">double</span> <span class="p">cy</span>,
+    <span class="k">double</span> <span class="p">cz</span>,
+    <span class="k">double</span> <span class="p">dx</span>,
+    <span class="k">double</span> <span class="p">dy</span>,
+    <span class="k">double</span> <span class="p">dz</span>
+)</code></pre><button class="copy" type="button" aria-label="Copy signature">Copy</button></div><div class="doc-summary">Simple, approximate, non-robust version of <a href="#RobustPredicates.Orient3D"><code>Orient3D</code></a>. Use when robustness isn&#x27;t needed.</div><p class="links"><a class="src" href="https://github.com/OX1JAH/D3-MAUI/blob/main/src/D3/RobustPredicates/Orient3d.cs#L476" rel="external">Source</a></p></div></section></section></section></article></div></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+<script src="../js/api.js" defer></script>
+</body></html>

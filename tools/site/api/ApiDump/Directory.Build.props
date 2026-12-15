@@ -1,0 +1,6 @@
+<Project>
+  <!-- Keep this tool's bin/obj out of the source tree. -->
+  <PropertyGroup>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)../../../../.work/site-api/apidump</ArtifactsPath>
+  </PropertyGroup>
+</Project>

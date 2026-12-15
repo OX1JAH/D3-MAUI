@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ox1jah.github.io/D3-MAUI/sitemap.xml

@@ -2,6 +2,11 @@
 
 A full C# port of [D3 7.9.2](https://d3js.org) for .NET 10, plus a .NET MAUI layer that draws D3 output natively.
 
+Version <!--version-->1.00<!--/version--> · pre-release: Mac Catalyst and iOS; Android and Windows are not built yet; no NuGet package yet.
+Website, guides and API reference: **https://ox1jah.github.io/D3-MAUI/**
+
+<p align="center"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/forecast-line.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/forecast-line-900x520-dark-hover.png"><img src="site/assets/charts/forecast-line-900x520-light-hover.png" alt="Balance forecast drawn by D3-MAUI: a line with a forecast band, a crosshair with value badges on both axes and a tooltip" width="860"></picture></a></p>
+
 - **`src/D3`** (`D3.csproj`, namespace `D3Net`): every D3 module (array, scale, shape, axis, selection,
   transition, zoom, brush, drag, force, hierarchy, geo, chord, contour, delaunay, color, interpolate, format,
   time, …) behind one static entry point, `D3`. Pure `net10.0`, no MAUI dependency. Browser-dependent modules run
@@ -13,8 +18,25 @@ A full C# port of [D3 7.9.2](https://d3js.org) for .NET 10, plus a .NET MAUI lay
 - **`samples/D3.Gallery`**: a runnable MAUI app (Mac Catalyst, iOS) with finance-style charts and core D3 demos.
 - **`tests/`**: `D3.Tests` (the port's tests: upstream test suites plus node-exact comparisons) and
   `D3.Maui.Tests` (renderer, input, timer and chart-host tests, plus headless PNG renders).
-- **`docs/port/`**: the port plan, live status, porting rules and one report per module. The MAUI layer is
-  described in `docs/port/reports/Maui.md`.
+- **Website** (https://ox1jah.github.io/D3-MAUI/): getting started, the chart hosts, a cookbook page per gallery chart with its full source,
+  topic guides and the API reference. Its generator is `tools/site/`.
+
+## Charts
+
+Every image is drawn by the library on the Apple canvas (light or dark, following your GitHub theme). Each links to its cookbook page with the full source. All of them: https://ox1jah.github.io/D3-MAUI/charts.html
+
+<table>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/forecast-line.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/forecast-line-900x520-dark-hover.png"><img src="site/assets/charts/forecast-line-900x520-light-hover.png" alt="Balance forecast chart drawn by D3-MAUI" width="270"></picture><br><sub>Balance forecast</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/forecast-line-canvas.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/forecast-line-canvas-900x520-dark-hover.png"><img src="site/assets/charts/forecast-line-canvas-900x520-light-hover.png" alt="Balance forecast (canvas) chart drawn by D3-MAUI" width="270"></picture><br><sub>Balance forecast (canvas)</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/pair-bars.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/pair-bars-900x520-dark-hover.png"><img src="site/assets/charts/pair-bars-900x520-light-hover.png" alt="Money in / out chart drawn by D3-MAUI" width="270"></picture><br><sub>Money in / out</sub></a></td></tr>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/share-bars.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/share-bars-900x520-dark-hover.png"><img src="site/assets/charts/share-bars-900x520-light-hover.png" alt="Spending share chart drawn by D3-MAUI" width="270"></picture><br><sub>Spending share</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/burndown.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/burndown-900x520-dark-hover.png"><img src="site/assets/charts/burndown-900x520-light-hover.png" alt="Debt burndown chart drawn by D3-MAUI" width="270"></picture><br><sub>Debt burndown</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/score-radial.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/score-radial-900x520-dark-hover.png"><img src="site/assets/charts/score-radial-900x520-light-hover.png" alt="Score gauge chart drawn by D3-MAUI" width="270"></picture><br><sub>Score gauge</sub></a></td></tr>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/line-update.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/line-update-900x520-dark-hover.png"><img src="site/assets/charts/line-update-900x520-light-hover.png" alt="Line with animated update chart drawn by D3-MAUI" width="270"></picture><br><sub>Line with animated update</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/stacked-area.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/stacked-area-900x520-dark-hover.png"><img src="site/assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area chart drawn by D3-MAUI" width="270"></picture><br><sub>Stacked area</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/donut.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/donut-900x520-dark-hover.png"><img src="site/assets/charts/donut-900x520-light-hover.png" alt="Donut with labels chart drawn by D3-MAUI" width="270"></picture><br><sub>Donut with labels</sub></a></td></tr>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/bar-axes.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/bar-axes-900x520-dark-hover.png"><img src="site/assets/charts/bar-axes-900x520-light-hover.png" alt="Bar chart chart drawn by D3-MAUI" width="270"></picture><br><sub>Bar chart</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/scatter-zoom.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/scatter-zoom-900x520-dark-hover.png"><img src="site/assets/charts/scatter-zoom-900x520-light-hover.png" alt="Zoomable scatter chart drawn by D3-MAUI" width="270"></picture><br><sub>Zoomable scatter</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/brush.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/brush-900x520-dark-hover.png"><img src="site/assets/charts/brush-900x520-light-hover.png" alt="Brushable series chart drawn by D3-MAUI" width="270"></picture><br><sub>Brushable series</sub></a></td></tr>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/force-graph.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/force-graph-900x520-dark-hover.png"><img src="site/assets/charts/force-graph-900x520-light-hover.png" alt="Force-directed graph chart drawn by D3-MAUI" width="270"></picture><br><sub>Force-directed graph</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/treemap.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/treemap-900x520-dark-hover.png"><img src="site/assets/charts/treemap-900x520-light-hover.png" alt="Treemap chart drawn by D3-MAUI" width="270"></picture><br><sub>Treemap</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/chord.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/chord-900x520-dark-hover.png"><img src="site/assets/charts/chord-900x520-light-hover.png" alt="Chord diagram chart drawn by D3-MAUI" width="270"></picture><br><sub>Chord diagram</sub></a></td></tr>
+<tr><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/us-map.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/us-map-900x520-dark-hover.png"><img src="site/assets/charts/us-map-900x520-light-hover.png" alt="US states map chart drawn by D3-MAUI" width="270"></picture><br><sub>US states map</sub></a></td><td align="center" valign="top"><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/color-swatches.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/color-swatches-900x520-dark-hover.png"><img src="site/assets/charts/color-swatches-900x520-light-hover.png" alt="Colour scales chart drawn by D3-MAUI" width="270"></picture><br><sub>Colour scales</sub></a></td></tr>
+</table>
+
+Phone size (390×300) and with a tooltip:
+
+<p><a href="https://ox1jah.github.io/D3-MAUI/guides/charts/stacked-area.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/stacked-area-390x300-dark-hover.png"><img src="site/assets/charts/stacked-area-390x300-light-hover.png" alt="Stacked area chart at phone size with a docked tooltip" width="300"></picture></a> <a href="https://ox1jah.github.io/D3-MAUI/guides/charts/pair-bars.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/charts/pair-bars-900x520-dark-hover.png"><img src="site/assets/charts/pair-bars-900x520-light-hover.png" alt="Paired bars with the hovered month highlighted, axis badges and a tooltip" width="520"></picture></a></p>
 
 ## Layout
 
@@ -27,7 +49,7 @@ src/D3.Maui/         the MAUI layer (net10.0; net10.0-ios; net10.0-maccatalyst; 
 tests/D3.Tests/      port tests (xUnit)
 tests/D3.Maui.Tests/ MAUI-layer tests (xUnit, headless, net10.0)
 samples/D3.Gallery/  gallery app
-docs/port/           plan, status, rules, per-module reports
+site/                the website (GitHub Pages); built by tools/site/build.py
 upstream/, d3-main/  read-only JavaScript references
 ```
 
@@ -45,8 +67,8 @@ dotnet build samples/D3.Gallery/D3.Gallery.csproj -t:Run -f net10.0-maccatalyst 
 
 `D3.Maui.Tests` also renders every gallery chart and a few reference SVGs (made by real d3 in node) to PNG files in
 `.work/Maui/renders/`, using Microsoft.Maui.Graphics.Skia. Those are Skia renders and do not prove what the
-platform draws. To render every chart with the real Apple canvas (no window opens), see "Platform verification"
-in `docs/port/reports/Maui.md`.
+platform draws. The chart images in this README and on the website are drawn by the real Apple canvas: the gallery's
+snapshot mode (`samples/D3.Gallery/SnapshotMode.cs`) renders every chart off-screen, with no window.
 
 **Rider**: open `D3.sln` (or `D3.Core.slnf` for a lighter session). Select the `D3.Gallery` run configuration with
 the Mac Catalyst target to launch the app. Tests run from the Unit Tests window.
@@ -294,6 +316,10 @@ using (DesignTokens.Global.BeginUpdate())          // one repaint for the whole 
 - `positive`, `warning`, `negative`, `on-accent` and `accent-dim` are offered to chart code (`var(--positive)`); the
   library itself does not draw with them.
 
+<p><a href="https://ox1jah.github.io/D3-MAUI/guides/theming.html"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/theme/forecast-line-custom-dark.png"><img src="site/assets/theme/forecast-line-custom-light.png" alt="The forecast chart in the gallery's sample custom theme: warm colours and a serif font, set only through tokens" width="600"></picture></a></p>
+
+The gallery's sample custom theme (`GalleryTheme.ApplyCustom`), set only through tokens.
+
 | Token | Used for | When not set (light / dark) |
 |---|---|---|
 | `color-scheme` | Which built-in values unset tokens take: light or dark. | dark when the nearest ink set is light or the nearest bg set is dark, else light |
@@ -345,6 +371,6 @@ them follow the theme.
 
 ## More
 
-- `docs/port/reports/Maui.md`: MAUI-layer design, type list, the full data-feeding example, platform support,
-  SVG coverage and known gaps.
-- `docs/port/PLAN.md`, `docs/port/STATUS.md`, `docs/port/PORTING_RULES.md`: how the port was made and verified.
+- Website: https://ox1jah.github.io/D3-MAUI/ (guides, chart cookbook, API reference).
+- Getting started: https://ox1jah.github.io/D3-MAUI/guides/getting-started.html
+- Platforms and known limits: https://ox1jah.github.io/D3-MAUI/guides/platforms.html

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scales and axes · D3-MAUI</title>
+<meta name="description" content="Axes over any D3 scale: ticks, formats, gridlines, plot lines and bands, radial axes, colour legends.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/scales-axes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Scales and axes · D3-MAUI">
+<meta property="og:description" content="Axes over any D3 scale: ticks, formats, gridlines, plot lines and bands, radial axes, colour legends.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/scales-axes.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scales and axes · D3-MAUI">
+<meta name="twitter:description" content="Axes over any D3 scale: ticks, formats, gridlines, plot lines and bands, radial axes, colour legends.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html" aria-current="page">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Scales and axes</h1><p class="lede">Axes are declared over D3 scales; the host measures, lays out and paints them.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#declare">Declare axes, the host lays them out</a></li><li><a href="#scales">Scales</a></li><li><a href="#ticks">Ticks come from the scale</a></li><li><a href="#options">More options</a></li><li><a href="#chartaxis">ChartAxis properties</a></li><li><a href="#series">Series</a></li><li><a href="#radial">Radial axes</a></li><li><a href="#colorlegend">Colour legends</a></li><li><a href="#zoom">Zoomed axes</a></li></ol></nav>
+<h2 id="declare">Declare axes, the host lays them out</h2>
+<p>Override <code>ConfigureAxes(data)</code> and set <a href="../api/maui-axes.html#ChartAxes.X"><code>Axes.X</code></a>, <code>Axes.Y</code> and, for secondary axes, <code>Axes.X2</code> / <code>Axes.Y2</code>, each a <a href="../api/maui-axes.html#ChartAxis"><code>ChartAxis</code></a> over a D3 scale. Register the series there too. The host then measures the labels, reserves the margins, nices the domains, ranges every scale to the plot in view coordinates and calls <code>Render</code> with that plot. Read the ranged scale back with <code>ScaleAs&lt;T&gt;()</code>.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed record Day(DateTime Date, double Value, double Change);</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code" data-lang="csharp"><pre><code>public sealed class BalanceChart : D3Chart&lt;IReadOnlyList&lt;Day&gt;&gt;
+{
+    public BalanceChart() =&gt; TooltipMode = TooltipMode.NearestX;
+
+    protected override void ConfigureAxes(IReadOnlyList&lt;Day&gt; data)
+    {
+        Axes.X = ChartAxis.Bottom(D3.ScaleTime().Domain([data[0].Date, data[^1].Date]))
+            .WithFormat(null, &quot;%a, %b %-d, %Y&quot;);                       <span class="c">// ticks from the scale; value format for badges</span>
+        Axes.Y = ChartAxis.Left(D3.ScaleLinear().Domain([0, data.Max(d =&gt; d.Value)]))
+            .WithTitle(&quot;Balance&quot;).WithUnit(&quot;USD&quot;).WithFormat(&quot;$~s&quot;, &quot;$,.0f&quot;).WithMinorTicks(1);
+        Axes.X.PlotLines.Add(new AxisPlotLine(DateTime.Today, &quot;Today&quot;));
+        Series.Add(&quot;Balance&quot;, &quot;var(--accent)&quot;, data, d =&gt; d.Date, d =&gt; d.Value);   <span class="c">// hover, tooltip, legend</span>
+    }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;Day&gt; data, RectF plot)
+    {
+        var x = Axes.X!.ScaleAs&lt;ScaleTime&lt;double, double&gt;&gt;();       <span class="c">// already ranged to the plot</span>
+        var y = Axes.Y!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
+        svg.SelectAll(&quot;path&quot;).Data([data]).Join(&quot;path&quot;).Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;)
+            .Attr(&quot;d&quot;, D3.Line&lt;Day&gt;(d =&gt; x.Invoke(d.Date), d =&gt; y.Invoke(d.Value)).Invoke(data));
+    }
+
+    protected override TooltipContent? ComposeTooltip(AxisHover hover)
+    {
+        var c = hover.CreateDefaultContent();          <span class="c">// &quot;Day: Mon, May 4, 2026&quot; + one row per series</span>
+        if (hover.Points.FirstOrDefault()?.Datum is Day d) c.Row(&quot;Change&quot;, D3.Format(&quot;+$,.0f&quot;).Invoke(d.Change));
+        return c;
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="scales">Scales</h2>
+<p><code>ChartAxis.Bottom</code>, <code>Left</code>, <code>Right</code> and <code>Top</code> take the D3 scales an axis can show:</p>
+<div class="table-wrap"><table><thead><tr><th>Scale</th><th>Create it with</th><th>Notes</th></tr></thead><tbody><tr><td>Linear</td><td><a href="../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a></td><td>Nice by default</td></tr><tr><td>Log</td><td><a href="../api/scale.html#ScaleLog"><code>D3.ScaleLog</code></a></td><td>Minor ticks at 2…9 per decade</td></tr><tr><td>Pow / sqrt</td><td><a href="../api/scale.html#ScalePow"><code>D3.ScalePow</code></a>, <a href="../api/scale.html#ScaleSqrt"><code>D3.ScaleSqrt</code></a></td><td></td></tr><tr><td>Symlog</td><td><a href="../api/scale.html#ScaleSymlog"><code>D3.ScaleSymlog</code></a></td><td></td></tr><tr><td>Time</td><td><a href="../api/scale.html#ScaleTime"><code>D3.ScaleTime</code></a>, <a href="../api/scale.html#ScaleUtc"><code>D3.ScaleUtc</code></a></td><td>Two label levels (day, then month; month, then year)</td></tr><tr><td>Band</td><td><a href="../api/scale.html#ScaleBand"><code>D3.ScaleBand</code></a></td><td>Categories; hover highlights the band</td></tr><tr><td>Point</td><td><a href="../api/scale.html#ScalePoint"><code>D3.ScalePoint</code></a></td><td>Categories at points</td></tr></tbody></table></div>
+
+<h2 id="ticks">Ticks come from the scale</h2>
+<p>Major and minor ticks, gridlines and labels always come from the scale (<code>scale.ticks</code>, <code>scale.tickFormat</code>); nothing is typed by hand. You steer them with <code>TickCount</code>, <code>TickStep</code>, <code>TickInterval</code> (time) or <code>MinorTicks</code>. <code>Format</code> is passed to <code>scale.tickFormat(count, specifier)</code>, so the precision follows the tick step; <code>ValueFormat</code> formats exact values in badges and tooltips.</p>
+<p>Labels that would collide are thinned, or rotated 45° when that keeps more of them (<code>AllowRotation</code>). d3's <code>tickFormat(count, "$~s")</code> fixes the SI prefix of the largest tick for every label ("$0.2k"); for per-value money labels the gallery sets a <code>Formatter</code>:</p>
+<div class="code" data-lang="csharp"><pre><code>public static ChartAxis MoneyTicks(this ChartAxis axis)
+{
+    var f = D3.Format(&quot;$~s&quot;);
+    axis.Formatter = v =&gt; f.Invoke(Convert.ToDouble(v, CultureInfo.InvariantCulture));
+    return axis;
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="options">More options</h2>
+<div class="code" data-lang="csharp"><pre><code>var y = ChartAxis.Left(D3.ScaleLog().Domain([1, 100_000]))
+    .WithTitle(&quot;Volume&quot;).WithFormat(&quot;~s&quot;, &quot;,.0f&quot;).WithTicks(5);
+y.ShowDomainLine = false;                       <span class="c">// no vertical rule</span>
+y.Nice = false;                                 <span class="c">// keep the domain exactly as given</span>
+y.PlotBands.Add(new AxisPlotBand(1_000.0, 10_000.0, &quot;var(--accent-dim)&quot;, &quot;Normal&quot;));
+Axes.Y = y;
+
+<span class="c">// A second value axis on the right, for a series in other units</span>
+Axes.Y2 = ChartAxis.Right(D3.ScaleLinear().Domain([0, 1])).WithTitle(&quot;Share&quot;).WithFormat(&quot;%&quot;, &quot;.1%&quot;);
+Axes.X = ChartAxis.Bottom(D3.ScaleTime().Domain([data[0].Date, data[^1].Date]));
+Series.Add(&quot;Volume&quot;, &quot;var(--accent)&quot;, data, d =&gt; d.Date, d =&gt; d.Value);
+Series.Add(&quot;Share&quot;, &quot;var(--series-2)&quot;, data, d =&gt; d.Date, d =&gt; d.Change, valueAxis: Axes.Y2);</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The second series names its value axis with <code>valueAxis:</code>. A band axis on the left with bars growing right is an index axis on Y: see <a href="../guides/charts/share-bars.html">Spending share</a>.</p>
+
+<h2 id="chartaxis">ChartAxis properties</h2>
+<p>Generated from the <code>ChartAxis</code> source.</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>What</th></tr></thead><tbody><tr><td><code>Position</code></td><td><code>AxisPosition</code></td><td>The side of the plot.</td></tr><tr><td><code>Title</code></td><td><code>string?</code></td><td>Axis title (drawn centred along the axis; vertical titles are rotated).</td></tr><tr><td><code>Unit</code></td><td><code>string?</code></td><td>The unit of the values (e.g. "USD", "pts", "ms"): shown in the title as "Title (unit)" and appended to crosshair badges and tooltip values when <code>UnitInValues</code> (default) and the value format does not already carry it.</td></tr><tr><td><code>UnitInValues</code></td><td><code>bool</code></td><td>Whether <code>Unit</code> is appended to formatted values (badges, tooltips). Default true.</td></tr><tr><td><code>Format</code></td><td><code>string?</code></td><td>Tick label format: a d3-format specifier for numeric scales (passed to <code>scale.tickFormat(count, specifier)</code>, so the precision follows the tick step), or a d3-time-format specifier for time scales. Null: the scale's default (time scales: two-level month/year style labels, see <code>MultiLevelLabels</code>).</td></tr><tr><td><code>Formatter</code></td><td><code>Func&lt;object?, string&gt;?</code></td><td>A custom tick label formatter (overrides <code>Format</code>).</td></tr><tr><td><code>ValueFormat</code></td><td><code>string?</code></td><td>Format of exact values (crosshair badges, tooltips): a d3-format / d3-time-format specifier. Null: derived from the axis (ten times finer than the ticks for numbers; a full date for time scales).</td></tr><tr><td><code>ValueFormatter</code></td><td><code>Func&lt;object?, string&gt;?</code></td><td>A custom exact-value formatter (overrides <code>ValueFormat</code>).</td></tr><tr><td><code>TickCount</code></td><td><code>double?</code></td><td>Approximate number of major ticks (null: from the axis length, about one per 80 px horizontally and 45 px vertically).</td></tr><tr><td><code>TickStep</code></td><td><code>double?</code></td><td>Exact tick step in domain units (numeric scales): ticks at every multiple inside the domain.</td></tr><tr><td><code>TickValues</code></td><td><code>IReadOnlyList&lt;object?&gt;?</code></td><td>Explicit tick values (null: from the scale). Prefer <code>TickCount</code> / <code>TickInterval</code>.</td></tr><tr><td><code>TickInterval</code></td><td><code>TimeInterval?</code></td><td>A time interval for the ticks (time scales), e.g. <code>D3.TimeMonth.Every(3)</code>.</td></tr><tr><td><code>MinorTicks</code></td><td><code>int</code></td><td>Minor ticks per major interval (0 = none). Derived from the scale: equal subdivisions of the major step for linear/pow/symlog, 2…9 multiples per decade for log, the next finer calendar interval for time.</td></tr><tr><td><code>TickSize</code></td><td><code>float</code></td><td>Major tick length (outwards).</td></tr><tr><td><code>MinorTickSize</code></td><td><code>float</code></td><td>Minor tick length.</td></tr><tr><td><code>TickPadding</code></td><td><code>float</code></td><td>Space between a tick and its label.</td></tr><tr><td><code>ShowDomainLine</code></td><td><code>bool</code></td><td>Whether the axis line along the plot edge is drawn (default true).</td></tr><tr><td><code>ShowGridLines</code></td><td><code>bool?</code></td><td>Major gridlines across the plot (null: on for left/right value axes, off for x and band axes).</td></tr><tr><td><code>ShowMinorGridLines</code></td><td><code>bool</code></td><td>Minor gridlines (fainter; needs <code>MinorTicks</code>).</td></tr><tr><td><code>Nice</code></td><td><code>bool?</code></td><td>Whether the host nices the domain before layout (continuous scales; default true except time).</td></tr><tr><td><code>Reversed</code></td><td><code>bool</code></td><td>Reverses the direction (left axes then grow downwards, bottom axes leftwards).</td></tr><tr><td><code>AllowRotation</code></td><td><code>bool</code></td><td>Whether crowded horizontal labels may be rotated 45° before they are thinned (default true).</td></tr><tr><td><code>MultiLevelLabels</code></td><td><code>bool</code></td><td>Time axes without a <code>Format</code>: a second label line with the larger unit where it changes (days → month, months → year, hours → day). Default true (bottom/top axes only).</td></tr><tr><td><code>Visible</code></td><td><code>bool</code></td><td>Whether the axis is drawn at all (a hidden axis still positions marks and answers hover).</td></tr><tr><td><code>LabelFontSize</code></td><td><code>float</code></td><td>Tick label font size (default 10).</td></tr><tr><td><code>TitleFontSize</code></td><td><code>float</code></td><td>Title font size (default 11).</td></tr><tr><td><code>Offset</code></td><td><code>float</code></td><td>Space between the plot and the axis (default 0).</td></tr><tr><td><code>PlotLines</code></td><td><code>IList&lt;AxisPlotLine&gt;</code></td><td>Reference lines across the plot.</td></tr><tr><td><code>PlotBands</code></td><td><code>IList&lt;AxisPlotBand&gt;</code></td><td>Shaded ranges across the plot.</td></tr><tr><td><code>Range</code></td><td><code>(object? From, object? To)?</code></td><td>A highlighted range on the axis itself (e.g. a brush selection): drawn as a tinted strip over the tick labels with a value badge at each end. Null: none.</td></tr><tr><td><code>Layout</code></td><td><code>AxisLayout?</code></td><td>The ticks, labels and geometry from the host's last layout (null before the first layout).</td></tr></tbody></table></div>
+
+<h2 id="series">Series</h2>
+<p><code>Series.Add(name, color, data, x, y, kind, plotY, valueAxis, indexAxis)</code> registers what hover, the crosshair snap, the default tooltip and the legend read. Kinds: <code>Line</code>, <code>Area</code>, <code>Bar</code>, <code>Point</code>. A series added without a colour takes <code>var(--series-1)</code>, <code>var(--series-2)</code> … in order. Two or more series give an automatic legend.</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>What</th></tr></thead><tbody><tr><td><code>Name</code></td><td>The name (legend, tooltip row label).</td></tr><tr><td><code>Color</code></td><td>The colour (CSS, <code>var()</code> allowed).</td></tr><tr><td><code>Xs</code></td><td>Index values (the x of each point: number, DateTime or category).</td></tr><tr><td><code>Ys</code></td><td>The values shown in the tooltip.</td></tr><tr><td><code>PlotYs</code></td><td>The values that position the points on the value axis (= <code>Ys</code> unless stacked).</td></tr><tr><td><code>Data</code></td><td>The data items (tooltip datum).</td></tr><tr><td><code>Kind</code></td><td>The kind.</td></tr><tr><td><code>IndexAxis</code></td><td>The axis of the index values (null: the host's X, or Y for inverted charts).</td></tr><tr><td><code>ValueAxis</code></td><td>The value axis (null: the host's Y).</td></tr><tr><td><code>Baseline</code></td><td>The bar baseline (bars).</td></tr><tr><td><code>Dodge</code></td><td>Grouped bars on a band axis: this series' slot and the number of slots, with d3 band padding.</td></tr><tr><td><code>ValueFormat</code></td><td>A d3-format specifier for this series' tooltip values (null: the value axis' value format).</td></tr><tr><td><code>ShowInLegend</code></td><td>Whether the series has a legend entry.</td></tr><tr><td><code>ShowInTooltip</code></td><td>Whether the series has a tooltip row.</td></tr><tr><td><code>ShowMarker</code></td><td>Whether hovering shows a marker ring on the point (lines, areas, points).</td></tr><tr><td><code>Symbol</code></td><td>The legend symbol (default from <code>Kind</code>).</td></tr><tr><td><code>TotalLabel</code></td><td>A label for a total row in shared tooltips (null: none).</td></tr><tr><td><code>ShowPercent</code></td><td>Appends each row's share of the rows' total to shared tooltip values ("$680 · 26%").</td></tr><tr><td><code>Stacked</code></td><td>Stacked series: the crosshair's value line and badge snap to the top of the stack (the total).</td></tr><tr><td><code>AutoLegend</code></td><td>Whether the host builds the legend from the series when the chart gives none (default true, for two or more series).</td></tr></tbody></table></div>
+
+<h2 id="radial">Radial axes</h2>
+<p>A <a href="../api/maui-axes.html#RadialAxis"><code>RadialAxis</code></a> puts a scale on an arc: gauges, donut percent rings, chord groups. Add it to <code>Axes.Radial</code> in <code>Render</code>; the host paints it and hover can mark values on it (<code>TooltipContent.MarkOn</code>). From the score gauge:</p>
+<div class="code" data-lang="csharp"><pre><code>var axis = _axis = new RadialAxis(D3.ScaleLinear().Domain([0, 100]))
+{
+    StartAngle = Angle(0), EndAngle = Angle(100), Center = centre, Radius = (float)((R + 10) * k),
+    TickStep = 10, MinorTicks = 1, TickSize = (float)(7 * k), MinorTickSize = (float)(4 * k), LabelOffset = (float)(10 * k) + 4,
+    LabelFontSize = (float)Math.Clamp(12 * k, 9, 12), ValueFormat = &quot;.0f&quot;,
+};
+Axes.Radial.Add(axis);</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>What</th></tr></thead><tbody><tr><td><code>Scale</code></td><td>The value scale (domain = values; the range is the angle range, set by the axis).</td></tr><tr><td><code>StartAngle</code></td><td>Angle of the domain start (radians, 0 = 12 o'clock, clockwise).</td></tr><tr><td><code>EndAngle</code></td><td>Angle of the domain end.</td></tr><tr><td><code>Center</code></td><td>The centre (view coordinates).</td></tr><tr><td><code>Radius</code></td><td>The radius the ticks start from.</td></tr><tr><td><code>TickSize</code></td><td>Major tick length; positive points outwards, negative inwards.</td></tr><tr><td><code>MinorTickSize</code></td><td>Minor tick length (same sign convention).</td></tr><tr><td><code>LabelOffset</code></td><td>Distance from the end of a major tick to the label centre.</td></tr><tr><td><code>TickCount</code></td><td>Approximate number of major ticks (null: about one per 55 px of arc).</td></tr><tr><td><code>TickStep</code></td><td>Exact major tick step in values.</td></tr><tr><td><code>MinorTicks</code></td><td>Minor ticks per major interval.</td></tr><tr><td><code>Format</code></td><td>Tick label format (d3-format; passed to <code>scale.tickFormat</code>).</td></tr><tr><td><code>Formatter</code></td><td>Custom tick label formatter.</td></tr><tr><td><code>ValueFormat</code></td><td>Format of exact values (hover badges; null: the tick format, one step finer).</td></tr><tr><td><code>Unit</code></td><td>Unit appended to hover values.</td></tr><tr><td><code>Title</code></td><td>Title (drawn below the centre in the arc's opening, or at the bottom of full circles).</td></tr><tr><td><code>ShowLabels</code></td><td>Whether tick labels are drawn.</td></tr><tr><td><code>ShowLine</code></td><td>Whether a line is drawn along <code>Radius</code>.</td></tr><tr><td><code>LabelFontSize</code></td><td>Tick label font size.</td></tr><tr><td><code>Bands</code></td><td>Coloured ranges.</td></tr><tr><td><code>BandOffset</code></td><td>Radius offset of the bands from <code>Radius</code>.</td></tr><tr><td><code>BandThickness</code></td><td>Band thickness.</td></tr></tbody></table></div>
+
+<h2 id="colorlegend">Colour legends</h2>
+<p>A <a href="../api/maui-axes.html#ColorScaleLegend"><code>ColorScaleLegend</code></a> shows a continuous or stepped colour scale with ticks from an internal axis. The host reserves its space. From the map:</p>
+<div class="code" data-lang="csharp"><pre><code>protected override void ConfigureAxes(MapData data)
+{
+    Axes.ColorLegend = ColorScaleLegend.Continuous(Fill, 0, 1);
+    Axes.ColorLegend.Title = &quot;Online share of spending (synthetic)&quot;;
+    Axes.ColorLegend.Format = &quot;%&quot;;
+    Axes.ColorLegend.ValueFormat = &quot;.1%&quot;;
+    Axes.ColorLegend.MinorTicks = 1;
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Stepped legends come from <code>ColorScaleLegend.From(ScaleQuantize)</code> or <code>From(ScaleThreshold)</code>; <code>From(ScaleSequential)</code> makes a continuous one.</p>
+
+<h2 id="zoom">Zoomed axes</h2>
+<p><code>axis.Zoom(transform)</code> rescales an axis by a d3-zoom transform (d3's <code>rescaleX</code> / <code>rescaleY</code>); call <code>InvalidateAxes()</code> to repaint them. The chart renders again only when new tick labels need wider margins. See <a href="../guides/input.html#zoom">Input: zoom</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/charts/color-swatches.html"><span>Previous</span>Colour scales</a><a class="pager-next" rel="next" href="../guides/tooltips.html"><span>Next</span>Tooltips and crosshair</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

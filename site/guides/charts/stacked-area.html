@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stacked area · D3-MAUI</title>
+<meta name="description" content="Stacked area: Monthly spending by category: d3.stack feeding d3.area, with axes and a legend. Source, data shape and how to use it.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/charts/stacked-area.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Stacked area · D3-MAUI">
+<meta property="og:description" content="Stacked area: Monthly spending by category: d3.stack feeding d3.area, with axes and a legend. Source, data shape and how to use it.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/charts/stacked-area.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/stacked-area.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stacked area, drawn by D3-MAUI">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stacked area · D3-MAUI">
+<meta name="twitter:description" content="Stacked area: Monthly spending by category: d3.stack feeding d3.area, with axes and a legend. Source, data shape and how to use it.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/stacked-area.png">
+<meta name="twitter:image:alt" content="Stacked area, drawn by D3-MAUI">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html"><img src="../../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../../charts.html">Charts</a><a href="../../guides/index.html" aria-current="page">Guides</a><a href="../../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../../guides/index.html">Guides</a><a class="docnav-a" href="../../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../../guides/charts/stacked-area.html" aria-current="page">Stacked area</a><a class="docnav-a docnav-sub" href="../../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../../guides/labels.html">Labels</a><a class="docnav-a" href="../../guides/input.html">Input</a><a class="docnav-a" href="../../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../../guides/theming.html">Theming</a><a class="docnav-a" href="../../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Chart cookbook · D3 demos</p><h1>Stacked area</h1><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#shows">What it shows</a></li><li><a href="#renders">Renders</a></li><li><a href="#uses">What it uses</a></li><li><a href="#data">Data</a></li><li><a href="#source">Source</a></li><li><a href="#use">Put it on a page</a></li><li><a href="#adapt">Adapt it</a></li></ol></nav>
+<div class="chart-hero"><picture><source media="(max-width: 560px)" data-light="../../assets/charts/stacked-area-390x300-light-hover.png" data-dark="../../assets/charts/stacked-area-390x300-dark-hover.png" srcset="../../assets/charts/stacked-area-390x300-light-hover.png" width="780" height="600"><img data-light="../../assets/charts/stacked-area-900x520-light-hover.png" data-dark="../../assets/charts/stacked-area-900x520-dark-hover.png" src="../../assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area chart with a tooltip" width="1800" height="1040"></picture></div>
+<h2 id="shows">What it shows</h2>
+<p>Monthly spending by category as a stacked area (d3.stack + d3.area) on a month point axis and a money axis, with a title, a legend, series names inside their bands, and a shared tooltip that lists every series top to bottom plus the total (the value badge reads the stack top, which is the total).</p>
+<p>Host: <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a> · file: <a href="https://github.com/OX1JAH/D3-MAUI/blob/main/samples/D3.Gallery/Charts/Demos/StackedAreaChart.cs"><code>samples/D3.Gallery/Charts/Demos/StackedAreaChart.cs</code></a></p>
+
+<h2 id="renders">Renders</h2>
+<p>Drawn by the library on the Apple canvas, light and dark, with and without a tooltip.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Size"><button role="tab" id="sz-t0" aria-controls="sz-p0" aria-selected="true" tabindex="0">Desktop 900×520</button><button role="tab" id="sz-t1" aria-controls="sz-p1" aria-selected="false" tabindex="-1">Phone 390×300</button></div><div role="tabpanel" id="sz-p0" aria-labelledby="sz-t0"><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area, Light, tooltip" width="1800" height="1040"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-900x520-light-plain.png" alt="Stacked area, Light, plain" width="1800" height="1040"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-900x520-dark-hover.png" alt="Stacked area, Dark, tooltip" width="1800" height="1040"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-900x520-dark-plain.png" alt="Stacked area, Dark, plain" width="1800" height="1040"><figcaption>Dark, plain</figcaption></figure></div></div><div role="tabpanel" id="sz-p1" aria-labelledby="sz-t1" hidden><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-390x300-light-hover.png" alt="Stacked area, Light, tooltip" width="780" height="600"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-390x300-light-plain.png" alt="Stacked area, Light, plain" width="780" height="600"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-390x300-dark-hover.png" alt="Stacked area, Dark, tooltip" width="780" height="600"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/stacked-area-390x300-dark-plain.png" alt="Stacked area, Dark, plain" width="780" height="600"><figcaption>Dark, plain</figcaption></figure></div></div></div>
+
+<h2 id="uses">What it uses</h2>
+<div class="table-wrap kv"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>D3 modules</td><td>d3-scale, d3-scale-chromatic, d3-shape</td></tr><tr><td>D3 calls</td><td><a href="../../api/shape.html#Area"><code>D3.Area</code></a>, <a href="../../api/shape.html#CurveMonotoneX"><code>D3.CurveMonotoneX</code></a>, <a href="../../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a>, <a href="../../api/scale.html#ScalePoint"><code>D3.ScalePoint</code></a>, <a href="../../api/scale-chromatic.html#SchemeTableau10"><code>D3.SchemeTableau10</code></a>, <a href="../../api/shape.html#Stack"><code>D3.Stack</code></a></td></tr><tr><td>MAUI layer</td><td><a href="../../api/maui-axes.html#ChartAxis"><code>ChartAxis</code></a>, <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a>, <a href="../../api/maui-labels.html#LabelOptions"><code>LabelOptions</code></a>, <a href="../../api/maui-labels.html#LabelPosition"><code>LabelPosition</code></a>, <a href="../../api/maui-labels.html#LegendItem"><code>LegendItem</code></a>, <a href="../../api/maui-axes.html#SeriesKind"><code>SeriesKind</code></a>, <a href="../../api/maui-axes.html#SeriesPoint"><code>SeriesPoint</code></a>, <a href="../../api/maui-tooltips.html#TooltipMode"><code>TooltipMode</code></a>, <a href="../../api/maui-labels.html#LabelSelectionExtensions.PointLabels"><code>.PointLabels()</code></a></td></tr></tbody></table></div>
+
+<h2 id="data">Data</h2>
+<p>The chart is a <code>D3Chart&lt;StackedData&gt;</code>, so it takes <code>StackedData</code>.</p><div class="code" data-lang="csharp"><pre><code>public sealed record StackedData(IReadOnlyList&lt;string&gt; Keys, IReadOnlyList&lt;string&gt; Labels, IReadOnlyList&lt;IReadOnlyDictionary&lt;string, double&gt;&gt; Rows);</code></pre><button class="copy" type="button">Copy</button></div><p>The gallery feeds it <code>SampleData.Stacked()</code> from <code>samples/D3.Gallery/Charts/SampleData.cs</code>.</p>
+
+<h2 id="source">Source</h2>
+
+<p>The complete file, as it is in the repository.</p>
+<div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+using Row = System.Collections.Generic.IReadOnlyDictionary&lt;string, double&gt;;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;Monthly spending by category as a stacked area (d3.stack + d3.area) on a month point axis and a money</span>
+<span class="c">/// axis, with a title, a legend, series names inside their bands, and a shared tooltip that lists every series top to</span>
+<span class="c">/// bottom plus the total (the value badge reads the stack top, which is the total).&lt;/summary&gt;</span>
+public sealed class StackedAreaChart : D3Chart&lt;StackedData&gt;
+{
+    public StackedAreaChart()
+    {
+        TooltipMode = TooltipMode.NearestX;
+        Title = &quot;Monthly spending&quot;;
+        Subtitle = &quot;By category, 2026&quot;;
+    }
+
+    private static string ColorOf(int i) =&gt; D3.SchemeTableau10[i % D3.SchemeTableau10.Count];
+
+    protected override IEnumerable&lt;LegendItem&gt;? GetLegend(StackedData data) =&gt;
+        data.Keys.Select((k, i) =&gt; new LegendItem(k, ColorOf(i)));
+
+    protected override void ConfigureAxes(StackedData data)
+    {
+        var stack = D3.Stack().Keys(data.Keys).Invoke(data.Rows);
+        Axes.X = ChartAxis.Bottom(D3.ScalePoint&lt;string&gt;().Domain(data.Labels)).WithTitle(&quot;Month&quot;);
+        Axes.Y = ChartAxis.Left(D3.ScaleLinear().Domain([0, stack[^1].Max(p =&gt; p[1])])).WithTitle(&quot;Spending&quot;).WithFormat(&quot;$~s&quot;, &quot;$,.0f&quot;).MoneyTicks();
+        var months = Enumerable.Range(0, data.Rows.Count).ToList();
+        foreach (var s in stack)
+            Series.Add(s.Key, ColorOf(s.Index), months, i =&gt; data.Labels[i], i =&gt; data.Rows[i][s.Key], SeriesKind.Area, plotY: i =&gt; s[i][1]);
+        Series.Stacked = true;
+        Series.TotalLabel = &quot;Total&quot;;
+    }
+
+    protected override void Render(Selection svg, StackedData data, RectF bounds)
+    {
+        var series = D3.Stack().Keys(data.Keys).Invoke(data.Rows);
+        var xs = Axes.X!.ScaleAs&lt;ScalePoint&lt;string&gt;&gt;();
+        var y = Axes.Y!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
+        double X(int i) =&gt; xs.Invoke(data.Labels[i]) ?? 0;
+        var plot = ChartKit.Root(svg);
+
+        var area = D3.Area&lt;SeriesPoint&lt;Row&gt;&gt;()
+            .X((p, i) =&gt; X(i)).Y0(p =&gt; y.Invoke(p[0])).Y1(p =&gt; y.Invoke(p[1]))
+            .Curve(D3.CurveMonotoneX);
+
+        ChartKit.Layer(plot, &quot;areas&quot;).SelectAll(&quot;path&quot;).Data(series).Join(&quot;path&quot;)
+            .Attr(&quot;fill&quot;, (Series&lt;Row, string&gt; s) =&gt; ColorOf(s.Index))
+            .Attr(&quot;fill-opacity&quot;, 0.85)
+            .Attr(&quot;d&quot;, (Series&lt;Row, string&gt; s) =&gt; area.Invoke(s));
+
+<span class="c">        // Direct labels: each series&#x27; name at the month where its band is thickest, in the band&#x27;s contrast colour</span>
+<span class="c">        // (hidden when the band is too thin for the text or the label would overlap another).</span>
+        var thickest = series.Select(s =&gt;
+        {
+            int best = 0;
+            for (int i = 1; i &lt; s.Count; i++) if (s[i][1] - s[i][0] &gt; s[best][1] - s[best][0]) best = i;
+            return (Series: s, Index: best);
+        }).Where(t =&gt; y.Invoke(t.Series[t.Index][0]) - y.Invoke(t.Series[t.Index][1]) &gt;= 14).ToList();
+        plot.PointLabels(ChartKit.When(ShowDataLabels, thickest), t =&gt; t.Series.Key,
+            t =&gt; new PointF((float)X(t.Index), (float)(y.Invoke(t.Series[t.Index][0]) + y.Invoke(t.Series[t.Index][1])) / 2),
+            LabelPosition.Center, 0, &quot;series-label&quot;, new LabelOptions { FontWeight = 600 },
+            key: t =&gt; t.Series.Key, fill: t =&gt; &quot;contrast-color(&quot; + ColorOf(t.Series.Index) + &quot;)&quot;);
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<details class='more'><summary>Helpers it uses: ChartKit.cs</summary><div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using D3Net;
+using D3Net.Maui;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;Small helpers shared by the gallery charts.&lt;/summary&gt;</span>
+internal static class ChartKit
+{
+<span class="c">    /// &lt;summary&gt;The one element &lt;c&gt;&amp;lt;tag class=&quot;cls&quot;&amp;gt;&lt;/c&gt; under &lt;paramref name=&quot;parent&quot;/&gt;, created on first use</span>
+<span class="c">    /// (a one-datum join, so re-renders reuse it).&lt;/summary&gt;</span>
+    public static Selection Layer(Selection parent, string cls, string tag = &quot;g&quot;) =&gt;
+        parent.SelectAll(tag + &quot;.&quot; + cls).Data([0]).Join(tag).Attr(&quot;class&quot;, cls);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s plot group: a &lt;c&gt;g&lt;/c&gt; translated to the plot rectangle&#x27;s corner, so the chart can draw</span>
+<span class="c">    /// in local coordinates (0…width, 0…height) while the host reserves room for titles and legends.&lt;/summary&gt;</span>
+    public static Selection Plot(Selection svg, Microsoft.Maui.Graphics.RectF bounds) =&gt;
+        Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, $&quot;translate({Num(bounds.X)},{Num(bounds.Y)})&quot;);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s root group for host-managed axes: the axes&#x27; scales are ranged in view coordinates, so the</span>
+<span class="c">    /// group is not translated.&lt;/summary&gt;</span>
+    public static Selection Root(Selection svg) =&gt; Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, &quot;translate(0,0)&quot;);
+
+<span class="c">    /// &lt;summary&gt;Money tick labels per value (&quot;$200&quot;, &quot;$1.5k&quot;, &quot;$12k&quot;): d3&#x27;s &lt;c&gt;scale.tickFormat(count, &quot;$~s&quot;)&lt;/c&gt; fixes</span>
+<span class="c">    /// the SI prefix of the largest tick for every label (&quot;$0.2k&quot;); this formats each tick on its own.&lt;/summary&gt;</span>
+    public static ChartAxis MoneyTicks(this ChartAxis axis)
+    {
+        var f = D3.Format(&quot;$~s&quot;);
+        axis.Formatter = v =&gt; f.Invoke(Convert.ToDouble(v, CultureInfo.InvariantCulture));
+        return axis;
+    }
+
+<span class="c">    /// &lt;summary&gt;d3-format a number (&quot;$,.0f&quot;, &quot;.1%&quot;, &quot;~s&quot;…).&lt;/summary&gt;</span>
+    public static string Fmt(string specifier, double v) =&gt; D3.Format(specifier).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;&quot;$1,234&quot;.&lt;/summary&gt;</span>
+    public static string Usd(double v) =&gt; D3.Format(&quot;$,.0f&quot;).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;d3-time-format a date (&quot;%b %-d&quot;…).&lt;/summary&gt;</span>
+    public static string Date(string specifier, DateTime d) =&gt; D3.TimeFormat(specifier).Invoke(d);
+
+<span class="c">    /// &lt;summary&gt;An empty list when labels are off (a label join with no data removes the labels).&lt;/summary&gt;</span>
+    public static IReadOnlyList&lt;T&gt; When&lt;T&gt;(bool on, IReadOnlyList&lt;T&gt; items) =&gt; on ? items : Array.Empty&lt;T&gt;();
+
+<span class="c">    /// &lt;summary&gt;An embedded data file (&lt;c&gt;Charts/Data/&amp;lt;name&amp;gt;&lt;/c&gt;) as text.&lt;/summary&gt;</span>
+    public static string Resource(string name)
+    {
+        using var stream = typeof(GalleryCatalog).Assembly.GetManifestResourceStream(&quot;D3Gallery.&quot; + name)
+            ?? throw new FileNotFoundException(&quot;Missing embedded resource D3Gallery.&quot; + name);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+<span class="c">    /// &lt;summary&gt;&quot;$7k&quot;, &quot;$950&quot;, &quot;-$1.2k&quot;.&lt;/summary&gt;</span>
+    public static string Money(double v)
+    {
+        string sign = v &lt; 0 ? &quot;-&quot; : &quot;&quot;;
+        v = Math.Abs(v);
+        if (v &gt;= 1000)
+        {
+            double k = v / 1000;
+            return sign + &quot;$&quot; + (k &gt;= 10 || Math.Abs(k - Math.Round(k)) &lt; 0.05 ? Math.Round(k).ToString(CultureInfo.InvariantCulture) : k.ToString(&quot;0.0&quot;, CultureInfo.InvariantCulture)) + &quot;k&quot;;
+        }
+        return sign + &quot;$&quot; + Math.Round(v).ToString(CultureInfo.InvariantCulture);
+    }
+
+    public static string Num(double v, string format = &quot;0.##&quot;) =&gt; v.ToString(format, CultureInfo.InvariantCulture);
+
+<span class="c">    /// &lt;summary&gt;The points of a polyline as an SVG path (&quot;M x,y L x,y …&quot;).&lt;/summary&gt;</span>
+    public static string PathOf(IEnumerable&lt;(double X, double Y)&gt; points)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var (x, y) in points)
+            sb.Append(sb.Length == 0 ? &#x27;M&#x27; : &#x27;L&#x27;).Append(Num(x, &quot;0.###&quot;)).Append(&#x27;,&#x27;).Append(Num(y, &quot;0.###&quot;));
+        return sb.ToString();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></details>
+
+<h2 id="use">Put it on a page</h2>
+<p>Compile the gallery's chart folder into your app (see <a href="../../guides/getting-started.html#gallery">Getting started</a>) or copy the file and the types it uses. Then, in C#:</p>
+<div class="code" data-lang="csharp"><pre><code>var chart = new StackedAreaChart { HeightRequest = 320 };
+chart.Show(SampleData.Stacked());
+var page = new ContentPage { Content = new VerticalStackLayout { Padding = 16, Children = { chart } } };</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or in XAML, with <code>xmlns:charts="clr-namespace:D3Gallery.Charts"</code> and a view model property of type <code>StackedData</code>:</p>
+<div class="code" data-lang="xml"><pre><code>&lt;charts:StackedAreaChart HeightRequest=&quot;320&quot; Data=&quot;{Binding Stacked}&quot; /&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="adapt">Adapt it</h2>
+<ul><li><code>StackedData</code> is keys (series), labels (x categories) and one dictionary per row; d3.stack does the rest.</li><li>Colours come from <code>D3.SchemeTableau10</code>; use <code>ChartTokens.Series(i)</code> to follow the theme's series colours instead.</li><li><code>Series.Stacked</code> and <code>Series.TotalLabel</code> give the shared tooltip its top-to-bottom rows and total.</li></ul>
+<p>See also: <a href="../../guides/charts/line-update.html">Line with animated update</a>, <a href="../../guides/charts/donut.html">Donut with labels</a>, <a href="../../guides/charts/bar-axes.html">Bar chart</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../../guides/charts/line-update.html"><span>Previous</span>Line with animated update</a><a class="pager-next" rel="next" href="../../guides/charts/donut.html"><span>Next</span>Donut with labels</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../../guides/index.html">Guides</a></li><li><a href="../../api/index.html">API</a></li><li><a href="../../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../../js/site.js" defer></script>
+
+</body></html>

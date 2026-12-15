@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platforms and limits · D3-MAUI</title>
+<meta name="description" content="What runs where, input per platform, and the SVG features not drawn yet.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/platforms.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Platforms and limits · D3-MAUI">
+<meta property="og:description" content="What runs where, input per platform, and the SVG features not drawn yet.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/platforms.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Platforms and limits · D3-MAUI">
+<meta name="twitter:description" content="What runs where, input per platform, and the SVG features not drawn yet.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html" aria-current="page">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Platforms and limits</h1><p class="lede">Mac Catalyst and iOS run today. Here is what is built, what is not, and what is not drawn yet.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#status">Status</a></li><li><a href="#input">Input</a></li><li><a href="#text">Text</a></li><li><a href="#svg">SVG features not drawn</a></li><li><a href="#known">Other known limits</a></li></ol></nav>
+<h2 id="status">Status</h2>
+<div class="table-wrap"><table><thead><tr><th>Platform</th><th>Status</th></tr></thead><tbody><tr><td>Mac Catalyst</td><td>Built and run. Every gallery chart is rendered on the platform canvas for this site.</td></tr><tr><td>iOS</td><td>Built. Same canvas and text drawing as Mac Catalyst.</td></tr><tr><td>Android</td><td>Not built yet. The target is added only when its workload is installed; untested.</td></tr><tr><td>Windows</td><td>Not built yet; untested.</td></tr><tr><td>net10.0 (no UI)</td><td>Built. Used by the tests: any MAUI <code>ICanvas</code> can be drawn to, for example a bitmap or PDF.</td></tr></tbody></table></div>
+<p>There is no NuGet package yet: <a href="../guides/getting-started.html#reference">reference the projects</a>.</p>
+
+<h2 id="input">Input</h2>
+<p>On iOS and Mac Catalyst platform recognizers deliver touch, mouse, wheel, pinch and modifier keys. Elsewhere only a single pointer from <code>GraphicsView</code> interactions is wired: no wheel, pinch or multi-touch. Details in <a href="../guides/input.html">Input</a>.</p>
+
+<h2 id="text">Text</h2>
+<p>On iOS and Mac Catalyst chart text is drawn and measured with UIKit, so layout, collisions, badges and tooltip sizes match what is drawn, and font weights are honoured. Fonts are matched by family and PostScript name (see <a href="../guides/theming.html#fonts">Fonts</a>).</p>
+
+<h2 id="svg">SVG features not drawn</h2>
+<ul>
+<li>No <code>pattern</code>, <code>mask</code>, <code>filter</code>, <code>marker</code>, <code>textPath</code> or <code>foreignObject</code>: such elements are skipped.</li>
+<li>No group opacity: <code>opacity</code> multiplies down the tree per element, so overlapping children of a semi-transparent group show through each other, unlike a browser.</li>
+<li>Gradient strokes use their first stop colour; no <code>gradientTransform</code>, <code>spreadMethod</code> or focal points. Gradient fills work.</li>
+<li>Text: per-glyph position lists use their first value; no <code>textLength</code>, <code>letter-spacing</code> or <code>writing-mode</code>.</li>
+<li><code>cursor</code> is parsed but not applied.</li>
+<li>SVG <code>&lt;text&gt;</code> without a <code>fill</code> is black, as in a browser. Use <code>fill="var(--ink)"</code> or <code>currentColor</code> in themed charts; d3-axis already does.</li>
+</ul>
+<p>Drawn: <code>svg</code>, <code>g</code>, <code>defs</code>, <code>symbol</code>, <code>use</code>, every basic shape and the full path grammar, <code>text</code> and <code>tspan</code>, <code>image</code>, <code>clipPath</code>, linear and radial gradient fills, transforms, dashes and the paint properties.</p>
+
+<h2 id="known">Other known limits</h2>
+<ul>
+<li>No keyboard navigation between data points yet.</li>
+<li>Canvas charts have no element tooltips (there are no elements); use axes, <code>TooltipTargets</code> or <code>FindTooltip</code>.</li>
+<li>Labels are not laid out again during a transition; they move to their final positions.</li>
+<li>Leader lines are straight segments, and label nudging is a greedy search.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/from-javascript.html"><span>Previous</span>Coming from D3 in JavaScript</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

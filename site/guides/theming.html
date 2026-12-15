@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theming · D3-MAUI</title>
+<meta name="description" content="Every colour and the font as a named token, set app-wide, per chart or per property.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/theming.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Theming · D3-MAUI">
+<meta property="og:description" content="Every colour and the font as a named token, set app-wide, per chart or per property.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/theming.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/theming.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A D3-MAUI chart in a custom theme">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Theming · D3-MAUI">
+<meta name="twitter:description" content="Every colour and the font as a named token, set app-wide, per chart or per property.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/theming.png">
+<meta name="twitter:image:alt" content="A D3-MAUI chart in a custom theme">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html" aria-current="page">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Theming</h1><p class="lede">Every colour and the font are named tokens with built-in defaults.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tokens">One mechanism: tokens</a></li><li><a href="#per-chart">Per chart</a></li><li><a href="#rules">Rules</a></li><li><a href="#table">Every token</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#css">Styling elements</a></li></ol></nav>
+<h2 id="tokens">One mechanism: tokens</h2>
+<p><a href="../api/maui-rendering.html#DesignTokens"><code>DesignTokens</code></a> is the only theming mechanism. A chart takes every colour and its font from named tokens. Set a token once for the whole app on <code>DesignTokens.Global</code>, for one chart on its <code>Tokens</code>, or through the chart's own properties (<code>Accent</code>, <code>Ink</code>, <code>Muted</code>, <code>Rule</code>, <code>FontFamily</code>, <code>TooltipBackground</code>, <code>TooltipInk</code>, <code>TooltipBorder</code>). The most specific one wins: chart property, then the chart's <code>Tokens</code>, then <code>DesignTokens.Global</code>, then the built-in value. With nothing set, charts draw the built-in light look.</p>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// Built-in look, dark. Every token you do not set takes its built-in dark value.</span>
+DesignTokens.Global.Set(ChartTokens.ColorScheme, &quot;dark&quot;);
+
+<span class="c">// Your own look, app-wide.</span>
+using (DesignTokens.Global.BeginUpdate())          <span class="c">// one repaint for the whole change</span>
+{
+    DesignTokens.Global
+        .Set(ChartTokens.Background, &quot;#FFF8E7&quot;).Set(ChartTokens.Ink, &quot;#3B2F2F&quot;)
+        .Set(ChartTokens.Muted, &quot;#8A7560&quot;).Set(ChartTokens.Rule, &quot;#CDB892&quot;).Set(ChartTokens.RuleFaint, &quot;#EADCBE&quot;)
+        .Set(ChartTokens.Accent, &quot;#B5651D&quot;).Set(ChartTokens.Font, &quot;Georgia&quot;)
+        .Set(ChartTokens.BadgeBackground, &quot;#5C3D2E&quot;).Set(ChartTokens.BadgeInk, &quot;#FFF8E7&quot;)
+        .Set(ChartTokens.TooltipBackground, &quot;#FFFDF6&quot;).Set(ChartTokens.TooltipInk, &quot;#3B2F2F&quot;);
+    ChartTokens.SetPalette(DesignTokens.Global, &quot;#B5651D&quot;, &quot;#2E6F40&quot;, &quot;#7A4069&quot;);
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="shots shots--2">
+<figure class="shot shot--light"><img loading="lazy" decoding="async" src="../assets/theme/forecast-line-custom-light.png" alt="Forecast line in a custom warm theme: cream background, brown ink, orange accent, serif font" width="1800" height="1040"><figcaption>Custom theme, light</figcaption></figure>
+<figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../assets/theme/forecast-line-custom-dark.png" alt="Forecast line in a custom dark theme: slate background, cream ink, orange accent" width="1800" height="1040"><figcaption>Custom theme, dark</figcaption></figure>
+</div>
+<p>Both renders are the gallery's sample custom theme, set only through tokens:</p>
+<div class="code code--long" data-lang="csharp"><pre><code>public static void ApplyCustom(DesignTokens tokens, bool dark)
+{
+    ArgumentNullException.ThrowIfNull(tokens);
+    using (tokens.BeginUpdate())
+    {
+        Clear(tokens);
+        if (dark)
+        {
+            tokens.Set(ChartTokens.Background, &quot;#1B2430&quot;)
+                .Set(ChartTokens.Ink, &quot;#F1E9D2&quot;).Set(ChartTokens.InkDim, &quot;#D8CDB0&quot;).Set(ChartTokens.Muted, &quot;#A99F86&quot;)
+                .Set(ChartTokens.Rule, &quot;#4A5568&quot;).Set(ChartTokens.RuleFaint, &quot;#2D3848&quot;)
+                .Set(ChartTokens.Accent, &quot;#F2A65A&quot;).Set(ChartTokens.OnAccent, &quot;#1B2430&quot;)
+                .Set(ChartTokens.Positive, &quot;#8FD694&quot;).Set(ChartTokens.Warning, &quot;#F6D365&quot;).Set(ChartTokens.Negative, &quot;#FF8C82&quot;)
+                .Set(ChartTokens.OnDark, &quot;#FFF6E0&quot;).Set(ChartTokens.OnLight, &quot;#1B2430&quot;)
+                .Set(ChartTokens.BadgeBackground, &quot;#F2A65A&quot;).Set(ChartTokens.BadgeInk, &quot;#1B2430&quot;)
+                .Set(ChartTokens.TooltipBackground, &quot;#2A3648&quot;).Set(ChartTokens.TooltipInk, &quot;#F1E9D2&quot;)
+                .Set(ChartTokens.TooltipShadow, &quot;rgba(8,12,20,0.6)&quot;);
+            ChartTokens.SetPalette(tokens, &quot;#F2A65A&quot;, &quot;#7FC8A9&quot;, &quot;#C9A0DC&quot;, &quot;#F28C8C&quot;, &quot;#9EC1E6&quot;, &quot;#E2C044&quot;);
+        }
+        else
+        {
+            tokens.Set(ChartTokens.Background, &quot;#FFF8E7&quot;)
+                .Set(ChartTokens.Ink, &quot;#3B2F2F&quot;).Set(ChartTokens.InkDim, &quot;#5A4A40&quot;).Set(ChartTokens.Muted, &quot;#8A7560&quot;)
+                .Set(ChartTokens.Rule, &quot;#CDB892&quot;).Set(ChartTokens.RuleFaint, &quot;#EADCBE&quot;)
+                .Set(ChartTokens.Accent, &quot;#B5651D&quot;).Set(ChartTokens.OnAccent, &quot;#FFF8E7&quot;)
+                .Set(ChartTokens.Positive, &quot;#2E6F40&quot;).Set(ChartTokens.Warning, &quot;#C98B12&quot;).Set(ChartTokens.Negative, &quot;#A63D40&quot;)
+                .Set(ChartTokens.OnDark, &quot;#FFF8E7&quot;).Set(ChartTokens.OnLight, &quot;#2B2222&quot;)
+                .Set(ChartTokens.BadgeBackground, &quot;#5C3D2E&quot;).Set(ChartTokens.BadgeInk, &quot;#FFF8E7&quot;)
+                .Set(ChartTokens.TooltipBackground, &quot;#FFFDF6&quot;).Set(ChartTokens.TooltipInk, &quot;#3B2F2F&quot;)
+                .Set(ChartTokens.TooltipShadow, &quot;rgba(59,47,47,0.18)&quot;);
+            ChartTokens.SetPalette(tokens, &quot;#B5651D&quot;, &quot;#2E6F40&quot;, &quot;#7A4069&quot;, &quot;#3D6E8F&quot;, &quot;#A63D40&quot;, &quot;#8C7A2B&quot;);
+        }
+        tokens.Set(ChartTokens.Font, &quot;Georgia&quot;);
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="per-chart">Per chart</h2>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// One chart only: its own Tokens, or its token properties (the most specific wins).</span>
+chart.Tokens.Set(ChartTokens.Accent, &quot;#7A40C2&quot;);
+chart.Accent = Colors.DarkOrange;                                   <span class="c">// beats the chart&#x27;s Tokens</span>
+chart.SetDynamicResource(SpendChart.AccentProperty, &quot;AccentColor&quot;); <span class="c">// from a ResourceDictionary</span>
+
+<span class="c">// Names of your own: write var(--highlight) in the chart, set &quot;highlight&quot; anywhere.</span>
+DesignTokens.Global.Set(&quot;highlight&quot;, &quot;#FFB000&quot;);</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="rules">Rules</h2>
+<ul>
+<li>Values are CSS: <code>#RRGGBB</code>, <code>rgba(...)</code>, colour names, or references to other tokens (<code>var(--accent)</code>). Changing a token repaints every chart that uses it; nothing is rendered again.</li>
+<li><code>color-scheme</code> decides which built-in values unset tokens take. Left unset, it is inferred from the nearest token set (the chart's, then <code>Global</code>) that has an <code>ink</code> (a light ink means dark) or a <code>bg</code> (a dark background means dark). <code>DesignTokens.IsDark</code> gives the answer.</li>
+<li>Built-in values are fixed per scheme. When you replace the look, set the tokens whose default below is a colour; tokens whose default names another token follow it.</li>
+<li>A token with a built-in value always has a value, so the fallback in <code>var(--accent, red)</code> is not used for it; fallbacks still apply to derived tokens and to names of your own.</li>
+<li>The chart does not paint <code>bg</code>: set it to the colour behind the chart (label halos and marker centres use it).</li>
+<li><code>positive</code>, <code>warning</code>, <code>negative</code>, <code>on-accent</code> and <code>accent-dim</code> are for chart code (<code>var(--positive)</code>); the library itself does not draw with them.</li>
+<li>Canvas charts read tokens with <code>Color("accent")</code>.</li>
+</ul>
+
+<h2 id="table">Every token</h2>
+<p>Generated from <code>ChartTokens.Catalog</code>, the library's list of every token it reads.</p>
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>Used for</th><th>When not set (light / dark)</th></tr></thead><tbody><tr><td><code>color-scheme</code></td><td>Which built-in values unset tokens take: light or dark.</td><td>dark when the nearest ink set is light or the nearest bg set is dark, else light</td></tr><tr><td><code>bg</code></td><td>The surface the chart sits on (the chart does not paint it): label halos, marker centres, plates behind axis labels.</td><td>#FFFFFF / #000000</td></tr><tr><td><code>ink</code></td><td>Text, primary marks, currentColor, plot lines.</td><td>#000000 / #FFFFFF</td></tr><tr><td><code>ink-dim</code></td><td>Strong secondary text: axis titles, second time-axis labels.</td><td>rgba(0,0,0,0.72) / rgba(255,255,255,0.70)</td></tr><tr><td><code>muted</code></td><td>Secondary text: tick labels, subtitle, crosshair, leader lines.</td><td>#666666 / rgba(255,255,255,0.56)</td></tr><tr><td><code>rule</code></td><td>Lines and borders: axis lines and ticks.</td><td>#C0C0C0 / rgba(255,255,255,0.22)</td></tr><tr><td><code>rule-faint</code></td><td>Faintest lines: grid lines.</td><td>#E0E0E0 / rgba(255,255,255,0.10)</td></tr><tr><td><code>accent</code></td><td>The highlighted series, series-1, the default tooltip marker.</td><td>#0077CC / #00AAFF</td></tr><tr><td><code>on-accent</code></td><td>For chart code: text and marks on the accent colour.</td><td>#FFFFFF / #000000</td></tr><tr><td><code>accent-dim</code></td><td>For chart code: translucent accent for bands and areas.</td><td>accent at 10% / 14%</td></tr><tr><td><code>positive</code></td><td>For chart code: good, income, up.</td><td>#00843F / #3CCF7A</td></tr><tr><td><code>warning</code></td><td>For chart code: caution.</td><td>#F0A020 / #FFB020</td></tr><tr><td><code>negative</code></td><td>For chart code: bad, loss, down.</td><td>#D23A3A / #FF5A5A</td></tr><tr><td><code>series-1</code></td><td>Series colour 1: series added without a colour take series-1, series-2, ... in order.</td><td>accent</td></tr><tr><td><code>series-2</code></td><td>Series colour 2.</td><td>#00996B</td></tr><tr><td><code>series-3</code></td><td>Series colour 3.</td><td>#B57500</td></tr><tr><td><code>series-4</code></td><td>Series colour 4.</td><td>#7A40C2</td></tr><tr><td><code>series-5</code></td><td>Series colour 5.</td><td>#C8391E</td></tr><tr><td><code>series-6</code></td><td>Series colour 6 (a seventh series takes series-1 again).</td><td>#6A9A00</td></tr><tr><td><code>on-dark</code></td><td>Label text on dark fills: contrast-color(), labels inside bars and arcs, badges on a coloured background.</td><td>#FFFFFF</td></tr><tr><td><code>on-light</code></td><td>Label text on light fills (see on-dark).</td><td>#141414</td></tr><tr><td><code>font</code></td><td>Font family of all chart text (generic names map to the system font).</td><td>sans-serif</td></tr><tr><td><code>title</code></td><td>Chart title.</td><td>ink</td></tr><tr><td><code>subtitle</code></td><td>Chart subtitle.</td><td>muted</td></tr><tr><td><code>legend</code></td><td>Legend text.</td><td>ink</td></tr><tr><td><code>leader-line</code></td><td>Lines from outside labels to their marks (drawn at 70% opacity in SVG charts).</td><td>muted (SVG charts); ink at 45% (canvas charts)</td></tr><tr><td><code>grid</code></td><td>Major grid lines.</td><td>rule-faint</td></tr><tr><td><code>grid-minor</code></td><td>Minor grid lines.</td><td>grid at half strength</td></tr><tr><td><code>axis-line</code></td><td>Axis lines, tick marks, radial axis rings.</td><td>rule</td></tr><tr><td><code>axis-label</code></td><td>Tick labels.</td><td>muted</td></tr><tr><td><code>axis-label2</code></td><td>Second label level of a time axis.</td><td>ink-dim</td></tr><tr><td><code>axis-title</code></td><td>Axis titles (ChartAxis titles; the chart&#x27;s XAxisTitle / YAxisTitle use muted when unset).</td><td>ink-dim</td></tr><tr><td><code>crosshair</code></td><td>Crosshair lines.</td><td>muted (at most 55% strength on charts without axes)</td></tr><tr><td><code>badge-bg</code></td><td>Axis value badges, colour-legend marks, axis range strips.</td><td>#262628 / #ECECEE</td></tr><tr><td><code>badge-ink</code></td><td>Text in axis value badges.</td><td>#FFFFFF / #0A0A0A</td></tr><tr><td><code>band-highlight</code></td><td>Highlight behind the hovered category.</td><td>ink at 5.5% / 8%</td></tr><tr><td><code>tooltip-bg</code></td><td>Tooltip panel.</td><td>#FFFFFF / #1E1E20</td></tr><tr><td><code>tooltip-ink</code></td><td>Tooltip title and values.</td><td>#111111 / #FFFFFF</td></tr><tr><td><code>tooltip-muted</code></td><td>Tooltip row labels.</td><td>tooltip-ink at 62% / 66%</td></tr><tr><td><code>tooltip-border</code></td><td>Tooltip border.</td><td>ink at 14% / 16%</td></tr><tr><td><code>tooltip-shadow</code></td><td>Tooltip drop shadow (transparent for none).</td><td>rgba(0,0,0,0.16) / rgba(0,0,0,0.50)</td></tr></tbody></table></div>
+<p>Text sizes are properties, not tokens: <code>LabelFontSize</code> and <code>TitleFontSize</code> on an axis, <code>TooltipFontSize</code> on a chart, <code>FontSize</code> in <code>LabelOptions</code>. Colours chart code passes itself (a <code>D3.SchemeTableau10</code> fill, a series added with an explicit colour) are the chart's, not the theme's: pass <code>var(--series-n)</code> or another token to make them follow the theme.</p>
+
+<h2 id="fonts">Fonts</h2>
+<p>The <code>font</code> token names a CSS family. Generic names (<code>sans-serif</code>, <code>system-ui</code>) map to the system font. To use a font bundled with your app, map the family name to the registered MAUI font first:</p>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// Map a CSS family name to a font registered with MAUI (PostScript name on Apple), then use it.</span>
+SvgFontRegistry.Global.Register(&quot;IBM Plex Mono&quot;, new Microsoft.Maui.Graphics.Font(&quot;IBMPlexMono-Regular&quot;));
+DesignTokens.Global.Set(ChartTokens.Font, &quot;IBM Plex Mono&quot;);</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="css">Styling elements</h2>
+<p>SVG charts also have a small style sheet for rules by selector, used by the gallery for hover outlines:</p>
+<div class="code" data-lang="csharp"><pre><code>Renderer.StyleSheet.Add(&quot;path.ribbon.hover&quot;, &quot;fill-opacity: 0.95; stroke: var(--ink); stroke-width: 1&quot;);
+Renderer.StyleSheet.Add(&quot;g.group.hover path&quot;, &quot;stroke: var(--ink); stroke-width: 1.5&quot;);</code></pre><button class="copy" type="button">Copy</button></div>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/transitions.html"><span>Previous</span>Transitions and timers</a><a class="pager-next" rel="next" href="../guides/light-dark.html"><span>Next</span>Light and dark</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started · D3-MAUI</title>
+<meta name="description" content="Reference the projects, turn the library on in MauiProgram, and put a first chart on a page in C# and XAML.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/getting-started.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Getting started · D3-MAUI">
+<meta property="og:description" content="Reference the projects, turn the library on in MauiProgram, and put a first chart on a page in C# and XAML.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/getting-started.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Getting started · D3-MAUI">
+<meta name="twitter:description" content="Reference the projects, turn the library on in MauiProgram, and put a first chart on a page in C# and XAML.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html" aria-current="page">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Getting started</h1><p class="lede">From a clone to a data-fed chart, in C# and in XAML.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#requirements">Requirements</a></li><li><a href="#reference">Reference the projects</a></li><li><a href="#mauiprogram">Turn it on in MauiProgram</a></li><li><a href="#first-chart">A first chart</a></li><li><a href="#csharp">Put it on a page in C#</a></li><li><a href="#xaml">Put it on a page in XAML</a></li><li><a href="#canvas">Or draw straight to the canvas</a></li><li><a href="#gallery">Use a gallery chart</a></li><li><a href="#run-gallery">Run the gallery</a></li></ol></nav>
+<div class="note"><strong>Pre-release.</strong> Runs on Mac Catalyst and iOS. Android and Windows are not built yet, and there is no NuGet package: reference the projects from source.</div>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>The .NET 10 SDK. The repository pins it in <code>global.json</code> (10.0.401, latest patch).</li>
+<li>The <code>maui-maccatalyst</code> and <code>ios</code> workloads, and Xcode, for the Apple targets.</li>
+<li>Your app on .NET MAUI 10 (the library uses Microsoft.Maui.Controls 10.0.20, so 10.0.20 or later works).</li>
+</ul>
+<div class="code" data-lang="bash"><pre><code>dotnet workload install maui-maccatalyst ios
+git clone https://github.com/OX1JAH/D3-MAUI.git</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="reference">Reference the projects</h2>
+<p>There is no NuGet package yet. Add a project reference to <code>src/D3.Maui/D3.Maui.csproj</code> in your app's <code>.csproj</code>. It brings the D3 port (<code>src/D3</code>) with it. The property keeps the clone's location in one place; in this example the clone is two folders up from the app, so change the path to yours.</p>
+<div class="code" data-lang="xml"><pre><code>&lt;PropertyGroup&gt;
+<span class="c">  &lt;!-- The folder you cloned D3-MAUI into, relative to this .csproj --&gt;</span>
+  &lt;D3MauiRoot&gt;$(MSBuildThisFileDirectory)../../&lt;/D3MauiRoot&gt;
+&lt;/PropertyGroup&gt;
+&lt;ItemGroup&gt;
+<span class="c">  &lt;!-- D3.Maui references src/D3/D3.csproj, so the D3 port comes with it --&gt;</span>
+  &lt;ProjectReference Include=&quot;$(D3MauiRoot)src/D3.Maui/D3.Maui.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="table-wrap"><table><thead><tr><th>Project</th><th>Namespace</th><th>What</th></tr></thead><tbody><tr><td><code>src/D3</code></td><td><code>D3Net</code></td><td>The D3 port, behind the static class <code>D3</code>. Plain <code>net10.0</code>, no MAUI dependency.</td></tr><tr><td><code>src/D3.Maui</code></td><td><code>D3Net.Maui</code></td><td>Canvas rendering, input, timing, the chart hosts, axes, tooltips, labels and tokens. Targets <code>net10.0</code>, <code>net10.0-ios</code> and <code>net10.0-maccatalyst</code>.</td></tr><tr><td><code>samples/D3.Gallery</code></td><td><code>D3Gallery</code></td><td>The gallery app. Its chart classes are plain C# you can copy or compile into your app.</td></tr></tbody></table></div>
+<p>D3.Maui builds cleanly with <code>TreatWarningsAsErrors</code> and <code>latest-recommended</code> analysis, so it will not add warnings to a strict app.</p>
+
+<h2 id="mauiprogram">Turn it on in MauiProgram</h2>
+<p>Call <code>UseD3()</code> once. It installs the timer host that drives d3-timer from the display, so transitions, force simulations, zoom animations and gesture timeouts run.</p>
+<div class="code" data-lang="csharp"><pre><code>using D3Net.Maui;
+
+namespace MyApp;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder.UseMauiApp&lt;App&gt;().UseD3();   <span class="c">// drives d3-timer from the display: transitions, forces, zoom</span>
+        return builder.Build();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>D3Maui.Initialize(dispatcher)</code> does the same without the builder, and a chart view also initialises the library on first use.</p>
+<p>If a file imports both <code>D3Net</code> and <code>Microsoft.Maui.Graphics</code> and uses <code>Color</code>, add <code>using Color = Microsoft.Maui.Graphics.Color;</code>: both namespaces define a <code>Color</code>.</p>
+
+<h2 id="first-chart">A first chart</h2>
+<p>A chart is a MAUI view. Subclass <a href="../api/maui-charts.html#D3Chart"><code>D3Chart&lt;TData&gt;</code></a>, say what data it takes, and draw it in <code>Render</code> with ordinary D3 code. <code>svg</code> is a selection on the chart's root element; <code>bounds</code> is the area to draw in, in view coordinates.</p>
+<div class="code" data-lang="csharp"><pre><code>using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace MyApp;
+
+<span class="c">// A chart is a view: subclass D3Chart&lt;TData&gt; and draw with ordinary D3 code.</span>
+public sealed class SpendChart : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
+{
+    public SpendChart() =&gt; UpdateDuration = 300;   <span class="c">// animate updates after the first render</span>
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;double&gt; data, RectF bounds)
+    {
+        var x = D3.ScaleLinear().Domain([0, data.Count - 1]).Range([bounds.Left + 4, bounds.Right - 4]);
+        var y = D3.ScaleLinear().Domain([0, data.Max()]).Nice().Range([bounds.Bottom - 4, bounds.Top + 4]);
+        var line = D3.Line&lt;double&gt;((d, i, _) =&gt; x.Invoke(i), (d, _, _) =&gt; y.Invoke(d));
+
+        var path = svg.SelectAll(&quot;path&quot;).Data([data]).Join(&quot;path&quot;)
+            .Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;).Attr(&quot;stroke-width&quot;, 2);
+        if (Animated) path.Transition().Duration(UpdateDuration).Attr(&quot;d&quot;, line.Invoke(data));
+        else path.Attr(&quot;d&quot;, line.Invoke(data));
+    }
+
+    protected override string? Describe(IReadOnlyList&lt;double&gt; data) =&gt; $&quot;Spending, {data.Count} days&quot;;
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Colours written as <code>var(--accent)</code> come from the <a href="../guides/theming.html">theme tokens</a>, so the chart follows light and dark without re-rendering. <code>Describe</code> gives screen readers a summary.</p>
+
+<h2 id="csharp">Put it on a page in C#</h2>
+<p>Create it like any view, give it a height, and call <code>Show</code>. Calling <code>Show</code> again with new data re-renders, animated here because <code>UpdateDuration</code> is set.</p>
+<div class="code" data-lang="csharp"><pre><code>namespace MyApp;
+
+public sealed class SpendPage : ContentPage
+{
+    public SpendPage()
+    {
+        var chart = new SpendChart { HeightRequest = 160 };
+        chart.Show([12, 30, 18, 44, 27]);   <span class="c">// renders once the view has a size</span>
+
+        var update = new Button { Text = &quot;Update&quot; };
+        update.Clicked += (_, _) =&gt; chart.Show([20, 14, 38, 26, 41]);   <span class="c">// animates: UpdateDuration &gt; 0</span>
+
+        Content = new VerticalStackLayout { Padding = 16, Spacing = 12, Children = { chart, update } };
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="xaml">Put it on a page in XAML</h2>
+<p>Import your namespace and bind <code>Data</code>. An <code>ObservableCollection</code> works: every change re-renders the chart, at most once per dispatcher turn.</p>
+<div class="code" data-lang="xml"><pre><code>&lt;ContentPage xmlns=&quot;http://schemas.microsoft.com/dotnet/2021/maui&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2009/xaml&quot;
+             xmlns:local=&quot;clr-namespace:MyApp&quot;
+             x:Class=&quot;MyApp.SpendXamlPage&quot;
+             x:DataType=&quot;local:SpendViewModel&quot;&gt;
+    &lt;VerticalStackLayout Padding=&quot;16&quot; Spacing=&quot;12&quot;&gt;
+        &lt;local:SpendChart HeightRequest=&quot;160&quot; Data=&quot;{Binding Spending}&quot; /&gt;
+    &lt;/VerticalStackLayout&gt;
+&lt;/ContentPage&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code" data-lang="csharp"><pre><code>namespace MyApp;
+
+public partial class SpendXamlPage : ContentPage
+{
+    public SpendXamlPage()
+    {
+        InitializeComponent();
+        BindingContext = new SpendViewModel();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code" data-lang="csharp"><pre><code>using System.Collections.ObjectModel;
+
+namespace MyApp;
+
+public sealed class SpendViewModel
+{
+<span class="c">    // ObservableCollection&lt;double&gt; is an IReadOnlyList&lt;double&gt;: the chart re-renders on every change.</span>
+    public ObservableCollection&lt;double&gt; Spending { get; } = [12, 30, 18, 44, 27];
+
+    public void AddDay(double amount) =&gt; Spending.Add(amount);
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="canvas">Or draw straight to the canvas</h2>
+<p>For a static chart with no selections, transitions or element tooltips, <a href="../api/maui-charts.html#D3CanvasChart"><code>D3CanvasChart&lt;TData&gt;</code></a> skips the element tree: D3 scales and shapes draw on the MAUI <code>ICanvas</code>. It takes data the same way. <a href="../guides/chart-hosts.html">The two chart hosts</a> compares them.</p>
+<div class="code" data-lang="csharp"><pre><code>using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace MyApp;
+
+<span class="c">// The canvas host: no element tree, draw straight onto the MAUI canvas with D3 scales.</span>
+public sealed class SpendBars : D3CanvasChart&lt;IReadOnlyList&lt;double&gt;&gt;
+{
+    protected override void Draw(ICanvas canvas, RectF bounds, IReadOnlyList&lt;double&gt; data)
+    {
+        var x = D3.ScaleBand&lt;int&gt;().Domain(Enumerable.Range(0, data.Count)).Range([bounds.Left, bounds.Right]).Padding(0.2);
+        var y = D3.ScaleLinear().Domain([0, data.Max()]).Range([bounds.Bottom, bounds.Top]);
+        canvas.FillColor = Color(ChartTokens.Accent);   <span class="c">// the accent token: this chart&#x27;s, else the app&#x27;s</span>
+        for (int i = 0; i &lt; data.Count; i++)
+        {
+            float top = (float)y.Invoke(data[i]);
+            canvas.FillRectangle((float)x.Invoke(i)!.Value, top, (float)x.Bandwidth(), bounds.Bottom - top);
+        }
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="gallery">Use a gallery chart</h2>
+<p>The 17 gallery charts are plain classes in <code>samples/D3.Gallery/Charts</code>. Copy the ones you want, or compile the folder into your app (the map needs its embedded GeoJSON):</p>
+<div class="code" data-lang="xml"><pre><code>&lt;ItemGroup&gt;
+<span class="c">  &lt;!-- Compile the gallery&#x27;s chart classes into your app, with the map&#x27;s GeoJSON --&gt;</span>
+  &lt;Compile Include=&quot;$(D3MauiRoot)samples/D3.Gallery/Charts/**/*.cs&quot; Link=&quot;Gallery/%(RecursiveDir)%(Filename)%(Extension)&quot; /&gt;
+  &lt;EmbeddedResource Include=&quot;$(D3MauiRoot)samples/D3.Gallery/Charts/Data/*&quot; LogicalName=&quot;D3Gallery.%(Filename)%(Extension)&quot; /&gt;
+&lt;/ItemGroup&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Each chart's <a href="../guides/charts/index.html">cookbook page</a> shows how to place it and what data it takes.</p>
+
+<h2 id="run-gallery">Run the gallery</h2>
+<div class="code" data-lang="bash"><pre><code>dotnet build samples/D3.Gallery/D3.Gallery.csproj -t:Run -f net10.0-maccatalyst   # on a Mac
+dotnet test  D3.Core.slnf -p:D3MauiHeadless=true                            # library and tests only</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The gallery lists every chart. Each chart page has switches for tooltips, labels and gridlines, a crosshair picker, and an update button where the chart supports one.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/index.html"><span>Previous</span>Guides</a><a class="pager-next" rel="next" href="../guides/chart-hosts.html"><span>Next</span>The two chart hosts</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

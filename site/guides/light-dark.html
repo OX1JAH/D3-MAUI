@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light and dark · D3-MAUI</title>
+<meta name="description" content="Following the system appearance with the built-in looks or your own.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/light-dark.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Light and dark · D3-MAUI">
+<meta property="og:description" content="Following the system appearance with the built-in looks or your own.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/light-dark.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light and dark · D3-MAUI">
+<meta name="twitter:description" content="Following the system appearance with the built-in looks or your own.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html" aria-current="page">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Light and dark</h1><p class="lede">One token switches every chart between the built-in light and dark looks.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#follow">Follow the system</a></li><li><a href="#own">Your own light and dark</a></li><li><a href="#surface">Match the surface</a></li><li><a href="#renders">The built-in looks</a></li></ol></nav>
+<h2 id="follow">Follow the system</h2>
+<p>Set <code>color-scheme</code> when the app starts and whenever the system appearance changes. Every token you have not set takes its built-in light or dark value.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed class App : Application
+{
+    public App()
+    {
+        ApplyTheme();
+        RequestedThemeChanged += (_, _) =&gt; ApplyTheme();   <span class="c">// the user switched light/dark</span>
+    }
+
+<span class="c">    // Only color-scheme is set: every other token takes its built-in light or dark value.</span>
+    private void ApplyTheme() =&gt;
+        DesignTokens.Global.Set(ChartTokens.ColorScheme, RequestedTheme == AppTheme.Dark ? &quot;dark&quot; : &quot;light&quot;);
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p>The gallery does exactly this, through a small helper that also clears earlier tokens:</p>
+<div class="code" data-lang="csharp"><pre><code>public static void Apply(DesignTokens tokens, bool dark)
+{
+    ArgumentNullException.ThrowIfNull(tokens);
+    using (tokens.BeginUpdate())
+    {
+        Clear(tokens);
+        tokens.Set(ChartTokens.ColorScheme, dark ? &quot;dark&quot; : &quot;light&quot;);
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="own">Your own light and dark</h2>
+<p>For your own look, set a full set of tokens for each appearance and switch them in the same handler, as the gallery's <code>ApplyCustom</code> does (<a href="../guides/theming.html#tokens">Theming</a>). Wrap the change in <code>BeginUpdate()</code> so charts repaint once. Because charts refer to <code>var(--ink)</code> and friends, a switch repaints without rendering again.</p>
+
+<h2 id="surface">Match the surface</h2>
+<p>A chart does not paint its background. Set <code>bg</code> to the colour behind it (for the built-in looks: white and black), so label halos, marker centres and plates behind axis labels match. If one chart sits on a different surface, set <code>bg</code> on that chart's <code>Tokens</code>; a chart whose <code>Ink</code> is light gets dark badges and tooltips even in a light app.</p>
+
+<h2 id="renders">The built-in looks</h2>
+<div class="shots shots--2">
+<figure class="shot shot--light"><img loading="lazy" decoding="async" src="../assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area chart, built-in light look" width="1800" height="1040"><figcaption>Light</figcaption></figure>
+<figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../assets/charts/stacked-area-900x520-dark-hover.png" alt="Stacked area chart, built-in dark look" width="1800" height="1040"><figcaption>Dark</figcaption></figure>
+</div>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/theming.html"><span>Previous</span>Theming</a><a class="pager-next" rel="next" href="../guides/from-javascript.html"><span>Next</span>Coming from D3 in JavaScript</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,35 @@
+#!/bin/sh
+# Bump the project version (VERSION, CHANGELOG.md, README/site markers) on every commit.
+# See tools/version/README.md. Enable once per clone with: git config core.hooksPath .githooks
+# This hook never blocks a commit: on any problem it prints a warning and lets the commit through.
+
+if [ "${SKIP_VERSION_BUMP:-0}" = "1" ]; then
+  echo "version: SKIP_VERSION_BUMP=1, not bumping"
+  exit 0
+fi
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+
+# `git commit --amend` rewrites a commit that already got its bump: do not bump again (best effort).
+parent_args=$(ps -o args= -p "$PPID" 2>/dev/null)
+case " $parent_args " in
+  *" --amend "*) echo "version: amend, not bumping"; exit 0 ;;
+esac
+
+py=""
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null 2>&1 &&
+     "$candidate" -c 'import sys; sys.exit(0 if sys.version_info[0] >= 3 else 1)' >/dev/null 2>&1; then
+    py=$candidate
+    break
+  fi
+done
+if [ -z "$py" ]; then
+  echo "version: warning: Python 3 not found, VERSION not bumped for this commit" >&2
+  exit 0
+fi
+
+if ! "$py" "$root/tools/version/bump.py" --root "$root"; then
+  echo "version: warning: bump failed, commit continues without a version bump" >&2
+fi
+exit 0

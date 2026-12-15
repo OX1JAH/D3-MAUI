@@ -1,183 +1,56 @@
 <!doctype html>
-<html lang="en-US" data-theme="paper">
+<html lang="en-US" data-theme="paper" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs · D3-MAUI</title>
-<meta name="description" content="Install D3-MAUI, draw a first chart, feed it data, and add axes, tooltips and labels.">
-<meta property="og:title" content="Docs · D3-MAUI">
-<meta property="og:description" content="Install D3-MAUI, draw a first chart, feed it data, and add axes, tooltips and labels.">
-<meta property="og:image" content="assets/charts/forecast-line-900x520-light-hover.png">
+<title>Guides · D3-MAUI</title>
+<meta name="description" content="D3-MAUI guides: getting started, the chart hosts, a chart cookbook and topic guides.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/docs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Guides · D3-MAUI">
+<meta property="og:description" content="D3-MAUI guides: getting started, the chart hosts, a chart cookbook and topic guides.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/docs.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guides · D3-MAUI">
+<meta name="twitter:description" content="D3-MAUI guides: getting started, the chart hosts, a chart cookbook and topic guides.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site.css">
 <script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta http-equiv="refresh" content="0; url=guides/getting-started.html"><meta name="robots" content="noindex">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
-<nav aria-label="Main"><a href="charts.html">Charts</a><a href="docs.html" aria-current="page">Docs</a><a href="https://github.com/ElijahHudley/D3-MAUI">GitHub</a></nav></div></header>
+<nav aria-label="Main"><a href="charts.html">Charts</a><a href="guides/index.html" aria-current="page">Guides</a><a href="api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
 <main id="main">
 
-<div class="wrap doc"><aside aria-label="On this page"><a href="#install">Install</a><a href="#first">First chart</a><a href="#data">Feeding data</a><a href="#axes">Axes</a><a href="#tooltips">Tooltips</a><a href="#labels">Labels</a><a href="#theme">Theming</a><a href="#d3">D3 in C#</a><a href="#platforms">Platforms</a><a href="#build">Build and test</a></aside><article>
-<p class="eyebrow">Docs</p><h1>Getting started</h1>
-<p class="lede">From a clone to a data-fed chart with axes and tooltips.</p><div class="note"><strong>Pre-release.</strong> The gallery runs on Mac Catalyst and iOS. Android and Windows are not built yet, and there is no NuGet package yet: reference the projects from source.</div>
-
-<h2 id="install">Install</h2>
-<p>You need the .NET 10 SDK with the <code>maui-maccatalyst</code> and <code>ios</code> workloads, and Xcode.</p>
-<div class="code"><pre><code><span class="c"># Needs the .NET 10 SDK with the maui-maccatalyst and ios workloads</span>
-git clone https://github.com/ElijahHudley/D3-MAUI.git
-
-<span class="c"># Run the gallery on a Mac</span>
-dotnet build D3-MAUI/samples/D3.Gallery/D3.Gallery.csproj -t:Run -f net10.0-maccatalyst</code></pre><button class="copy" type="button">Copy</button></div>
-<p>Reference the MAUI layer from your app. It brings the D3 port with it.</p>
-<div class="code"><pre><code><span class="c">&lt;!-- YourApp.csproj: adjust the path to where you cloned it --&gt;</span>
-&lt;ItemGroup&gt;
-  &lt;ProjectReference Include=&quot;../D3-MAUI/src/D3.Maui/D3.Maui.csproj&quot; /&gt;
-&lt;/ItemGroup&gt;</code></pre><button class="copy" type="button">Copy</button></div>
-<p>Turn it on once. This connects D3's timers to the display so transitions, forces and zoom animate.</p>
-<div class="code"><pre><code><span class="c">// MauiProgram.cs</span>
-builder.UseMauiApp&lt;App&gt;().UseD3();</code></pre><button class="copy" type="button">Copy</button></div>
-<div class="table-wrap"><table><tr><th>Project</th><th>Namespace</th><th>What</th></tr><tr><td><code>src/D3</code></td><td><code>D3Net</code></td><td>The D3 port. Plain <code>net10.0</code>, no MAUI dependency.</td></tr><tr><td><code>src/D3.Maui</code></td><td><code>D3Net.Maui</code></td><td>Canvas rendering, input, chart hosts, axes, tooltips and labels.</td></tr><tr><td><code>samples/D3.Gallery</code></td><td></td><td>The gallery app the images on this site come from.</td></tr></table></div>
-
-<h2 id="first">First chart</h2>
-<p>Subclass <code>D3Chart&lt;TData&gt;</code> and draw into the selection you are given, exactly as you would into an SVG.</p>
-<div class="code"><pre><code>using D3Net;
-using D3Net.Maui;
-using Microsoft.Maui.Graphics;
-
-<span class="c">// A chart is a view: subclass D3Chart&lt;TData&gt; and draw with ordinary D3 code.</span>
-public sealed class SpendChart : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
-{
-    public SpendChart() =&gt; UpdateDuration = 300; <span class="c">  // animate data updates</span>
-
-    protected override void Render(Selection svg, IReadOnlyList&lt;double&gt; data, RectF bounds)
-    {
-        var x = D3.ScaleLinear().Domain([0, data.Count - 1]).Range([bounds.Left + 4, bounds.Right - 4]);
-        var y = D3.ScaleLinear().Domain([0, data.Max()]).Nice().Range([bounds.Bottom - 4, bounds.Top + 4]);
-        var line = D3.Line&lt;double&gt;((d, i, _) =&gt; x.Invoke(i), (d, _, _) =&gt; y.Invoke(d));
-
-        var path = svg.SelectAll(&quot;path&quot;).Data([data]).Join(&quot;path&quot;)
-            .Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;).Attr(&quot;stroke-width&quot;, 2);
-        if (Animated) path.Transition().Duration(UpdateDuration).Attr(&quot;d&quot;, line.Invoke(data));
-        else path.Attr(&quot;d&quot;, line.Invoke(data));
-    }
-}</code></pre><button class="copy" type="button">Copy</button></div>
-<h3>Two hosts</h3>
-<div class="table-wrap"><table><tr><th>Host</th><th>You override</th><th>Use when</th></tr><tr><td><code>D3Chart&lt;TData&gt;</code></td><td><code>Render(Selection svg, TData data, RectF bounds)</code></td><td>You want selections, joins, transitions, zoom, brush or drag.</td></tr><tr><td><code>D3CanvasChart&lt;TData&gt;</code></td><td><code>Draw(ICanvas canvas, RectF bounds, TData data)</code></td><td>A static chart drawn straight to the canvas with D3 scales and shapes.</td></tr></table></div>
-
-<h2 id="data">Feeding data</h2>
-<p>Both hosts take data the same way: call <code>Show</code>, or bind <code>Data</code>. A new value re-renders the chart, animated when <code>UpdateDuration</code> is set.</p>
-<div class="code"><pre><code>var chart = new SpendChart { HeightRequest = 160 };
-
-<span class="c">// From code</span>
-chart.Show([12, 30, 18, 44, 27]);
-
-<span class="c">// Or bind it like any other property (ObservableCollection works too)</span>
-chart.SetBinding(SpendChart.DataProperty, nameof(ViewModel.Spending));
-
-<span class="c">// Theme tokens repaint without re-rendering</span>
-chart.SetDynamicResource(SpendChart.AccentProperty, &quot;AccentColor&quot;);</code></pre><button class="copy" type="button">Copy</button></div>
-
-<h2 id="axes">Axes</h2>
-<p>Declare axes in <code>ConfigureAxes</code>. The host measures the labels, reserves the margins, ranges each scale to the plot, then calls your <code>Render</code> with that plot.</p>
-<div class="code"><pre><code>public sealed class BalanceChart : D3Chart&lt;IReadOnlyList&lt;Day&gt;&gt;
-{
-    public BalanceChart() =&gt; TooltipMode = TooltipMode.NearestX;
-
-    protected override void ConfigureAxes(IReadOnlyList&lt;Day&gt; data)
-    {
-        Axes.X = ChartAxis.Bottom(D3.ScaleTime().Domain([data[0].Date, data[^1].Date]))
-            .WithFormat(null, &quot;%a, %b %-d, %Y&quot;);
-        Axes.Y = ChartAxis.Left(D3.ScaleLinear().Domain([0, data.Max(d =&gt; d.Value)]))
-            .WithTitle(&quot;Balance&quot;).WithUnit(&quot;USD&quot;).WithFormat(&quot;$~s&quot;, &quot;$,.0f&quot;).WithMinorTicks(1);
-        Axes.X.PlotLines.Add(new AxisPlotLine(DateTime.Today, &quot;Today&quot;));
-        Series.Add(&quot;Balance&quot;, &quot;var(--accent)&quot;, data, d =&gt; d.Date, d =&gt; d.Value);
-    }
-
-    protected override void Render(Selection svg, IReadOnlyList&lt;Day&gt; data, RectF plot)
-    {
-        var x = Axes.X!.ScaleAs&lt;ScaleTime&lt;double, double&gt;&gt;(); <span class="c">  // already ranged to the plot</span>
-        var y = Axes.Y!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
-        svg.SelectAll(&quot;path&quot;).Data([data]).Join(&quot;path&quot;).Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;)
-            .Attr(&quot;d&quot;, D3.Line&lt;Day&gt;(d =&gt; x.Invoke(d.Date), d =&gt; y.Invoke(d.Value)).Invoke(data));
-    }
-}</code></pre><button class="copy" type="button">Copy</button></div>
-<p>Axes work over linear, log, pow, symlog, time, band and point scales. Ticks and gridlines always come from the scale. Labels that would collide are thinned or rotated, and time axes get a second label level.</p>
-<div class="table-wrap"><table><tr><th>Area</th><th>Options</th></tr><tr><td>Text</td><td><code>Title</code>, <code>Unit</code>, <code>Format</code>, <code>ValueFormat</code></td></tr><tr><td>Ticks</td><td><code>TickCount</code>, <code>TickValues</code>, <code>TickInterval</code>, <code>MinorTicks</code>, <code>TickSize</code></td></tr><tr><td>Lines</td><td><code>ShowDomainLine</code>, <code>ShowGridLines</code>, <code>ShowMinorGridLines</code></td></tr><tr><td>Behaviour</td><td><code>Nice</code>, <code>Reversed</code>, <code>AllowRotation</code>, <code>MultiLevelLabels</code></td></tr><tr><td>Annotations</td><td><code>PlotLines</code>, <code>PlotBands</code>, <code>Range</code></td></tr></table></div>
-<p>Use <code>Axes.X2</code> and <code>Axes.Y2</code> for secondary axes, <code>RadialAxis</code> for gauges and rings, and <code>ColorScaleLegend</code> for a colour ramp with ticks.</p>
-
-<h2 id="tooltips">Crosshair and tooltips</h2>
-<p>Once series are registered, hover on a Mac or touch on iOS snaps a crosshair to the data. A badge on each axis shows the exact value there, and the tooltip lists each series with the axis format and unit.</p>
-<div class="code"><pre><code>protected override TooltipContent? ComposeTooltip(AxisHover hover)
-{
-    var c = hover.CreateDefaultContent(); <span class="c">  // &quot;Day: Mon, May 4, 2026&quot; + one row per series</span>
-    if (hover.Points.FirstOrDefault()?.Datum is Day d)
-        c.Row(&quot;Change&quot;, D3.Format(&quot;+$,.0f&quot;).Invoke(d.Change));
-    return c;
-}</code></pre><button class="copy" type="button">Copy</button></div>
-<p>For charts without axes, attach a tooltip to the marks themselves.</p>
-<div class="code"><pre><code><span class="c">// One tooltip per bar</span>
-svg.SelectAll(&quot;rect&quot;).Data(rows).Join(&quot;rect&quot;)
-    .Attr(&quot;x&quot;, (Row r) =&gt; x.Invoke(r.Name) ?? 0).Attr(&quot;y&quot;, (Row r) =&gt; y.Invoke(r.Value))
-    .Tooltip((Row r) =&gt; TooltipContent.Create(r.Name, r)
-        .Row(&quot;Amount&quot;, r.Value, &quot;$,.0f&quot;, &quot;var(--accent)&quot;)
-        .Row(&quot;Share&quot;, r.Value / total, &quot;.1%&quot;));</code></pre><button class="copy" type="button">Copy</button></div>
-<div class="table-wrap"><table><tr><th>Setting</th><th>Values</th></tr><tr><td><code>TooltipMode</code></td><td>Element, <code>Nearest</code>, <code>NearestX</code></td></tr><tr><td><code>TooltipCrosshair</code></td><td><code>None</code>, <code>Vertical</code>, <code>Horizontal</code>, <code>Both</code>, <code>Auto</code></td></tr><tr><td><code>CrosshairSnap</code></td><td>Snap to data, or follow the pointer</td></tr><tr><td><code>IsTooltipEnabled</code></td><td>Turn tooltips off</td></tr></table></div>
-
-<h2 id="labels">Labels</h2>
-<p>Data labels are placed from each mark's shape and kept inside the view. Chart hosts also offer <code>Title</code>, <code>Subtitle</code>, a legend and <code>ShowDataLabels</code>.</p>
-<div class="code"><pre><code>if (ShowDataLabels)
-    bars.Labels((Row r) =&gt; D3.Format(&quot;$~s&quot;).Invoke(r.Value), LabelPosition.Inside,
-        options: new LabelOptions { Collision = LabelCollision.Hide }, priority: r =&gt; r.Value);</code></pre><button class="copy" type="button">Copy</button></div>
-<p>There are helpers for points, series ends, arcs, treemap cells and a centre label for gauges and donuts.</p>
-
-<h2 id="theme">Theming</h2>
-<p>Charts take every colour and the font from named tokens. Set them once for the whole app on <code>DesignTokens.Global</code>, on one chart through its <code>Tokens</code>, or through the chart's own properties such as <code>Accent</code> and <code>Ink</code>. The most specific one wins. Changing a token repaints every chart that uses it.</p>
-<div class="code"><pre><code><span class="c">// The built-in look, dark. Every token you do not set takes its built-in dark value.</span>
-DesignTokens.Global.Set(ChartTokens.ColorScheme, &quot;dark&quot;);
-
-<span class="c">// Your own look, app-wide.</span>
-using (DesignTokens.Global.BeginUpdate()) <span class="c">  // one repaint for the whole change</span>
-{
-    DesignTokens.Global
-        .Set(ChartTokens.Background, &quot;#FFF8E7&quot;).Set(ChartTokens.Ink, &quot;#3B2F2F&quot;)
-        .Set(ChartTokens.Muted, &quot;#8A7560&quot;).Set(ChartTokens.Rule, &quot;#CDB892&quot;)
-        .Set(ChartTokens.Accent, &quot;#B5651D&quot;).Set(ChartTokens.Font, &quot;Georgia&quot;)
-        .Set(ChartTokens.BadgeBackground, &quot;#5C3D2E&quot;).Set(ChartTokens.BadgeInk, &quot;#FFF8E7&quot;);
-    ChartTokens.SetPalette(DesignTokens.Global, &quot;#B5651D&quot;, &quot;#2E6F40&quot;, &quot;#7A4069&quot;);
-}</code></pre><button class="copy" type="button">Copy</button></div>
-<p>Values are CSS colours and may refer to other tokens, such as <code>var(--accent)</code>. Names of your own work too. The chart does not paint its background, so keep the surface behind it on the same <code>bg</code>.</p>
-<div class="table-wrap"><table><tr><th>Token</th><th>Used for</th><th>When not set (light / dark)</th></tr><tr><td><code>color-scheme</code></td><td>Which built-in values unset tokens take: light or dark.</td><td>dark when the nearest ink set is light or the nearest bg set is dark, else light</td></tr><tr><td><code>bg</code></td><td>The surface the chart sits on (the chart does not paint it): label halos, marker centres, plates behind axis labels.</td><td>#FFFFFF / #000000</td></tr><tr><td><code>ink</code></td><td>Text, primary marks, currentColor, plot lines.</td><td>#000000 / #FFFFFF</td></tr><tr><td><code>ink-dim</code></td><td>Strong secondary text: axis titles, second time-axis labels.</td><td>rgba(0,0,0,0.72) / rgba(255,255,255,0.70)</td></tr><tr><td><code>muted</code></td><td>Secondary text: tick labels, subtitle, crosshair, leader lines.</td><td>#666666 / rgba(255,255,255,0.56)</td></tr><tr><td><code>rule</code></td><td>Lines and borders: axis lines and ticks.</td><td>#C0C0C0 / rgba(255,255,255,0.22)</td></tr><tr><td><code>rule-faint</code></td><td>Faintest lines: grid lines.</td><td>#E0E0E0 / rgba(255,255,255,0.10)</td></tr><tr><td><code>accent</code></td><td>The highlighted series, series-1, the default tooltip marker.</td><td>#0077CC / #00AAFF</td></tr><tr><td><code>on-accent</code></td><td>For chart code: text and marks on the accent colour.</td><td>#FFFFFF / #000000</td></tr><tr><td><code>accent-dim</code></td><td>For chart code: translucent accent for bands and areas.</td><td>accent at 10% / 14%</td></tr><tr><td><code>positive</code></td><td>For chart code: good, income, up.</td><td>#00843F / #3CCF7A</td></tr><tr><td><code>warning</code></td><td>For chart code: caution.</td><td>#F0A020 / #FFB020</td></tr><tr><td><code>negative</code></td><td>For chart code: bad, loss, down.</td><td>#D23A3A / #FF5A5A</td></tr><tr><td><code>series-1</code></td><td>Series colour 1: series added without a colour take series-1, series-2, ... in order.</td><td>accent</td></tr><tr><td><code>series-2</code></td><td>Series colour 2.</td><td>#00996B</td></tr><tr><td><code>series-3</code></td><td>Series colour 3.</td><td>#B57500</td></tr><tr><td><code>series-4</code></td><td>Series colour 4.</td><td>#7A40C2</td></tr><tr><td><code>series-5</code></td><td>Series colour 5.</td><td>#C8391E</td></tr><tr><td><code>series-6</code></td><td>Series colour 6 (a seventh series takes series-1 again).</td><td>#6A9A00</td></tr><tr><td><code>on-dark</code></td><td>Label text on dark fills: contrast-color(), labels inside bars and arcs, badges on a coloured background.</td><td>#FFFFFF</td></tr><tr><td><code>on-light</code></td><td>Label text on light fills (see on-dark).</td><td>#141414</td></tr><tr><td><code>font</code></td><td>Font family of all chart text (generic names map to the system font).</td><td>sans-serif</td></tr><tr><td><code>title</code></td><td>Chart title.</td><td>ink</td></tr><tr><td><code>subtitle</code></td><td>Chart subtitle.</td><td>muted</td></tr><tr><td><code>legend</code></td><td>Legend text.</td><td>ink</td></tr><tr><td><code>leader-line</code></td><td>Lines from outside labels to their marks (drawn at 70% opacity in SVG charts).</td><td>muted (SVG charts); ink at 45% (canvas charts)</td></tr><tr><td><code>grid</code></td><td>Major grid lines.</td><td>rule-faint</td></tr><tr><td><code>grid-minor</code></td><td>Minor grid lines.</td><td>grid at half strength</td></tr><tr><td><code>axis-line</code></td><td>Axis lines, tick marks, radial axis rings.</td><td>rule</td></tr><tr><td><code>axis-label</code></td><td>Tick labels.</td><td>muted</td></tr><tr><td><code>axis-label2</code></td><td>Second label level of a time axis.</td><td>ink-dim</td></tr><tr><td><code>axis-title</code></td><td>Axis titles (ChartAxis titles; the chart&#x27;s XAxisTitle / YAxisTitle use muted when unset).</td><td>ink-dim</td></tr><tr><td><code>crosshair</code></td><td>Crosshair lines.</td><td>muted (at most 55% strength on charts without axes)</td></tr><tr><td><code>badge-bg</code></td><td>Axis value badges, colour-legend marks, axis range strips.</td><td>#262628 / #ECECEE</td></tr><tr><td><code>badge-ink</code></td><td>Text in axis value badges.</td><td>#FFFFFF / #0A0A0A</td></tr><tr><td><code>band-highlight</code></td><td>Highlight behind the hovered category.</td><td>ink at 5.5% / 8%</td></tr><tr><td><code>tooltip-bg</code></td><td>Tooltip panel.</td><td>#FFFFFF / #1E1E20</td></tr><tr><td><code>tooltip-ink</code></td><td>Tooltip title and values.</td><td>#111111 / #FFFFFF</td></tr><tr><td><code>tooltip-muted</code></td><td>Tooltip row labels.</td><td>tooltip-ink at 62% / 66%</td></tr><tr><td><code>tooltip-border</code></td><td>Tooltip border.</td><td>ink at 14% / 16%</td></tr><tr><td><code>tooltip-shadow</code></td><td>Tooltip drop shadow (transparent for none).</td><td>rgba(0,0,0,0.16) / rgba(0,0,0,0.50)</td></tr></table></div>
-<p>Text sizes are properties, not tokens: <code>LabelFontSize</code> and <code>TitleFontSize</code> on an axis, <code>TooltipFontSize</code> on a chart.</p>
-
-<h2 id="d3">D3 in C#</h2>
-<p>Functions keep their D3 names in C# casing on the static class <code>D3</code>: <code>d3.scaleLinear()</code> is <code>D3.ScaleLinear()</code>. Call a scale or generator with <code>Invoke</code>.</p>
-<div class="code"><pre><code><span class="c">// C#</span>
-var x = D3.ScaleLinear().Domain([0, 10]).Range([0, 300]);
-var line = D3.Line&lt;Row&gt;(d =&gt; x.Invoke(d.T), d =&gt; y.Invoke(d.V)).Curve(D3.CurveMonotoneX);
-svg.SelectAll(&quot;path&quot;).Data([rows]).Join(&quot;path&quot;).Attr(&quot;d&quot;, line.Invoke(rows));</code></pre><button class="copy" type="button">Copy</button></div>
-<p>If a file imports both <code>D3Net</code> and <code>Microsoft.Maui.Graphics</code>, add <code>using Color = Microsoft.Maui.Graphics.Color;</code> because both define <code>Color</code>.</p>
-
-<h2 id="platforms">Platforms</h2>
-<div class="table-wrap"><table><tr><th>Platform</th><th>Status</th></tr><tr><td>Mac Catalyst</td><td>Built and run</td></tr><tr><td>iOS</td><td>Built</td></tr><tr><td>Android</td><td>Not built yet</td></tr><tr><td>Windows</td><td>Not built yet</td></tr></table></div>
-<p>Not drawn yet: SVG patterns, masks, filters, markers and text on a path.</p>
-
-<h2 id="build">Build and test</h2>
-<div class="code"><pre><code>dotnet build D3.sln                              <span class="c">  # everything, including the gallery</span>
-dotnet test  D3.sln                              <span class="c">  # all tests</span>
-dotnet test  D3.Core.slnf -p:D3MauiHeadless=true <span class="c">  # library and tests only</span></code></pre><button class="copy" type="button">Copy</button></div>
-</article></div>
+<section class="section section--flush hero"><div class="wrap">
+<p class="eyebrow">Guides</p><h1>The docs moved.</h1>
+<div class="actions"><a class="btn btn--primary" href="guides/getting-started.html">Getting started</a><a class="btn" href="guides/index.html">All guides</a></div>
+</div></section>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<p>A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
-<ul><li><a href="https://github.com/ElijahHudley/D3-MAUI">GitHub</a></li><li><a href="https://github.com/ElijahHudley/D3-MAUI/issues">Issues</a></li><li><a href="docs.html">Docs</a></li><li><a href="charts.html">Charts</a></li></ul>
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="api/index.html">API</a></li><li><a href="charts.html">Charts</a></li></ul>
 </div></footer>
 <script src="js/site.js" defer></script>
+
 </body></html>

@@ -1,6 +1,7 @@
 // No dependencies. Theme picker, tabs, copy buttons, chart gallery.
 const KEY = "d3maui.theme";
 const root = document.documentElement;
+const BASE = root.dataset.base || "";
 const DARK = ["midnight", "neutral-dark", "extremo-dark"];
 
 const setTheme = (id) => {
@@ -9,10 +10,11 @@ const setTheme = (id) => {
   document.querySelectorAll("[data-theme-btn]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.themeBtn === id)));
   const dark = DARK.includes(id);
-  document.querySelectorAll("[data-mark]").forEach((m) => { m.src = "assets/mark-" + (dark ? "dark" : "light") + ".svg"; });
-  document.querySelectorAll("[data-light][data-dark]").forEach((img) => {
-    const want = img.dataset[dark ? "dark" : "light"];
-    if (img.getAttribute("src") !== want) img.src = want;
+  document.querySelectorAll("[data-mark]").forEach((m) => { m.src = BASE + "assets/mark-" + (dark ? "dark" : "light") + ".svg"; });
+  document.querySelectorAll("[data-light][data-dark]").forEach((el) => {
+    const want = el.dataset[dark ? "dark" : "light"];
+    const attr = el.tagName === "SOURCE" ? "srcset" : "src";
+    if (el.getAttribute(attr) !== want) el.setAttribute(attr, want);
   });
   document.dispatchEvent(new CustomEvent("themechange", { detail: { dark } }));
 };
@@ -77,9 +79,8 @@ if (gallery) {
       f.hidden = !ok;
       if (ok) n += 1;
       const img = f.querySelector("img");
-      const want = "assets/charts/" + f.dataset.id + "-" + state.size + "-" + state.variant + "-" + state.hover + ".png";
+      const want = BASE + "assets/charts/" + f.dataset.id + "-" + state.size + "-" + state.variant + "-" + state.hover + ".png";
       if (img.getAttribute("src") !== want) img.src = want;
-      f.querySelector("a").href = want;
     });
     count.textContent = n + (n === 1 ? " chart" : " charts");
     press("data-group-btn", state.group);
@@ -95,6 +96,15 @@ if (gallery) {
   document.addEventListener("themechange", (e) => { state.variant = e.detail.dark ? "dark" : "light"; apply(); });
   document.querySelector("[data-search]").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); apply(); });
   apply();
+}
+
+// Guides menu: a disclosure on phones, always open on wider screens.
+const docnav = document.querySelector("[data-docnav]");
+if (docnav && window.matchMedia) {
+  const mq = window.matchMedia("(max-width: 860px)");
+  const sync = () => { docnav.open = !mq.matches; };
+  sync();
+  if (mq.addEventListener) mq.addEventListener("change", sync);
 }
 
 setTheme(root.dataset.theme || "paper");

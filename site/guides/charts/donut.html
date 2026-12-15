@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donut with labels · D3-MAUI</title>
+<meta name="description" content="Donut with labels: d3.pie + d3.arc with padded, rounded slices, centroid labels and the total in the middle. Source, data shape and how to use it.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/charts/donut.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Donut with labels · D3-MAUI">
+<meta property="og:description" content="Donut with labels: d3.pie + d3.arc with padded, rounded slices, centroid labels and the total in the middle. Source, data shape and how to use it.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/charts/donut.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/donut.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Donut with labels, drawn by D3-MAUI">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Donut with labels · D3-MAUI">
+<meta name="twitter:description" content="Donut with labels: d3.pie + d3.arc with padded, rounded slices, centroid labels and the total in the middle. Source, data shape and how to use it.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/donut.png">
+<meta name="twitter:image:alt" content="Donut with labels, drawn by D3-MAUI">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html"><img src="../../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../../charts.html">Charts</a><a href="../../guides/index.html" aria-current="page">Guides</a><a href="../../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../../guides/index.html">Guides</a><a class="docnav-a" href="../../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../../guides/charts/donut.html" aria-current="page">Donut with labels</a><a class="docnav-a docnav-sub" href="../../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../../guides/labels.html">Labels</a><a class="docnav-a" href="../../guides/input.html">Input</a><a class="docnav-a" href="../../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../../guides/theming.html">Theming</a><a class="docnav-a" href="../../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Chart cookbook · D3 demos</p><h1>Donut with labels</h1><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#shows">What it shows</a></li><li><a href="#renders">Renders</a></li><li><a href="#uses">What it uses</a></li><li><a href="#data">Data</a></li><li><a href="#source">Source</a></li><li><a href="#use">Put it on a page</a></li><li><a href="#adapt">Adapt it</a></li></ol></nav>
+<div class="chart-hero"><picture><source media="(max-width: 560px)" data-light="../../assets/charts/donut-390x300-light-hover.png" data-dark="../../assets/charts/donut-390x300-dark-hover.png" srcset="../../assets/charts/donut-390x300-light-hover.png" width="780" height="600"><img data-light="../../assets/charts/donut-900x520-light-hover.png" data-dark="../../assets/charts/donut-900x520-dark-hover.png" src="../../assets/charts/donut-900x520-light-hover.png" alt="Donut with labels chart with a tooltip" width="1800" height="1040"></picture></div>
+<h2 id="shows">What it shows</h2>
+<p>A donut (d3.pie + d3.arc) with outside labels on leader lines, the total in the middle, and a percent scale (a <code>RadialAxis</code> from 0 to 100 %, labelled 0 %, 25 %, 50 %, 75 %, minor ticks every 5 %) along the inner edge of the ring, clear of the slice labels outside. Hovering a slice outlines it, highlights its span on the percent scale (with the share as a badge when the slice labels are off), and shows amount, share and the cumulative range; the panel keeps off the ring, the total and the labels.</p>
+<p>Host: <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a> · file: <a href="https://github.com/OX1JAH/D3-MAUI/blob/main/samples/D3.Gallery/Charts/Demos/DonutChart.cs"><code>samples/D3.Gallery/Charts/Demos/DonutChart.cs</code></a></p>
+
+<h2 id="renders">Renders</h2>
+<p>Drawn by the library on the Apple canvas, light and dark, with and without a tooltip.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Size"><button role="tab" id="sz-t0" aria-controls="sz-p0" aria-selected="true" tabindex="0">Desktop 900×520</button><button role="tab" id="sz-t1" aria-controls="sz-p1" aria-selected="false" tabindex="-1">Phone 390×300</button></div><div role="tabpanel" id="sz-p0" aria-labelledby="sz-t0"><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/donut-900x520-light-hover.png" alt="Donut with labels, Light, tooltip" width="1800" height="1040"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/donut-900x520-light-plain.png" alt="Donut with labels, Light, plain" width="1800" height="1040"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/donut-900x520-dark-hover.png" alt="Donut with labels, Dark, tooltip" width="1800" height="1040"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/donut-900x520-dark-plain.png" alt="Donut with labels, Dark, plain" width="1800" height="1040"><figcaption>Dark, plain</figcaption></figure></div></div><div role="tabpanel" id="sz-p1" aria-labelledby="sz-t1" hidden><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/donut-390x300-light-hover.png" alt="Donut with labels, Light, tooltip" width="780" height="600"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/donut-390x300-light-plain.png" alt="Donut with labels, Light, plain" width="780" height="600"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/donut-390x300-dark-hover.png" alt="Donut with labels, Dark, tooltip" width="780" height="600"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/donut-390x300-dark-plain.png" alt="Donut with labels, Dark, plain" width="780" height="600"><figcaption>Dark, plain</figcaption></figure></div></div></div>
+
+<h2 id="uses">What it uses</h2>
+<div class="table-wrap kv"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>D3 modules</td><td>d3-format, d3-scale, d3-scale-chromatic, d3-shape</td></tr><tr><td>D3 calls</td><td><a href="../../api/shape.html#Arc"><code>D3.Arc</code></a>, <a href="../../api/format.html#Format"><code>D3.Format</code></a>, <a href="../../api/shape.html#Pie"><code>D3.Pie</code></a>, <a href="../../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a>, <a href="../../api/scale-chromatic.html#SchemeTableau10"><code>D3.SchemeTableau10</code></a></td></tr><tr><td>MAUI layer</td><td><a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a>, <a href="../../api/maui-labels.html#LabelPosition"><code>LabelPosition</code></a>, <a href="../../api/maui-axes.html#RadialAxis"><code>RadialAxis</code></a>, <a href="../../api/maui-tooltips.html#TooltipContent"><code>TooltipContent</code></a>, <a href="../../api/maui-tooltips.html#TooltipHit"><code>TooltipHit</code></a>, <a href="../../api/maui-labels.html#LabelSelectionExtensions.ArcLabels"><code>.ArcLabels()</code></a>, <a href="../../api/maui-labels.html#LabelSelectionExtensions.CenterLabel"><code>.CenterLabel()</code></a>, <a href="../../api/maui-tooltips.html#TooltipSelectionExtensions.Tooltip"><code>.Tooltip()</code></a></td></tr></tbody></table></div>
+
+<h2 id="data">Data</h2>
+<p>The chart is a <code>D3Chart&lt;IReadOnlyList&lt;Slice&gt;&gt;</code>, so it takes <code>IReadOnlyList&lt;Slice&gt;</code>.</p><div class="code" data-lang="csharp"><pre><code>public sealed record Slice(string Label, double Value);</code></pre><button class="copy" type="button">Copy</button></div><p>The gallery feeds it <code>SampleData.Slices()</code> from <code>samples/D3.Gallery/Charts/SampleData.cs</code>.</p>
+
+<h2 id="source">Source</h2>
+
+<p>The complete file, as it is in the repository.</p>
+<div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;A donut (d3.pie + d3.arc) with outside labels on leader lines, the total in the middle, and a percent</span>
+<span class="c">/// scale (a &lt;see cref=&quot;RadialAxis&quot;/&gt; from 0 to 100 %, labelled 0 %, 25 %, 50 %, 75 %, minor ticks every 5 %) along</span>
+<span class="c">/// the inner edge of the ring, clear of the slice labels outside. Hovering a slice outlines it, highlights its span on</span>
+<span class="c">/// the percent scale (with the share as a badge when the slice labels are off), and shows amount, share and the</span>
+<span class="c">/// cumulative range; the panel keeps off the ring, the total and the labels.&lt;/summary&gt;</span>
+public sealed class DonutChart : D3Chart&lt;IReadOnlyList&lt;Slice&gt;&gt;
+{
+    public DonutChart()
+    {
+        HoverClass = &quot;hover&quot;;
+        Renderer.StyleSheet.Add(&quot;path.slice.hover&quot;, &quot;stroke: var(--ink); stroke-width: 2&quot;);
+    }
+
+    private PointF _centre;
+    private double _inner, _outer;
+
+<span class="c">    /// &lt;summary&gt;The ring, tiled into small boxes (arc bounding boxes are far larger than the arcs): the panel prefers</span>
+<span class="c">    /// the free space outside it.&lt;/summary&gt;</span>
+    protected override IEnumerable&lt;RectF&gt;? TooltipObstacles(TooltipHit hit)
+    {
+        const int n = 36;
+        for (int i = 0; i &lt; n; i++)
+        {
+            double a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
+            var pts = new[] { (a0, _inner), (a0, _outer), (a1, _inner), (a1, _outer) }
+                .Select(p =&gt; new PointF(_centre.X + (float)(Math.Sin(p.Item1) * p.Item2), _centre.Y - (float)(Math.Cos(p.Item1) * p.Item2))).ToList();
+            float l = pts.Min(p =&gt; p.X), t = pts.Min(p =&gt; p.Y);
+            yield return new RectF(l, t, pts.Max(p =&gt; p.X) - l, pts.Max(p =&gt; p.Y) - t);
+        }
+    }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;Slice&gt; data, RectF bounds)
+    {
+<span class="c">        // Leave room on both sides for the outside labels.</span>
+        double r = Math.Max(20, Math.Min(bounds.Height / 2 - 30, bounds.Width / 2 - (ShowDataLabels ? 104 : 30)));
+        double total = data.Sum(d =&gt; d.Value);
+        (_centre, _inner, _outer) = (bounds.Center, r * 0.58, r);
+        var pie = D3.Pie&lt;Slice&gt;().Value(s =&gt; s.Value).Sort(null).PadAngle(0.012);
+        var arcs = pie.Invoke(data);
+        var arc = D3.Arc&lt;PieArc&lt;Slice&gt;&gt;().InnerRadius(r * 0.58).OuterRadius(r).CornerRadius(3)
+            .StartAngle(a =&gt; a.StartAngle).EndAngle(a =&gt; a.EndAngle).PadAngle(a =&gt; a.PadAngle);
+        var colors = D3.SchemeTableau10;
+        string ColorOf(PieArc&lt;Slice&gt; a) =&gt; colors[a.Index % colors.Count];
+        var share = D3.Format(&quot;.0%&quot;);
+<span class="c">        // The percent scale runs along the hole&#x27;s edge, ticks and labels pointing inwards.</span>
+        double hole = r * 0.58;
+        var ring = new RadialAxis(D3.ScaleLinear().Domain([0, 1]))
+        {
+            StartAngle = 0, EndAngle = 2 * Math.PI, Center = bounds.Center, Radius = (float)hole - 2,
+            TickStep = 0.25, MinorTicks = 4, TickSize = -5, MinorTickSize = -2.5f, Format = &quot;.0%&quot;, ValueFormat = &quot;.1%&quot;,
+            LabelOffset = 8, LabelFontSize = 9, Title = null,
+        };
+        Axes.Radial.Add(ring);
+
+        var g = ChartKit.Layer(svg, &quot;donut&quot;)
+            .Attr(&quot;transform&quot;, $&quot;translate({ChartKit.Num(bounds.Center.X)},{ChartKit.Num(bounds.Center.Y)})&quot;);
+        g.SelectAll(&quot;path.slice&quot;).Data(arcs).Join(&quot;path&quot;)
+            .Attr(&quot;class&quot;, &quot;slice&quot;)
+            .Attr(&quot;fill&quot;, (PieArc&lt;Slice&gt; a) =&gt; ColorOf(a))
+            .Attr(&quot;d&quot;, (PieArc&lt;Slice&gt; a) =&gt; arc.Invoke(a))
+            .Tooltip((PieArc&lt;Slice&gt; a) =&gt; TooltipContent.Create(a.Data.Label, a.Data)
+                .Row(&quot;Amount&quot;, a.Value, &quot;$,.0f&quot;, ColorOf(a))
+                .Row(&quot;Share&quot;, a.Value / total, &quot;.1%&quot;)
+                .Row(&quot;Range&quot;, D3.Format(&quot;.1%&quot;).Invoke(a.StartAngle / (2 * Math.PI)) + &quot; – &quot; + D3.Format(&quot;.1%&quot;).Invoke(a.EndAngle / (2 * Math.PI)))
+<span class="c">                // The slice&#x27;s span on the percent ring (with a badge when the slice labels are off).</span>
+                .MarkOn(ring, a.StartAngle / (2 * Math.PI), a.EndAngle / (2 * Math.PI), ShowDataLabels ? &quot;&quot; : D3.Format(&quot;.1%&quot;).Invoke(a.Value / total), ColorOf(a)));
+
+<span class="c">        // Outside labels with leader lines, nudged apart where they crowd.</span>
+        ChartKit.Layer(g, &quot;labels&quot;).ArcLabels(ChartKit.When(ShowDataLabels, arcs), a =&gt; $&quot;{a.Data.Label} {share.Invoke(a.Value / total)}&quot;,
+            a =&gt; a.StartAngle, a =&gt; a.EndAngle, r + 9, LabelPosition.Outside, key: a =&gt; a.Data.Label);
+
+<span class="c">        // Centre label: the total, sized to fit inside the percent labels.</span>
+        float room = (float)(hole - 2 - 5 - 8) - MeasureText(&quot;75%&quot;, 9).Width / 2 - 4;
+        float size = (float)Math.Min(r * 0.24, 26);
+        while (size &gt; 10 &amp;&amp; MeasureText(ChartKit.Usd(total), size, 600).Width / 2 &gt; room) size -= 0.5f;
+        ChartKit.Layer(g, &quot;centre&quot;).CenterLabel(ChartKit.Usd(total), &quot;per month&quot;, new PointF(0, 0), size, Math.Min(11, size * 0.75f));
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<details class='more'><summary>Helpers it uses: ChartKit.cs</summary><div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using D3Net;
+using D3Net.Maui;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;Small helpers shared by the gallery charts.&lt;/summary&gt;</span>
+internal static class ChartKit
+{
+<span class="c">    /// &lt;summary&gt;The one element &lt;c&gt;&amp;lt;tag class=&quot;cls&quot;&amp;gt;&lt;/c&gt; under &lt;paramref name=&quot;parent&quot;/&gt;, created on first use</span>
+<span class="c">    /// (a one-datum join, so re-renders reuse it).&lt;/summary&gt;</span>
+    public static Selection Layer(Selection parent, string cls, string tag = &quot;g&quot;) =&gt;
+        parent.SelectAll(tag + &quot;.&quot; + cls).Data([0]).Join(tag).Attr(&quot;class&quot;, cls);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s plot group: a &lt;c&gt;g&lt;/c&gt; translated to the plot rectangle&#x27;s corner, so the chart can draw</span>
+<span class="c">    /// in local coordinates (0…width, 0…height) while the host reserves room for titles and legends.&lt;/summary&gt;</span>
+    public static Selection Plot(Selection svg, Microsoft.Maui.Graphics.RectF bounds) =&gt;
+        Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, $&quot;translate({Num(bounds.X)},{Num(bounds.Y)})&quot;);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s root group for host-managed axes: the axes&#x27; scales are ranged in view coordinates, so the</span>
+<span class="c">    /// group is not translated.&lt;/summary&gt;</span>
+    public static Selection Root(Selection svg) =&gt; Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, &quot;translate(0,0)&quot;);
+
+<span class="c">    /// &lt;summary&gt;Money tick labels per value (&quot;$200&quot;, &quot;$1.5k&quot;, &quot;$12k&quot;): d3&#x27;s &lt;c&gt;scale.tickFormat(count, &quot;$~s&quot;)&lt;/c&gt; fixes</span>
+<span class="c">    /// the SI prefix of the largest tick for every label (&quot;$0.2k&quot;); this formats each tick on its own.&lt;/summary&gt;</span>
+    public static ChartAxis MoneyTicks(this ChartAxis axis)
+    {
+        var f = D3.Format(&quot;$~s&quot;);
+        axis.Formatter = v =&gt; f.Invoke(Convert.ToDouble(v, CultureInfo.InvariantCulture));
+        return axis;
+    }
+
+<span class="c">    /// &lt;summary&gt;d3-format a number (&quot;$,.0f&quot;, &quot;.1%&quot;, &quot;~s&quot;…).&lt;/summary&gt;</span>
+    public static string Fmt(string specifier, double v) =&gt; D3.Format(specifier).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;&quot;$1,234&quot;.&lt;/summary&gt;</span>
+    public static string Usd(double v) =&gt; D3.Format(&quot;$,.0f&quot;).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;d3-time-format a date (&quot;%b %-d&quot;…).&lt;/summary&gt;</span>
+    public static string Date(string specifier, DateTime d) =&gt; D3.TimeFormat(specifier).Invoke(d);
+
+<span class="c">    /// &lt;summary&gt;An empty list when labels are off (a label join with no data removes the labels).&lt;/summary&gt;</span>
+    public static IReadOnlyList&lt;T&gt; When&lt;T&gt;(bool on, IReadOnlyList&lt;T&gt; items) =&gt; on ? items : Array.Empty&lt;T&gt;();
+
+<span class="c">    /// &lt;summary&gt;An embedded data file (&lt;c&gt;Charts/Data/&amp;lt;name&amp;gt;&lt;/c&gt;) as text.&lt;/summary&gt;</span>
+    public static string Resource(string name)
+    {
+        using var stream = typeof(GalleryCatalog).Assembly.GetManifestResourceStream(&quot;D3Gallery.&quot; + name)
+            ?? throw new FileNotFoundException(&quot;Missing embedded resource D3Gallery.&quot; + name);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+<span class="c">    /// &lt;summary&gt;&quot;$7k&quot;, &quot;$950&quot;, &quot;-$1.2k&quot;.&lt;/summary&gt;</span>
+    public static string Money(double v)
+    {
+        string sign = v &lt; 0 ? &quot;-&quot; : &quot;&quot;;
+        v = Math.Abs(v);
+        if (v &gt;= 1000)
+        {
+            double k = v / 1000;
+            return sign + &quot;$&quot; + (k &gt;= 10 || Math.Abs(k - Math.Round(k)) &lt; 0.05 ? Math.Round(k).ToString(CultureInfo.InvariantCulture) : k.ToString(&quot;0.0&quot;, CultureInfo.InvariantCulture)) + &quot;k&quot;;
+        }
+        return sign + &quot;$&quot; + Math.Round(v).ToString(CultureInfo.InvariantCulture);
+    }
+
+    public static string Num(double v, string format = &quot;0.##&quot;) =&gt; v.ToString(format, CultureInfo.InvariantCulture);
+
+<span class="c">    /// &lt;summary&gt;The points of a polyline as an SVG path (&quot;M x,y L x,y …&quot;).&lt;/summary&gt;</span>
+    public static string PathOf(IEnumerable&lt;(double X, double Y)&gt; points)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var (x, y) in points)
+            sb.Append(sb.Length == 0 ? &#x27;M&#x27; : &#x27;L&#x27;).Append(Num(x, &quot;0.###&quot;)).Append(&#x27;,&#x27;).Append(Num(y, &quot;0.###&quot;));
+        return sb.ToString();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></details>
+
+<h2 id="use">Put it on a page</h2>
+<p>Compile the gallery's chart folder into your app (see <a href="../../guides/getting-started.html#gallery">Getting started</a>) or copy the file and the types it uses. Then, in C#:</p>
+<div class="code" data-lang="csharp"><pre><code>var chart = new DonutChart { HeightRequest = 320 };
+chart.Show(SampleData.Slices());
+var page = new ContentPage { Content = new VerticalStackLayout { Padding = 16, Children = { chart } } };</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or in XAML, with <code>xmlns:charts="clr-namespace:D3Gallery.Charts"</code> and a view model property of type <code>IReadOnlyList&lt;Slice&gt;</code>:</p>
+<div class="code" data-lang="xml"><pre><code>&lt;charts:DonutChart HeightRequest=&quot;320&quot; Data=&quot;{Binding Slices}&quot; /&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="adapt">Adapt it</h2>
+<ul><li>Any list of label + value. <code>Sort(null)</code> keeps your order; remove it to let d3.pie sort by value.</li><li>Ring thickness: the inner radius is <code>r * 0.58</code>; the percent ring follows it.</li><li><code>HoverClass</code> plus a style sheet rule outlines the hovered slice; change the rule for another highlight.</li></ul>
+<p>See also: <a href="../../guides/charts/line-update.html">Line with animated update</a>, <a href="../../guides/charts/stacked-area.html">Stacked area</a>, <a href="../../guides/charts/bar-axes.html">Bar chart</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../../guides/charts/stacked-area.html"><span>Previous</span>Stacked area</a><a class="pager-next" rel="next" href="../../guides/charts/bar-axes.html"><span>Next</span>Bar chart</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../../guides/index.html">Guides</a></li><li><a href="../../api/index.html">API</a></li><li><a href="../../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../../js/site.js" defer></script>
+
+</body></html>

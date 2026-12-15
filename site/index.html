@@ -1,69 +1,86 @@
 <!doctype html>
-<html lang="en-US" data-theme="paper">
+<html lang="en-US" data-theme="paper" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>D3-MAUI: D3 for .NET MAUI</title>
 <meta name="description" content="A full C# port of D3 7.9.2 with a .NET MAUI layer: native charts with axes, crosshairs, tooltips and labels.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="D3-MAUI">
 <meta property="og:title" content="D3-MAUI: D3 for .NET MAUI">
 <meta property="og:description" content="A full C# port of D3 7.9.2 with a .NET MAUI layer: native charts with axes, crosshairs, tooltips and labels.">
-<meta property="og:image" content="assets/charts/forecast-line-900x520-light-hover.png">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D3-MAUI: D3 for .NET MAUI">
+<meta name="twitter:description" content="A full C# port of D3 7.9.2 with a .NET MAUI layer: native charts with axes, crosshairs, tooltips and labels.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site.css">
 <script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "D3-MAUI", "description": "A full C# port of D3 7.9.2 with a .NET MAUI rendering layer: native charts with axes, crosshairs, tooltips and labels.", "url": "https://ox1jah.github.io/D3-MAUI/", "codeRepository": "https://github.com/OX1JAH/D3-MAUI", "programmingLanguage": "C#", "runtimePlatform": ".NET 10", "targetProduct": {"@type": "SoftwareApplication", "name": ".NET MAUI", "operatingSystem": "iOS, macOS (Mac Catalyst)"}, "image": "https://ox1jah.github.io/D3-MAUI/assets/social/card.png"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
-<nav aria-label="Main"><a href="charts.html">Charts</a><a href="docs.html">Docs</a><a href="https://github.com/ElijahHudley/D3-MAUI">GitHub</a></nav></div></header>
+<nav aria-label="Main"><a href="charts.html">Charts</a><a href="guides/index.html">Guides</a><a href="api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
 <main id="main">
 
 <section class="section section--flush hero"><div class="wrap">
-<p class="eyebrow">D3 7.9.2 in C#</p>
+<p class="eyebrow">D3 7.9.2 in C# · Version <span data-version>1.00</span></p>
 <h1>D3 for .NET MAUI.</h1>
 <p class="lede">Every D3 module, ported to C# and drawn natively on a MAUI canvas. Write the D3 code you already know, feed it your data, and get charts with axes, crosshairs, tooltips and labels on iOS and Mac.</p>
-<div class="actions"><a class="btn btn--primary" href="docs.html">Get started</a><a class="btn" href="charts.html">Browse charts</a><a class="btn" href="https://github.com/ElijahHudley/D3-MAUI">GitHub</a></div>
+<div class="actions"><a class="btn btn--primary" href="guides/getting-started.html">Get started</a><a class="btn" href="charts.html">Browse charts</a><a class="btn" href="api/index.html">API reference</a></div>
 <div class="tags"><span>.NET 10</span><span>C# 14</span><span>MAUI 10</span><span>iOS</span><span>Mac Catalyst</span><span>No WebView</span></div>
-<div class="note"><strong>Pre-release.</strong> The gallery runs on Mac Catalyst and iOS. Android and Windows are not built yet, and there is no NuGet package yet: reference the projects from source.</div>
-<div class="hero__shot"><img data-light="assets/charts/forecast-line-900x520-light-hover.png" data-dark="assets/charts/forecast-line-900x520-dark-hover.png" src="assets/charts/forecast-line-900x520-light-hover.png" alt="Balance forecast line chart with a crosshair, axis value badges and a tooltip listing high, balance and low" width="1800" height="1040"></div>
+<div class="note"><strong>Pre-release.</strong> Runs on Mac Catalyst and iOS. Android and Windows are not built yet, and there is no NuGet package: reference the projects from source.</div>
+<div class="hero__shot"><picture><source media="(max-width: 560px)" data-light="assets/charts/forecast-line-390x300-light-hover.png" data-dark="assets/charts/forecast-line-390x300-dark-hover.png" srcset="assets/charts/forecast-line-390x300-light-hover.png" width="780" height="600"><img data-light="assets/charts/forecast-line-900x520-light-hover.png" data-dark="assets/charts/forecast-line-900x520-dark-hover.png" src="assets/charts/forecast-line-900x520-light-hover.png" alt="Balance forecast line chart with a crosshair, axis value badges and a tooltip listing high, balance and low" width="1800" height="1040"></picture></div>
 </div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">The port</p><h2>All of D3, not a lookalike</h2>
 <p class="lede">The library follows D3's source module by module and is checked against the original test suites and against values produced by D3 itself.</p>
 <div class="stats"><div><b>30</b><span>D3 modules</span></div><div><b>578</b><span>Exports covered</span></div><div><b>6,000+</b><span>Tests</span></div><div><b>17</b><span>Gallery charts</span></div></div>
-<ul class="modules"><li>d3-array</li><li>d3-axis</li><li>d3-brush</li><li>d3-chord</li><li>d3-color</li><li>d3-contour</li><li>d3-delaunay</li><li>d3-dispatch</li><li>d3-drag</li><li>d3-dsv</li><li>d3-ease</li><li>d3-fetch</li><li>d3-force</li><li>d3-format</li><li>d3-geo</li><li>d3-hierarchy</li><li>d3-interpolate</li><li>d3-path</li><li>d3-polygon</li><li>d3-quadtree</li><li>d3-random</li><li>d3-scale</li><li>d3-scale-chromatic</li><li>d3-selection</li><li>d3-shape</li><li>d3-time</li><li>d3-time-format</li><li>d3-timer</li><li>d3-transition</li><li>d3-zoom</li></ul>
+<ul class="modules"><li><a href="api/array.html">d3-array</a></li><li><a href="api/axis.html">d3-axis</a></li><li><a href="api/brush.html">d3-brush</a></li><li><a href="api/chord.html">d3-chord</a></li><li><a href="api/color.html">d3-color</a></li><li><a href="api/contour.html">d3-contour</a></li><li><a href="api/dispatch.html">d3-dispatch</a></li><li><a href="api/drag.html">d3-drag</a></li><li><a href="api/dsv.html">d3-dsv</a></li><li><a href="api/ease.html">d3-ease</a></li><li><a href="api/fetch.html">d3-fetch</a></li><li><a href="api/force.html">d3-force</a></li><li><a href="api/format.html">d3-format</a></li><li><a href="api/geo.html">d3-geo</a></li><li><a href="api/hierarchy.html">d3-hierarchy</a></li><li><a href="api/interpolate.html">d3-interpolate</a></li><li><a href="api/path.html">d3-path</a></li><li><a href="api/polygon.html">d3-polygon</a></li><li><a href="api/quadtree.html">d3-quadtree</a></li><li><a href="api/random.html">d3-random</a></li><li><a href="api/scale.html">d3-scale</a></li><li><a href="api/scale-chromatic.html">d3-scale-chromatic</a></li><li><a href="api/selection.html">d3-selection</a></li><li><a href="api/shape.html">d3-shape</a></li><li><a href="api/time.html">d3-time</a></li><li><a href="api/time-format.html">d3-time-format</a></li><li><a href="api/timer.html">d3-timer</a></li><li><a href="api/transition.html">d3-transition</a></li><li><a href="api/zoom.html">d3-zoom</a></li></ul>
 </div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Same code</p><h2>If you know D3, you know this</h2>
-<p class="lede">Names keep D3's meaning in C# casing. Everything hangs off one static class, <code>D3</code>.</p>
-<div class="tabs" data-tabs><div role="tablist" aria-label="Language"><button role="tab" id="lang-t0" aria-controls="lang-p0" aria-selected="true" tabindex="0">C#</button><button role="tab" id="lang-t1" aria-controls="lang-p1" aria-selected="false" tabindex="-1">JavaScript</button></div><div role="tabpanel" id="lang-p0" aria-labelledby="lang-t0"><div class="code"><pre><code><span class="c">// C#</span>
-var x = D3.ScaleLinear().Domain([0, 10]).Range([0, 300]);
-var line = D3.Line&lt;Row&gt;(d =&gt; x.Invoke(d.T), d =&gt; y.Invoke(d.V)).Curve(D3.CurveMonotoneX);
-svg.SelectAll(&quot;path&quot;).Data([rows]).Join(&quot;path&quot;).Attr(&quot;d&quot;, line.Invoke(rows));</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="lang-p1" aria-labelledby="lang-t1" hidden><div class="code"><pre><code><span class="c">// JavaScript</span>
-const x = d3.scaleLinear().domain([0, 10]).range([0, 300]);
+<p class="lede">Names keep D3's meaning in C# casing. Everything hangs off one static class, <code>D3</code>. <a href="guides/from-javascript.html">Coming from JavaScript</a>.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Language"><button role="tab" id="lang-t0" aria-controls="lang-p0" aria-selected="true" tabindex="0">C#</button><button role="tab" id="lang-t1" aria-controls="lang-p1" aria-selected="false" tabindex="-1">JavaScript</button></div><div role="tabpanel" id="lang-p0" aria-labelledby="lang-t0"><div class="code" data-lang="csharp"><pre><code>var x = D3.ScaleLinear().Domain([0, 10]).Range([0, 300]);
+var line = D3.Line&lt;Reading&gt;(d =&gt; x.Invoke(d.T), d =&gt; y.Invoke(d.V)).Curve(D3.CurveMonotoneX);
+svg.SelectAll(&quot;path&quot;).Data([rows]).Join(&quot;path&quot;).Attr(&quot;d&quot;, line.Invoke(rows));</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="lang-p1" aria-labelledby="lang-t1" hidden><div class="code" data-lang="js"><pre><code>const x = d3.scaleLinear().domain([0, 10]).range([0, 300]);
 const line = d3.line().x(d =&gt; x(d.t)).y(d =&gt; y(d.v)).curve(d3.curveMonotoneX);
 svg.selectAll(&quot;path&quot;).data([rows]).join(&quot;path&quot;).attr(&quot;d&quot;, line);</code></pre><button class="copy" type="button">Copy</button></div></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Quick start</p><h2>A chart is a view you feed data</h2>
-<p class="lede">Subclass a chart host, draw with D3, then call <code>Show</code> or bind <code>Data</code>.</p>
-<div class="tabs" data-tabs><div role="tablist" aria-label="Quick start"><button role="tab" id="qs-t0" aria-controls="qs-p0" aria-selected="true" tabindex="0">Chart</button><button role="tab" id="qs-t1" aria-controls="qs-p1" aria-selected="false" tabindex="-1">Feed data</button><button role="tab" id="qs-t2" aria-controls="qs-p2" aria-selected="false" tabindex="-1">Set up</button></div><div role="tabpanel" id="qs-p0" aria-labelledby="qs-t0"><div class="code"><pre><code>using D3Net;
+<p class="lede">Subclass a chart host, draw with D3, then call <code>Show</code> or bind <code>Data</code>. <a href="guides/getting-started.html">Getting started</a>.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Quick start"><button role="tab" id="qs-t0" aria-controls="qs-p0" aria-selected="true" tabindex="0">Chart</button><button role="tab" id="qs-t1" aria-controls="qs-p1" aria-selected="false" tabindex="-1">Page</button><button role="tab" id="qs-t2" aria-controls="qs-p2" aria-selected="false" tabindex="-1">XAML</button><button role="tab" id="qs-t3" aria-controls="qs-p3" aria-selected="false" tabindex="-1">Set up</button></div><div role="tabpanel" id="qs-p0" aria-labelledby="qs-t0"><div class="code" data-lang="csharp"><pre><code>using D3Net;
 using D3Net.Maui;
 using Microsoft.Maui.Graphics;
+
+namespace MyApp;
 
 <span class="c">// A chart is a view: subclass D3Chart&lt;TData&gt; and draw with ordinary D3 code.</span>
 public sealed class SpendChart : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
 {
-    public SpendChart() =&gt; UpdateDuration = 300; <span class="c">  // animate data updates</span>
+    public SpendChart() =&gt; UpdateDuration = 300;   <span class="c">// animate updates after the first render</span>
 
     protected override void Render(Selection svg, IReadOnlyList&lt;double&gt; data, RectF bounds)
     {
@@ -76,21 +93,50 @@ public sealed class SpendChart : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
         if (Animated) path.Transition().Duration(UpdateDuration).Attr(&quot;d&quot;, line.Invoke(data));
         else path.Attr(&quot;d&quot;, line.Invoke(data));
     }
-}</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="qs-p1" aria-labelledby="qs-t1" hidden><div class="code"><pre><code>var chart = new SpendChart { HeightRequest = 160 };
 
-<span class="c">// From code</span>
-chart.Show([12, 30, 18, 44, 27]);
+    protected override string? Describe(IReadOnlyList&lt;double&gt; data) =&gt; $&quot;Spending, {data.Count} days&quot;;
+}</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="qs-p1" aria-labelledby="qs-t1" hidden><div class="code" data-lang="csharp"><pre><code>namespace MyApp;
 
-<span class="c">// Or bind it like any other property (ObservableCollection works too)</span>
-chart.SetBinding(SpendChart.DataProperty, nameof(ViewModel.Spending));
+public sealed class SpendPage : ContentPage
+{
+    public SpendPage()
+    {
+        var chart = new SpendChart { HeightRequest = 160 };
+        chart.Show([12, 30, 18, 44, 27]);   <span class="c">// renders once the view has a size</span>
 
-<span class="c">// Theme tokens repaint without re-rendering</span>
-chart.SetDynamicResource(SpendChart.AccentProperty, &quot;AccentColor&quot;);</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="qs-p2" aria-labelledby="qs-t2" hidden><div class="code"><pre><code><span class="c"># Needs the .NET 10 SDK with the maui-maccatalyst and ios workloads</span>
-git clone https://github.com/ElijahHudley/D3-MAUI.git
+        var update = new Button { Text = &quot;Update&quot; };
+        update.Clicked += (_, _) =&gt; chart.Show([20, 14, 38, 26, 41]);   <span class="c">// animates: UpdateDuration &gt; 0</span>
 
-<span class="c"># Run the gallery on a Mac</span>
-dotnet build D3-MAUI/samples/D3.Gallery/D3.Gallery.csproj -t:Run -f net10.0-maccatalyst</code></pre><button class="copy" type="button">Copy</button></div><div class="code"><pre><code><span class="c">// MauiProgram.cs</span>
-builder.UseMauiApp&lt;App&gt;().UseD3();</code></pre><button class="copy" type="button">Copy</button></div></div></div>
+        Content = new VerticalStackLayout { Padding = 16, Spacing = 12, Children = { chart, update } };
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="qs-p2" aria-labelledby="qs-t2" hidden><div class="code" data-lang="xml"><pre><code>&lt;ContentPage xmlns=&quot;http://schemas.microsoft.com/dotnet/2021/maui&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2009/xaml&quot;
+             xmlns:local=&quot;clr-namespace:MyApp&quot;
+             x:Class=&quot;MyApp.SpendXamlPage&quot;
+             x:DataType=&quot;local:SpendViewModel&quot;&gt;
+    &lt;VerticalStackLayout Padding=&quot;16&quot; Spacing=&quot;12&quot;&gt;
+        &lt;local:SpendChart HeightRequest=&quot;160&quot; Data=&quot;{Binding Spending}&quot; /&gt;
+    &lt;/VerticalStackLayout&gt;
+&lt;/ContentPage&gt;</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="qs-p3" aria-labelledby="qs-t3" hidden><div class="code" data-lang="xml"><pre><code>&lt;PropertyGroup&gt;
+<span class="c">  &lt;!-- The folder you cloned D3-MAUI into, relative to this .csproj --&gt;</span>
+  &lt;D3MauiRoot&gt;$(MSBuildThisFileDirectory)../../&lt;/D3MauiRoot&gt;
+&lt;/PropertyGroup&gt;
+&lt;ItemGroup&gt;
+<span class="c">  &lt;!-- D3.Maui references src/D3/D3.csproj, so the D3 port comes with it --&gt;</span>
+  &lt;ProjectReference Include=&quot;$(D3MauiRoot)src/D3.Maui/D3.Maui.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;</code></pre><button class="copy" type="button">Copy</button></div><div class="code" data-lang="csharp"><pre><code>using D3Net.Maui;
+
+namespace MyApp;
+
+public static class MauiProgram
+{
+    public static MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder();
+        builder.UseMauiApp&lt;App&gt;().UseD3();   <span class="c">// drives d3-timer from the display: transitions, forces, zoom</span>
+        return builder.Build();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -101,26 +147,27 @@ builder.UseMauiApp&lt;App&gt;().UseD3();</code></pre><button class="copy" type="
 <div class="feature"><span class="n">03</span><h3>Crosshair and tooltips</h3><p>Hover or touch snaps to your data. Each axis shows the exact value, and the tooltip lists every series with its format and unit.</p></div>
 <div class="feature"><span class="n">04</span><h3>Labels that fit</h3><p>Data labels are placed from each mark's shape, kept inside the view, and hidden or nudged when they would collide.</p></div>
 <div class="feature"><span class="n">05</span><h3>Interaction</h3><p>d3-zoom, d3-brush and d3-drag work with mouse, wheel, touch and pinch. Transitions run on the display's frame clock.</p></div>
-<div class="feature"><span class="n">06</span><h3>Themeable</h3><p>Every colour and the font is a named token with a sensible default. Set your own once and every chart follows, in light or dark.</p></div>
+<div class="feature"><span class="n">06</span><h3>Themeable</h3><p>Every colour and the font is a named token with a built-in default. Set your own once and every chart follows, in light or dark.</p></div>
 </div></div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Charts</p><h2>From the gallery app</h2>
-<p class="lede">Every image on this site is drawn by the library on the Apple canvas, not mocked up.</p>
-<div class="showcase"><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/pair-bars-900x520-light-hover.png" data-dark="assets/charts/pair-bars-900x520-dark-hover.png" src="assets/charts/pair-bars-900x520-light-hover.png" alt="Money in / out" width="1800" height="1040"><span>Money in / out</span></a><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/burndown-900x520-light-hover.png" data-dark="assets/charts/burndown-900x520-dark-hover.png" src="assets/charts/burndown-900x520-light-hover.png" alt="Debt burndown" width="1800" height="1040"><span>Debt burndown</span></a><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/stacked-area-900x520-light-hover.png" data-dark="assets/charts/stacked-area-900x520-dark-hover.png" src="assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area" width="1800" height="1040"><span>Stacked area</span></a><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/donut-900x520-light-hover.png" data-dark="assets/charts/donut-900x520-dark-hover.png" src="assets/charts/donut-900x520-light-hover.png" alt="Donut with labels" width="1800" height="1040"><span>Donut with labels</span></a><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/chord-900x520-light-hover.png" data-dark="assets/charts/chord-900x520-dark-hover.png" src="assets/charts/chord-900x520-light-hover.png" alt="Chord diagram" width="1800" height="1040"><span>Chord diagram</span></a><a href="charts.html"><img loading="lazy" decoding="async" data-light="assets/charts/us-map-900x520-light-hover.png" data-dark="assets/charts/us-map-900x520-dark-hover.png" src="assets/charts/us-map-900x520-light-hover.png" alt="US states map" width="1800" height="1040"><span>US states map</span></a></div>
-<p class="count"><a href="charts.html">See all 17 charts</a></p>
+<p class="lede">Every chart image on this site is drawn by the library on the Apple canvas, not mocked up. Each one has a cookbook page with its full source.</p>
+<div class="showcase"><a href="guides/charts/pair-bars.html"><img loading="lazy" decoding="async" data-light="assets/charts/pair-bars-900x520-light-hover.png" data-dark="assets/charts/pair-bars-900x520-dark-hover.png" src="assets/charts/pair-bars-900x520-light-hover.png" alt="Money in / out chart" width="1800" height="1040"><span>Money in / out</span></a><a href="guides/charts/burndown.html"><img loading="lazy" decoding="async" data-light="assets/charts/burndown-900x520-light-hover.png" data-dark="assets/charts/burndown-900x520-dark-hover.png" src="assets/charts/burndown-900x520-light-hover.png" alt="Debt burndown chart" width="1800" height="1040"><span>Debt burndown</span></a><a href="guides/charts/donut.html"><img loading="lazy" decoding="async" data-light="assets/charts/donut-900x520-light-hover.png" data-dark="assets/charts/donut-900x520-dark-hover.png" src="assets/charts/donut-900x520-light-hover.png" alt="Donut with labels chart" width="1800" height="1040"><span>Donut with labels</span></a><a href="guides/charts/stacked-area.html"><img loading="lazy" decoding="async" data-light="assets/charts/stacked-area-900x520-light-hover.png" data-dark="assets/charts/stacked-area-900x520-dark-hover.png" src="assets/charts/stacked-area-900x520-light-hover.png" alt="Stacked area chart" width="1800" height="1040"><span>Stacked area</span></a><a href="guides/charts/us-map.html"><img loading="lazy" decoding="async" data-light="assets/charts/us-map-900x520-light-hover.png" data-dark="assets/charts/us-map-900x520-dark-hover.png" src="assets/charts/us-map-900x520-light-hover.png" alt="US states map chart" width="1800" height="1040"><span>US states map</span></a><a href="guides/charts/chord.html"><img loading="lazy" decoding="async" data-light="assets/charts/chord-900x520-light-hover.png" data-dark="assets/charts/chord-900x520-dark-hover.png" src="assets/charts/chord-900x520-light-hover.png" alt="Chord diagram chart" width="1800" height="1040"><span>Chord diagram</span></a></div>
+<p class="count"><a href="charts.html">See all 17 charts</a> · <a href="guides/charts/index.html">Chart cookbook</a></p>
 </div></section>
 
 <section class="section"><div class="wrap">
 <p class="eyebrow">Themes</p><h2>Try a theme on this page</h2>
-<p class="lede">The chart images switch between their light and dark renders with the page.</p>
+<p class="lede">The chart images switch between their light and dark renders with the page. Charts in your app take their colours from <a href="guides/theming.html">tokens</a>.</p>
 <div class="themes"><button type="button" data-theme-btn="paper" aria-pressed="true"><span class="chip" style="background:#F2F1EF"><i style="background:#0072CE"></i></span><span class="name">Paper</span></button><button type="button" data-theme-btn="midnight" aria-pressed="false"><span class="chip" style="background:#0A0E14"><i style="background:#2E9BFF"></i></span><span class="name">Midnight</span></button><button type="button" data-theme-btn="neutral-light" aria-pressed="false"><span class="chip" style="background:#FFFFFF"><i style="background:#0077CC"></i></span><span class="name">Neutral light</span></button><button type="button" data-theme-btn="neutral-dark" aria-pressed="false"><span class="chip" style="background:#000000"><i style="background:#00AAFF"></i></span><span class="name">Neutral dark</span></button><button type="button" data-theme-btn="extremo-dark" aria-pressed="false"><span class="chip" style="background:#000000"><i style="background:#00AAFF"></i></span><span class="name">Extremo dark</span></button><button type="button" data-theme-btn="extremo-light" aria-pressed="false"><span class="chip" style="background:#FFFFFF"><i style="background:#00AAFF"></i></span><span class="name">Extremo light</span></button></div>
 </div></section>
 
 </main>
 <footer class="site-footer"><div class="wrap">
-<p>A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
-<ul><li><a href="https://github.com/ElijahHudley/D3-MAUI">GitHub</a></li><li><a href="https://github.com/ElijahHudley/D3-MAUI/issues">Issues</a></li><li><a href="docs.html">Docs</a></li><li><a href="charts.html">Charts</a></li></ul>
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="api/index.html">API</a></li><li><a href="charts.html">Charts</a></li></ul>
 </div></footer>
 <script src="js/site.js" defer></script>
+
 </body></html>

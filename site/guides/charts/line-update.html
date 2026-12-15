@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line with animated update · D3-MAUI</title>
+<meta name="description" content="Line with animated update: d3.line with axes; “Update data” replaces the series and the path, dots and y axis transition to it. Source, data shape and how to use it.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/charts/line-update.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Line with animated update · D3-MAUI">
+<meta property="og:description" content="Line with animated update: d3.line with axes; “Update data” replaces the series and the path, dots and y axis transition to it. Source, data shape and how to use it.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/charts/line-update.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/line-update.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Line with animated update, drawn by D3-MAUI">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Line with animated update · D3-MAUI">
+<meta name="twitter:description" content="Line with animated update: d3.line with axes; “Update data” replaces the series and the path, dots and y axis transition to it. Source, data shape and how to use it.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/charts/line-update.png">
+<meta name="twitter:image:alt" content="Line with animated update, drawn by D3-MAUI">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../../index.html"><img src="../../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../../charts.html">Charts</a><a href="../../guides/index.html" aria-current="page">Guides</a><a href="../../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../../guides/index.html">Guides</a><a class="docnav-a" href="../../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../../guides/charts/line-update.html" aria-current="page">Line with animated update</a><a class="docnav-a docnav-sub" href="../../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../../guides/labels.html">Labels</a><a class="docnav-a" href="../../guides/input.html">Input</a><a class="docnav-a" href="../../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../../guides/theming.html">Theming</a><a class="docnav-a" href="../../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Chart cookbook · D3 demos</p><h1>Line with animated update</h1><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#shows">What it shows</a></li><li><a href="#renders">Renders</a></li><li><a href="#uses">What it uses</a></li><li><a href="#data">Data</a></li><li><a href="#source">Source</a></li><li><a href="#use">Put it on a page</a></li><li><a href="#adapt">Adapt it</a></li></ol></nav>
+<div class="chart-hero"><picture><source media="(max-width: 560px)" data-light="../../assets/charts/line-update-390x300-light-hover.png" data-dark="../../assets/charts/line-update-390x300-dark-hover.png" srcset="../../assets/charts/line-update-390x300-light-hover.png" width="780" height="600"><img data-light="../../assets/charts/line-update-900x520-light-hover.png" data-dark="../../assets/charts/line-update-900x520-dark-hover.png" src="../../assets/charts/line-update-900x520-light-hover.png" alt="Line with animated update chart with a tooltip" width="1800" height="1040"></picture></div>
+<h2 id="shows">What it shows</h2>
+<p>A line with axes whose data can be replaced: path, dots and both axes animate to the new values. Hover: crosshair with step and value badges, the tooltip shows the value and the change; labels on the highest and lowest points and the last value.</p>
+<p>Host: <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a> · file: <a href="https://github.com/OX1JAH/D3-MAUI/blob/main/samples/D3.Gallery/Charts/Demos/LineUpdateChart.cs"><code>samples/D3.Gallery/Charts/Demos/LineUpdateChart.cs</code></a></p>
+
+<h2 id="renders">Renders</h2>
+<p>Drawn by the library on the Apple canvas, light and dark, with and without a tooltip.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Size"><button role="tab" id="sz-t0" aria-controls="sz-p0" aria-selected="true" tabindex="0">Desktop 900×520</button><button role="tab" id="sz-t1" aria-controls="sz-p1" aria-selected="false" tabindex="-1">Phone 390×300</button></div><div role="tabpanel" id="sz-p0" aria-labelledby="sz-t0"><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-900x520-light-hover.png" alt="Line with animated update, Light, tooltip" width="1800" height="1040"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-900x520-light-plain.png" alt="Line with animated update, Light, plain" width="1800" height="1040"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-900x520-dark-hover.png" alt="Line with animated update, Dark, tooltip" width="1800" height="1040"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-900x520-dark-plain.png" alt="Line with animated update, Dark, plain" width="1800" height="1040"><figcaption>Dark, plain</figcaption></figure></div></div><div role="tabpanel" id="sz-p1" aria-labelledby="sz-t1" hidden><div class="shots"><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-390x300-light-hover.png" alt="Line with animated update, Light, tooltip" width="780" height="600"><figcaption>Light, tooltip</figcaption></figure><figure class="shot shot--light"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-390x300-light-plain.png" alt="Line with animated update, Light, plain" width="780" height="600"><figcaption>Light, plain</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-390x300-dark-hover.png" alt="Line with animated update, Dark, tooltip" width="780" height="600"><figcaption>Dark, tooltip</figcaption></figure><figure class="shot shot--dark"><img loading="lazy" decoding="async" src="../../assets/charts/line-update-390x300-dark-plain.png" alt="Line with animated update, Dark, plain" width="780" height="600"><figcaption>Dark, plain</figcaption></figure></div></div></div>
+
+<h2 id="uses">What it uses</h2>
+<div class="table-wrap kv"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>D3 modules</td><td>d3-format, d3-scale, d3-shape</td></tr><tr><td>D3 calls</td><td><a href="../../api/shape.html#CurveMonotoneX"><code>D3.CurveMonotoneX</code></a>, <a href="../../api/format.html#Format"><code>D3.Format</code></a>, <a href="../../api/shape.html#Line"><code>D3.Line</code></a>, <a href="../../api/scale.html#ScaleLinear"><code>D3.ScaleLinear</code></a></td></tr><tr><td>MAUI layer</td><td><a href="../../api/maui-axes.html#AxisHover"><code>AxisHover</code></a>, <a href="../../api/maui-axes.html#ChartAxis"><code>ChartAxis</code></a>, <a href="../../api/maui-charts.html#D3Chart"><code>D3Chart</code></a>, <a href="../../api/maui-labels.html#LabelOptions"><code>LabelOptions</code></a>, <a href="../../api/maui-labels.html#LabelPosition"><code>LabelPosition</code></a>, <a href="../../api/maui-tooltips.html#TooltipContent"><code>TooltipContent</code></a>, <a href="../../api/maui-tooltips.html#TooltipMode"><code>TooltipMode</code></a>, <a href="../../api/maui-labels.html#LabelSelectionExtensions.PointLabels"><code>.PointLabels()</code></a></td></tr></tbody></table></div>
+
+<h2 id="data">Data</h2>
+<p>The chart is a <code>D3Chart&lt;IReadOnlyList&lt;XY&gt;&gt;</code>, so it takes <code>IReadOnlyList&lt;XY&gt;</code>.</p><div class="code" data-lang="csharp"><pre><code>public sealed record XY(double X, double Y);</code></pre><button class="copy" type="button">Copy</button></div><p>The gallery feeds it <code>SampleData.RandomWalk(1)</code> from <code>samples/D3.Gallery/Charts/SampleData.cs</code>.</p>
+
+<h2 id="source">Source</h2>
+
+<p>The complete file, as it is in the repository.</p>
+<div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+using D3Net;
+using D3Net.Maui;
+using Microsoft.Maui.Graphics;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;A line with axes whose data can be replaced: path, dots and both axes animate to the new values.</span>
+<span class="c">/// Hover: crosshair with step and value badges, the tooltip shows the value and the change; labels on the highest and</span>
+<span class="c">/// lowest points and the last value.&lt;/summary&gt;</span>
+public sealed class LineUpdateChart : D3Chart&lt;IReadOnlyList&lt;XY&gt;&gt;
+{
+    private readonly List&lt;(int Index, Selection Label)&gt; _labels = [];
+
+    public LineUpdateChart()
+    {
+        UpdateDuration = 750;
+        TooltipMode = TooltipMode.NearestX;
+<span class="c">        // A value label steps aside while the hover marker sits on its point (the badge and tooltip carry the value).</span>
+        Tooltip.Shown += (_, _) =&gt; HideHoveredLabels();
+        Tooltip.Hidden += (_, _) =&gt; HideHoveredLabels();
+    }
+
+    private void HideHoveredLabels()
+    {
+        var hovered = Tooltip.Current?.Hover?.Points.Select(p =&gt; p.Index).ToHashSet() ?? [];
+        foreach (var (index, label) in _labels) label.Attr(&quot;opacity&quot;, hovered.Contains(index) ? 0 : null);
+        RequestRedraw();
+    }
+
+    protected override void ConfigureAxes(IReadOnlyList&lt;XY&gt; data)
+    {
+        Axes.X = ChartAxis.Bottom(D3.ScaleLinear().Domain([0, data.Count - 1])).WithTitle(&quot;Step&quot;).WithFormat(null, &quot;,.0f&quot;);
+        Axes.X.Nice = false;
+        Axes.Y = ChartAxis.Left(D3.ScaleLinear().Domain([data.Min(p =&gt; p.Y) - 5, data.Max(p =&gt; p.Y) + 5])).WithTitle(&quot;Value&quot;).WithUnit(&quot;pts&quot;).WithFormat(null, &quot;,.1f&quot;);
+        Axes.Y.UnitInValues = true;
+<span class="c">        // Room on the right for the last value&#x27;s label (measured), so it is never clipped or pushed onto the line.</span>
+        float end = ShowDataLabels ? MeasureText(D3.Format(&quot;.1f&quot;).Invoke(data[^1].Y), 11, 600).Width + LabelGap + 4 : 0;
+        Axes.PlotPadding = new Microsoft.Maui.Thickness(0, 0, end, 0);
+        Series.Add(&quot;Value&quot;, &quot;var(--accent)&quot;, data, p =&gt; p.X, p =&gt; p.Y);
+    }
+
+<span class="c">    /// &lt;summary&gt;Distance between a point and its label: clear of the 4.5 px hover marker and its stroke.&lt;/summary&gt;</span>
+    private const float LabelGap = 9;
+
+    protected override TooltipContent? ComposeTooltip(AxisHover hover)
+    {
+        var c = hover.CreateDefaultContent();
+        if (hover.Points.FirstOrDefault() is { } p &amp;&amp; Data is { } data)
+            c.Row(&quot;Change&quot;, p.Index == 0 ? &quot;—&quot; : ChartKit.Fmt(&quot;+.1f&quot;, p.Y - data[p.Index - 1].Y) + &quot; pts&quot;);
+        return c;
+    }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;XY&gt; data, RectF bounds)
+    {
+        var x = Axes.X!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
+        var y = Axes.Y!.ScaleAs&lt;ScaleLinear&lt;double, double&gt;&gt;();
+        var plot = ChartKit.Root(svg);
+        var path = ChartKit.Layer(plot, &quot;line&quot;, &quot;path&quot;)
+            .Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;).Attr(&quot;stroke-width&quot;, 2).Attr(&quot;stroke-linejoin&quot;, &quot;round&quot;);
+        var dots = ChartKit.Layer(plot, &quot;dots&quot;).SelectAll(&quot;circle&quot;).Data(data, (XY p) =&gt; p.X)
+            .Join(&quot;circle&quot;)
+            .Attr(&quot;cx&quot;, (XY p) =&gt; x.Invoke(p.X)).Attr(&quot;r&quot;, 3)
+            .Attr(&quot;fill&quot;, &quot;var(--bg, white)&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;).Attr(&quot;stroke-width&quot;, 1.5);
+
+        var line = D3.Line&lt;XY&gt;(p =&gt; x.Invoke(p.X), p =&gt; y.Invoke(p.Y)).Curve(D3.CurveMonotoneX);
+        if (Animated)
+        {
+            double ms = UpdateDuration;
+            path.Transition().Duration(ms).Attr(&quot;d&quot;, line.Invoke(data));
+            dots.Transition().Duration(ms).Attr(&quot;cy&quot;, (XY p) =&gt; y.Invoke(p.Y));
+        }
+        else
+        {
+            path.Attr(&quot;d&quot;, line.Invoke(data));
+            dots.Attr(&quot;cy&quot;, (XY p) =&gt; y.Invoke(p.Y));
+        }
+
+<span class="c">        // Labels: the maximum (above), the minimum (below) and the last value (right), with a background halo.</span>
+        XY hi = data.MaxBy(p =&gt; p.Y)!, lo = data.MinBy(p =&gt; p.Y)!, last = data[^1];
+        var marked = ChartKit.When(ShowDataLabels, new[] { (P: hi, Pos: LabelPosition.Top), (P: lo, Pos: LabelPosition.Bottom), (P: last, Pos: LabelPosition.Right) }
+            .DistinctBy(m =&gt; m.P).ToList());
+        var fmt = D3.Format(&quot;.1f&quot;);
+        _labels.Clear();
+        foreach (var pos in new[] { LabelPosition.Top, LabelPosition.Bottom, LabelPosition.Right })
+        {
+            var at = marked.Where(m =&gt; m.Pos == pos).ToList();
+            var label = plot.PointLabels(at, m =&gt; fmt.Invoke(m.P.Y), m =&gt; new PointF((float)x.Invoke(m.P.X), (float)y.Invoke(m.P.Y)),
+                pos, LabelGap, &quot;extreme-&quot; + pos.ToString().ToLowerInvariant(),
+                new LabelOptions { Halo = LabelOptions.BackgroundHalo, FontWeight = 600, Duration = Animated ? UpdateDuration : 0 }, key: m =&gt; m.Pos);
+            foreach (var m in at) _labels.Add((data.ToList().IndexOf(m.P), label));
+        }
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<details class='more'><summary>Helpers it uses: ChartKit.cs</summary><div class="code code--long" data-lang="csharp"><pre><code>using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using D3Net;
+using D3Net.Maui;
+
+namespace D3Gallery.Charts;
+
+<span class="c">/// &lt;summary&gt;Small helpers shared by the gallery charts.&lt;/summary&gt;</span>
+internal static class ChartKit
+{
+<span class="c">    /// &lt;summary&gt;The one element &lt;c&gt;&amp;lt;tag class=&quot;cls&quot;&amp;gt;&lt;/c&gt; under &lt;paramref name=&quot;parent&quot;/&gt;, created on first use</span>
+<span class="c">    /// (a one-datum join, so re-renders reuse it).&lt;/summary&gt;</span>
+    public static Selection Layer(Selection parent, string cls, string tag = &quot;g&quot;) =&gt;
+        parent.SelectAll(tag + &quot;.&quot; + cls).Data([0]).Join(tag).Attr(&quot;class&quot;, cls);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s plot group: a &lt;c&gt;g&lt;/c&gt; translated to the plot rectangle&#x27;s corner, so the chart can draw</span>
+<span class="c">    /// in local coordinates (0…width, 0…height) while the host reserves room for titles and legends.&lt;/summary&gt;</span>
+    public static Selection Plot(Selection svg, Microsoft.Maui.Graphics.RectF bounds) =&gt;
+        Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, $&quot;translate({Num(bounds.X)},{Num(bounds.Y)})&quot;);
+
+<span class="c">    /// &lt;summary&gt;The chart&#x27;s root group for host-managed axes: the axes&#x27; scales are ranged in view coordinates, so the</span>
+<span class="c">    /// group is not translated.&lt;/summary&gt;</span>
+    public static Selection Root(Selection svg) =&gt; Layer(svg, &quot;plot&quot;).Attr(&quot;transform&quot;, &quot;translate(0,0)&quot;);
+
+<span class="c">    /// &lt;summary&gt;Money tick labels per value (&quot;$200&quot;, &quot;$1.5k&quot;, &quot;$12k&quot;): d3&#x27;s &lt;c&gt;scale.tickFormat(count, &quot;$~s&quot;)&lt;/c&gt; fixes</span>
+<span class="c">    /// the SI prefix of the largest tick for every label (&quot;$0.2k&quot;); this formats each tick on its own.&lt;/summary&gt;</span>
+    public static ChartAxis MoneyTicks(this ChartAxis axis)
+    {
+        var f = D3.Format(&quot;$~s&quot;);
+        axis.Formatter = v =&gt; f.Invoke(Convert.ToDouble(v, CultureInfo.InvariantCulture));
+        return axis;
+    }
+
+<span class="c">    /// &lt;summary&gt;d3-format a number (&quot;$,.0f&quot;, &quot;.1%&quot;, &quot;~s&quot;…).&lt;/summary&gt;</span>
+    public static string Fmt(string specifier, double v) =&gt; D3.Format(specifier).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;&quot;$1,234&quot;.&lt;/summary&gt;</span>
+    public static string Usd(double v) =&gt; D3.Format(&quot;$,.0f&quot;).Invoke(v);
+
+<span class="c">    /// &lt;summary&gt;d3-time-format a date (&quot;%b %-d&quot;…).&lt;/summary&gt;</span>
+    public static string Date(string specifier, DateTime d) =&gt; D3.TimeFormat(specifier).Invoke(d);
+
+<span class="c">    /// &lt;summary&gt;An empty list when labels are off (a label join with no data removes the labels).&lt;/summary&gt;</span>
+    public static IReadOnlyList&lt;T&gt; When&lt;T&gt;(bool on, IReadOnlyList&lt;T&gt; items) =&gt; on ? items : Array.Empty&lt;T&gt;();
+
+<span class="c">    /// &lt;summary&gt;An embedded data file (&lt;c&gt;Charts/Data/&amp;lt;name&amp;gt;&lt;/c&gt;) as text.&lt;/summary&gt;</span>
+    public static string Resource(string name)
+    {
+        using var stream = typeof(GalleryCatalog).Assembly.GetManifestResourceStream(&quot;D3Gallery.&quot; + name)
+            ?? throw new FileNotFoundException(&quot;Missing embedded resource D3Gallery.&quot; + name);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+<span class="c">    /// &lt;summary&gt;&quot;$7k&quot;, &quot;$950&quot;, &quot;-$1.2k&quot;.&lt;/summary&gt;</span>
+    public static string Money(double v)
+    {
+        string sign = v &lt; 0 ? &quot;-&quot; : &quot;&quot;;
+        v = Math.Abs(v);
+        if (v &gt;= 1000)
+        {
+            double k = v / 1000;
+            return sign + &quot;$&quot; + (k &gt;= 10 || Math.Abs(k - Math.Round(k)) &lt; 0.05 ? Math.Round(k).ToString(CultureInfo.InvariantCulture) : k.ToString(&quot;0.0&quot;, CultureInfo.InvariantCulture)) + &quot;k&quot;;
+        }
+        return sign + &quot;$&quot; + Math.Round(v).ToString(CultureInfo.InvariantCulture);
+    }
+
+    public static string Num(double v, string format = &quot;0.##&quot;) =&gt; v.ToString(format, CultureInfo.InvariantCulture);
+
+<span class="c">    /// &lt;summary&gt;The points of a polyline as an SVG path (&quot;M x,y L x,y …&quot;).&lt;/summary&gt;</span>
+    public static string PathOf(IEnumerable&lt;(double X, double Y)&gt; points)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var (x, y) in points)
+            sb.Append(sb.Length == 0 ? &#x27;M&#x27; : &#x27;L&#x27;).Append(Num(x, &quot;0.###&quot;)).Append(&#x27;,&#x27;).Append(Num(y, &quot;0.###&quot;));
+        return sb.ToString();
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div></details>
+
+<h2 id="use">Put it on a page</h2>
+<p>Compile the gallery's chart folder into your app (see <a href="../../guides/getting-started.html#gallery">Getting started</a>) or copy the file and the types it uses. Then, in C#:</p>
+<div class="code" data-lang="csharp"><pre><code>var chart = new LineUpdateChart { HeightRequest = 320 };
+chart.Show(SampleData.RandomWalk(1));
+var page = new ContentPage { Content = new VerticalStackLayout { Padding = 16, Children = { chart } } };</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Or in XAML, with <code>xmlns:charts="clr-namespace:D3Gallery.Charts"</code> and a view model property of type <code>IReadOnlyList&lt;XY&gt;</code>:</p>
+<div class="code" data-lang="xml"><pre><code>&lt;charts:LineUpdateChart HeightRequest=&quot;320&quot; Data=&quot;{Binding RandomWalk}&quot; /&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="adapt">Adapt it</h2>
+<ul><li>Feed it any list of <code>XY</code>. Calling <code>Show</code> with new data animates the line, the dots and the y axis.</li><li>Labels: the highest, lowest and last points get labels; remove the <code>PointLabels</code> loop for none.</li><li><code>Axes.PlotPadding</code> keeps room on the right for the last label, measured with <code>MeasureText</code>.</li></ul>
+<p>See also: <a href="../../guides/charts/stacked-area.html">Stacked area</a>, <a href="../../guides/charts/donut.html">Donut with labels</a>, <a href="../../guides/charts/bar-axes.html">Bar chart</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../../guides/charts/score-radial.html"><span>Previous</span>Score gauge</a><a class="pager-next" rel="next" href="../../guides/charts/stacked-area.html"><span>Next</span>Stacked area</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../../guides/index.html">Guides</a></li><li><a href="../../api/index.html">API</a></li><li><a href="../../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../../js/site.js" defer></script>
+
+</body></html>

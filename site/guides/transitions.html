@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transitions and timers · D3-MAUI</title>
+<meta name="description" content="Animated updates, d3-transition and d3-timer on the display&#x27;s frame clock.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/transitions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Transitions and timers · D3-MAUI">
+<meta property="og:description" content="Animated updates, d3-transition and d3-timer on the display&#x27;s frame clock.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/transitions.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Transitions and timers · D3-MAUI">
+<meta name="twitter:description" content="Animated updates, d3-transition and d3-timer on the display&#x27;s frame clock.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html" aria-current="page">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Transitions and timers</h1><p class="lede">Transitions and timers run on the display's frame clock.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#updates">Animated updates</a></li><li><a href="#transition">d3-transition</a></li><li><a href="#timers">d3-timer</a></li><li><a href="#frames">Redraws</a></li></ol></nav>
+<h2 id="updates">Animated updates</h2>
+<p>Set <code>UpdateDuration</code> (milliseconds) on a chart. During a render that updates an already rendered chart, <code>Animated</code> is true: use <code>selection.Transition()</code> then, and plain attributes otherwise. The first render is never animated, and <code>D3Maui.ReduceMotion</code> turns animation off everywhere.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed class GrowBars : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
+{
+    public GrowBars() =&gt; UpdateDuration = 600;
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;double&gt; data, RectF bounds)
+    {
+        var x = D3.ScaleBand&lt;int&gt;().Domain(Enumerable.Range(0, data.Count)).Range([bounds.Left, bounds.Right]).Padding(0.1);
+        var y = D3.ScaleLinear().Domain([0, data.Max()]).Range([bounds.Bottom, bounds.Top]);
+        var bars = svg.SelectAll(&quot;rect&quot;).Data(data).Join(&quot;rect&quot;)
+            .Attr(&quot;x&quot;, (double _, int i) =&gt; x.Invoke(i) ?? 0).Attr(&quot;width&quot;, x.Bandwidth())
+            .Attr(&quot;fill&quot;, &quot;var(--accent)&quot;);
+
+        if (Animated)                                   <span class="c">// not the first render, and motion is allowed</span>
+            bars.Transition().Duration(UpdateDuration).Ease(D3.EaseCubicInOut)
+                .Attr(&quot;y&quot;, (double d) =&gt; y.Invoke(d)).Attr(&quot;height&quot;, (double d) =&gt; bounds.Bottom - y.Invoke(d));
+        else
+            bars.Attr(&quot;y&quot;, (double d) =&gt; y.Invoke(d)).Attr(&quot;height&quot;, (double d) =&gt; bounds.Bottom - y.Invoke(d));
+    }
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Axes animate on their own when their scale changes, with d3-axis enter, update and exit semantics. The forecast chart animates its band, line and marker this way:</p>
+<div class="code" data-lang="csharp"><pre><code>if (Animated)
+{
+    double ms = UpdateDuration;
+    band.Transition().Duration(ms).Attr(&quot;d&quot;, bandD);
+    line.Transition().Duration(ms).Attr(&quot;d&quot;, lineD);
+    marker.Transition().Duration(ms).Attr(&quot;cx&quot;, tx).Attr(&quot;cy&quot;, ty);
+}
+else
+{
+    band.Attr(&quot;d&quot;, bandD);
+    line.Attr(&quot;d&quot;, lineD);
+    marker.Attr(&quot;cx&quot;, tx).Attr(&quot;cy&quot;, ty);
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="transition">d3-transition</h2>
+<p><a href="../api/transition.html#Transition"><code>selection.Transition()</code></a> works as in D3: <code>Duration</code>, <code>Delay</code>, <code>Ease</code>, <code>Attr</code>, <code>Style</code>, <code>AttrTween</code>, named transitions and interruption. Easing functions are on <code>D3</code> (<a href="../api/ease.html#EaseCubicInOut"><code>D3.EaseCubicInOut</code></a>, <a href="../api/ease.html#EaseLinear"><code>D3.EaseLinear</code></a> …). Labels can follow animated marks with <code>LabelOptions.Duration</code>.</p>
+
+<h2 id="timers">d3-timer</h2>
+<p><a href="../api/timer.html#Timer"><code>D3.Timer</code></a>, <a href="../api/timer.html#Timeout"><code>D3.Timeout</code></a> and <a href="../api/timer.html#Interval"><code>D3.Interval</code></a> run on the display's frames once <code>UseD3()</code> is called (CADisplayLink on iOS and Mac Catalyst, paused while nothing runs). Force simulations use the same clock.</p>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// d3-timer runs on the display&#x27;s frames once UseD3() is called.</span>
+var timer = D3.Timer(elapsed =&gt; progress.Progress = Math.Min(1, elapsed / 2000));
+D3.Timeout(_ =&gt; timer.Stop(), 2000);          <span class="c">// stop it after two seconds</span>
+
+<span class="c">// Honour the system setting: charts then draw their final state with no animation.</span>
+D3Maui.ReduceMotion = true;</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="frames">Redraws</h2>
+<p>Any burst of changes to the element tree, a data join or one frame of a transition or force tick, costs one repaint per dispatcher turn. Charts drawn in snapshots and tests show the final state of a transition.</p>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/input.html"><span>Previous</span>Input</a><a class="pager-next" rel="next" href="../guides/theming.html"><span>Next</span>Theming</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

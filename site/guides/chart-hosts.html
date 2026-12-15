@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The two chart hosts · D3-MAUI</title>
+<meta name="description" content="D3Chart and D3CanvasChart: when to use which, the render cycle, data binding, redraws and sizing.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/chart-hosts.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="The two chart hosts · D3-MAUI">
+<meta property="og:description" content="D3Chart and D3CanvasChart: when to use which, the render cycle, data binding, redraws and sizing.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/chart-hosts.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The two chart hosts · D3-MAUI">
+<meta name="twitter:description" content="D3Chart and D3CanvasChart: when to use which, the render cycle, data binding, redraws and sizing.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html" aria-current="page">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>The two chart hosts</h1><p class="lede">D3Chart and D3CanvasChart: what each one does for you, and when to pick which.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#which">Which host</a></li><li><a href="#cycle">The render cycle</a></li><li><a href="#data">Data and redraws</a></li><li><a href="#sizing">Sizing</a></li><li><a href="#properties">Bindable properties</a></li></ol></nav>
+<h2 id="which">Which host</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th><a href="../api/maui-charts.html#D3Chart"><code>D3Chart&lt;TData&gt;</code></a></th><th><a href="../api/maui-charts.html#D3CanvasChart"><code>D3CanvasChart&lt;TData&gt;</code></a></th></tr></thead><tbody><tr><td>You write</td><td><code>Render(Selection svg, TData data, RectF bounds)</code></td><td><code>Draw(ICanvas canvas, RectF bounds, TData data)</code></td></tr><tr><td>Drawing</td><td>D3 selections on a C# element tree (SVG semantics), painted on the canvas</td><td>Direct <code>ICanvas</code> calls; D3 shapes give <code>PathF</code> through <code>ToPathF</code></td></tr><tr><td>Updates</td><td>Data joins reuse elements; <code>selection.Transition()</code> animates</td><td>The whole chart is redrawn</td></tr><tr><td>Interaction</td><td>d3-zoom, d3-brush, d3-drag on elements; element tooltips (<code>.Tooltip(...)</code>)</td><td>Axis and nearest-point tooltips (<code>TooltipTargets</code>, <code>FindTooltip</code>); no element mode</td></tr><tr><td>Cost</td><td>Keeps a scene of elements</td><td>Records the drawing once and replays it; hovering repaints only the overlay</td></tr><tr><td>Gallery</td><td>forecast-line, share-bars, score-radial and all D3 demos except colour swatches</td><td>forecast-line-canvas, pair-bars, burndown, color-swatches</td></tr></tbody></table></div>
+<p>Both hosts share the data API, the axes, series, tooltips, labels, titles, legends and theme tokens. Start with <code>D3Chart</code>; move a static chart to <code>D3CanvasChart</code> when you want the lighter path. <a href="../guides/charts/forecast-line.html">Balance forecast</a> and <a href="../guides/charts/forecast-line-canvas.html">its canvas twin</a> draw the same chart both ways from one shared file.</p>
+
+<h2 id="cycle">The render cycle</h2>
+<p>Each render, both hosts:</p>
+<ol>
+<li>clear the series, radial axes and tooltip targets, then call <code>ConfigureAxes(data)</code>, where you declare axes and series;</li>
+<li>arrange the title, subtitle, axis titles and legend, and reserve their space;</li>
+<li>lay out the axes: nice the domains, range every scale to the plot in view coordinates, measure tick labels and reserve the margins;</li>
+<li>call <code>Render</code> (or <code>Draw</code>) with the remaining plot rectangle;</li>
+<li>paint gridlines under the marks and axes over them. Hover then repaints only the overlay: crosshair, badges and tooltip.</li>
+</ol>
+<p>Without data, <code>RenderEmpty</code> (or <code>DrawEmpty</code>) is called instead; the default clears everything.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed class BalanceSpark : D3Chart&lt;IReadOnlyList&lt;double&gt;&gt;
+{
+    public BalanceSpark()
+    {
+        UpdateDuration = 250;                     <span class="c">// &gt; 0: updates after the first render are animated</span>
+        Rendered += (_, _) =&gt; RenderCount++;      <span class="c">// raised after every render</span>
+    }
+
+    public int RenderCount { get; private set; }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;double&gt; data, RectF bounds)
+    {
+        svg.SelectAll(&quot;text.empty&quot;).Remove();     <span class="c">// left over from RenderEmpty</span>
+        var x = D3.ScaleLinear().Domain([0, data.Count - 1]).Range([bounds.Left, bounds.Right]);
+        var y = D3.ScaleLinear().Domain([data.Min(), data.Max()]).Range([bounds.Bottom, bounds.Top]);
+        var line = D3.Line&lt;double&gt;((d, i, _) =&gt; x.Invoke(i), (d, _, _) =&gt; y.Invoke(d));
+        var path = svg.SelectAll(&quot;path&quot;).Data([data]).Join(&quot;path&quot;)
+            .Attr(&quot;fill&quot;, &quot;none&quot;).Attr(&quot;stroke&quot;, &quot;var(--accent)&quot;).Attr(&quot;stroke-width&quot;, 2);
+        if (Animated) path.Transition().Duration(UpdateDuration).Attr(&quot;d&quot;, line.Invoke(data));
+        else path.Attr(&quot;d&quot;, line.Invoke(data));
+    }
+
+<span class="c">    // Data is null: say so instead of drawing nothing (the default removes everything).</span>
+    protected override void RenderEmpty(Selection svg, RectF bounds)
+    {
+        svg.SelectAll(&quot;*&quot;).Remove();
+        svg.Append(&quot;text&quot;).Attr(&quot;class&quot;, &quot;empty&quot;)
+            .Attr(&quot;x&quot;, bounds.Center.X).Attr(&quot;y&quot;, bounds.Center.Y).Attr(&quot;text-anchor&quot;, &quot;middle&quot;)
+            .Attr(&quot;fill&quot;, &quot;var(--muted)&quot;).Text(&quot;No data yet&quot;);
+    }
+
+<span class="c">    // Read by screen readers (SemanticProperties.Description).</span>
+    protected override string? Describe(IReadOnlyList&lt;double&gt; data) =&gt; $&quot;Balance over {data.Count} days&quot;;
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>Animated</code> is true only while rendering an update after the first render, when <code>UpdateDuration</code> is above zero and <code>D3Maui.ReduceMotion</code> is false. <code>IsFirstRender</code> is true during the first render with data.</p>
+
+<h2 id="data">Data and redraws</h2>
+<ul>
+<li>Setting <code>Data</code> or calling <code>Show</code> renders once, on the next dispatcher turn. Several changes in one turn cost one render.</li>
+<li><code>Show</code> with the same object re-renders anyway, for lists changed in place.</li>
+<li>A value that implements <code>INotifyCollectionChanged</code>, such as <code>ObservableCollection</code>, re-renders on every change, coalesced the same way.</li>
+<li><code>RenderNow()</code> renders at once; <code>Refresh()</code> schedules a render with the current data. Canvas charts use <code>Redraw()</code>.</li>
+<li>Changing a token or a token property (<code>Accent</code>, <code>Ink</code> …) repaints without rendering again.</li>
+<li>A data change hides the tooltip.</li>
+</ul>
+<div class="code" data-lang="csharp"><pre><code>var chart = new BalanceSpark { HeightRequest = 200 };
+
+chart.Show(values);            <span class="c">// sets Data; renders once, on the next dispatcher turn</span>
+values[2] = 50;
+chart.Show(values);            <span class="c">// the same list changed in place: Show still re-renders</span>
+chart.Data = null;             <span class="c">// RenderEmpty</span>
+chart.Show(values);
+chart.RenderNow();             <span class="c">// render immediately instead of on the next turn</span>
+
+<span class="c">// Or bind Data like any bindable property (an ObservableCollection re-renders on each change)</span>
+chart.SetBinding(BalanceSpark.DataProperty, nameof(SpendViewModel.Spending));
+
+<span class="c">// Theme values repaint only: no re-render</span>
+chart.SetDynamicResource(BalanceSpark.AccentProperty, &quot;AccentColor&quot;);</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="sizing">Sizing</h2>
+<p>The hosts are <code>GraphicsView</code>s: they take the size their layout gives them and render again on every resize. In a stack, set <code>HeightRequest</code>; in a grid, use a star row. A chart that gets data while it is still 0×0 stores it and renders when it first gets a size.</p>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// A chart fills the space its layout gives it. Give it a height in a stack...</span>
+var spark = new BalanceSpark { HeightRequest = 120 };
+
+<span class="c">// ...or a star row in a grid, and it re-renders with the new bounds on every resize.</span>
+var grid = new Grid { RowDefinitions = { new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Star) } };
+grid.Add(new Label { Text = &quot;Balance&quot; }, 0, 0);
+grid.Add(spark, 0, 1);</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Margins for axes, titles and legends are measured from the real text, so the plot shrinks to fit them. Gallery charts adapt to phone width; their renders at 390×300 are on every cookbook page.</p>
+
+<h2 id="properties">Bindable properties</h2>
+<p>The same set on both hosts (the table is generated from the <code>D3Chart</code> source). Tooltip settings are on the views: see <a href="../guides/tooltips.html">Tooltips</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>What</th></tr></thead><tbody><tr><td><code>Axes</code></td><td><code>ChartAxes</code></td><td>The chart's axes, radial axes, colour legend and series. Declare them in <code>ConfigureAxes</code>; the host reserves their margins, hands <code>Render</code> the remaining plot with every scale ranged to it, draws gridlines and axes, and drives the crosshair and default tooltip from them.</td></tr><tr><td><code>ShowGridLines</code></td><td><code>bool</code></td><td>Whether axis gridlines show (default true).</td></tr><tr><td><code>CrosshairSnap</code></td><td><code>bool</code></td><td>Whether the crosshair snaps to data points (default true) or follows the pointer freely.</td></tr><tr><td><code>Data</code></td><td><code>TData?</code></td><td>The data shown (bindable). Null shows <code>RenderEmpty</code>.</td></tr><tr><td><code>Ink</code></td><td><code>Color?</code></td><td>Ink colour (<code>--ink</code>, also <code>currentColor</code>).</td></tr><tr><td><code>Muted</code></td><td><code>Color?</code></td><td>Muted colour (<code>--muted</code>).</td></tr><tr><td><code>Rule</code></td><td><code>Color?</code></td><td>Rule colour (<code>--rule</code>).</td></tr><tr><td><code>Accent</code></td><td><code>Color?</code></td><td>Accent colour (<code>--accent</code>).</td></tr><tr><td><code>FontFamily</code></td><td><code>string?</code></td><td>Font family (<code>--font</code>, the scene's default family; see <code>SvgFontRegistry</code>).</td></tr><tr><td><code>UpdateDuration</code></td><td><code>double</code></td><td>Duration of animated updates in ms (0 = none, the default).</td></tr><tr><td><code>Title</code></td><td><code>string?</code></td><td>Chart title (drawn above the plot; space is reserved automatically).</td></tr><tr><td><code>Subtitle</code></td><td><code>string?</code></td><td>Subtitle (under the title, muted).</td></tr><tr><td><code>XAxisTitle</code></td><td><code>string?</code></td><td>X axis title (under the plot).</td></tr><tr><td><code>YAxisTitle</code></td><td><code>string?</code></td><td>Y axis title (left of the plot, rotated).</td></tr><tr><td><code>ShowLegend</code></td><td><code>bool</code></td><td>Whether the legend shows (default true; it shows only when there are items).</td></tr><tr><td><code>LegendPosition</code></td><td><code>LegendPosition</code></td><td>Legend position (default top).</td></tr><tr><td><code>LegendItems</code></td><td><code>IReadOnlyList&lt;LegendItem&gt;?</code></td><td>Legend entries (used when <code>GetLegend</code> returns null).</td></tr><tr><td><code>ShowDataLabels</code></td><td><code>bool</code></td><td>Whether the chart draws data labels (charts read <code>ShowDataLabels</code>; default true).</td></tr><tr><td><code>ChartLabels</code></td><td><code>ChartLabels</code></td><td>Title, subtitle, axis titles and legend (font sizes, gap; arranged before each render).</td></tr></tbody></table></div>
+<p><code>ChartProperties</code> exposes the shared <code>BindableProperty</code> objects (<code>ShowDataLabels</code>, <code>ShowGridLines</code>, <code>CrosshairSnap</code>, <code>Crosshair</code>, <code>IsTooltipEnabled</code>), so a settings page can toggle them on any chart without knowing its type, as the gallery's chart page does:</p>
+<div class="code" data-lang="csharp"><pre><code>bar.Add(Toggle(&quot;Tooltips&quot;, chart, ChartProperties.IsTooltipEnabled));
+<span class="c">// Labels apply to the chart hosts (D3Chart / D3CanvasChart), which all gallery entries are.</span>
+bar.Add(Toggle(&quot;Labels&quot;, chart, ChartProperties.ShowDataLabels));
+bar.Add(Toggle(&quot;Gridlines&quot;, chart, ChartProperties.ShowGridLines));
+bar.Add(CrosshairPicker(chart));</code></pre><button class="copy" type="button">Copy</button></div>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/getting-started.html"><span>Previous</span>Getting started</a><a class="pager-next" rel="next" href="../guides/charts/index.html"><span>Next</span>Chart cookbook</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>

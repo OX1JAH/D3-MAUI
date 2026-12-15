@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labels · D3-MAUI</title>
+<meta name="description" content="Data labels placed from each mark&#x27;s shape, collision handling, titles, legends and canvas labels.">
+<link rel="canonical" href="https://ox1jah.github.io/D3-MAUI/guides/labels.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="D3-MAUI">
+<meta property="og:title" content="Labels · D3-MAUI">
+<meta property="og:description" content="Data labels placed from each mark&#x27;s shape, collision handling, titles, legends and canvas labels.">
+<meta property="og:url" content="https://ox1jah.github.io/D3-MAUI/guides/labels.html">
+<meta property="og:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Labels · D3-MAUI">
+<meta name="twitter:description" content="Data labels placed from each mark&#x27;s shape, collision handling, titles, legends and canvas labels.">
+<meta name="twitter:image" content="https://ox1jah.github.io/D3-MAUI/assets/social/card.png">
+<meta name="twitter:image:alt" content="D3-MAUI: D3 for .NET MAUI, with a chart drawn by the library">
+<meta name="theme-color" content="#F2F1EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{var t=localStorage.getItem('d3maui.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><img src="../assets/mark-light.svg" alt="" width="28" height="28" data-mark>D3-MAUI</a>
+<nav aria-label="Main"><a href="../charts.html">Charts</a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../api/index.html">API</a><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside class="docside"><details class="docnav" open data-docnav><summary>Guides menu</summary><nav aria-label="Guides"><div class="docnav-group"><p class="docnav-h">Start</p><a class="docnav-a" href="../guides/index.html">Guides</a><a class="docnav-a" href="../guides/getting-started.html">Getting started</a><a class="docnav-a" href="../guides/chart-hosts.html">The two chart hosts</a></div><div class="docnav-group"><p class="docnav-h">Cookbook</p><a class="docnav-a" href="../guides/charts/index.html">Chart cookbook</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line.html">Balance forecast</a><a class="docnav-a docnav-sub" href="../guides/charts/forecast-line-canvas.html">Balance forecast (canvas)</a><a class="docnav-a docnav-sub" href="../guides/charts/pair-bars.html">Money in / out</a><a class="docnav-a docnav-sub" href="../guides/charts/share-bars.html">Spending share</a><a class="docnav-a docnav-sub" href="../guides/charts/burndown.html">Debt burndown</a><a class="docnav-a docnav-sub" href="../guides/charts/score-radial.html">Score gauge</a><a class="docnav-a docnav-sub" href="../guides/charts/line-update.html">Line with animated update</a><a class="docnav-a docnav-sub" href="../guides/charts/stacked-area.html">Stacked area</a><a class="docnav-a docnav-sub" href="../guides/charts/donut.html">Donut with labels</a><a class="docnav-a docnav-sub" href="../guides/charts/bar-axes.html">Bar chart</a><a class="docnav-a docnav-sub" href="../guides/charts/scatter-zoom.html">Zoomable scatter</a><a class="docnav-a docnav-sub" href="../guides/charts/brush.html">Brushable series</a><a class="docnav-a docnav-sub" href="../guides/charts/force-graph.html">Force-directed graph</a><a class="docnav-a docnav-sub" href="../guides/charts/treemap.html">Treemap</a><a class="docnav-a docnav-sub" href="../guides/charts/chord.html">Chord diagram</a><a class="docnav-a docnav-sub" href="../guides/charts/us-map.html">US states map</a><a class="docnav-a docnav-sub" href="../guides/charts/color-swatches.html">Colour scales</a></div><div class="docnav-group"><p class="docnav-h">Topics</p><a class="docnav-a" href="../guides/scales-axes.html">Scales and axes</a><a class="docnav-a" href="../guides/tooltips.html">Tooltips and crosshair</a><a class="docnav-a" href="../guides/labels.html" aria-current="page">Labels</a><a class="docnav-a" href="../guides/input.html">Input</a><a class="docnav-a" href="../guides/transitions.html">Transitions and timers</a><a class="docnav-a" href="../guides/theming.html">Theming</a><a class="docnav-a" href="../guides/light-dark.html">Light and dark</a><a class="docnav-a" href="../guides/from-javascript.html">Coming from D3 in JavaScript</a><a class="docnav-a" href="../guides/platforms.html">Platforms and limits</a></div></nav></details></aside><article><p class="eyebrow">Guides</p><h1>Labels</h1><p class="lede">Labels are placed from each mark's shape, kept inside the view and thinned when they collide.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#data-labels">Data labels on marks</a></li><li><a href="#helpers">Other helpers</a></li><li><a href="#options">LabelOptions</a></li><li><a href="#canvas">Labels on canvas charts</a></li><li><a href="#chrome">Titles, axis titles and legends</a></li></ol></nav>
+<h2 id="data-labels">Data labels on marks</h2>
+<p><code>selection.Labels(text, position, …)</code> puts a label on each mark of a selection. Placement comes from the mark's own geometry (rect, circle, ellipse, line or path box, with its transform). Labels stay inside the view, and collisions are resolved by priority. Positions: <code>Top</code>, <code>Bottom</code>, <code>Left</code>, <code>Right</code>, <code>Center</code>, <code>Inside</code>, <code>Outside</code>, <code>End</code>. Collisions: <code>None</code>, <code>Hide</code>, <code>Nudge</code>.</p>
+<div class="code" data-lang="csharp"><pre><code>public sealed class BarsChart : D3Chart&lt;IReadOnlyList&lt;Row&gt;&gt;
+{
+    public BarsChart() { Title = &quot;Spending&quot;; XAxisTitle = &quot;Month&quot;; YAxisTitle = &quot;USD&quot;; }
+
+    protected override void Render(Selection svg, IReadOnlyList&lt;Row&gt; data, RectF bounds)   <span class="c">// bounds = the plot</span>
+    {
+        double total = data.Sum(r =&gt; r.Value);
+        var x = D3.ScaleBand&lt;string&gt;().Domain(data.Select(r =&gt; r.Name)).Range([bounds.Left, bounds.Right]).Padding(0.2);
+        var y = D3.ScaleLinear().Domain([0, data.Max(r =&gt; r.Value)]).Nice().Range([bounds.Bottom, bounds.Top]);
+
+        var bars = svg.SelectAll(&quot;rect&quot;).Data(data).Join(&quot;rect&quot;)
+            .Attr(&quot;fill&quot;, &quot;var(--accent)&quot;)
+            .Attr(&quot;x&quot;, (Row r) =&gt; x.Invoke(r.Name) ?? 0).Attr(&quot;width&quot;, x.Bandwidth())
+            .Attr(&quot;y&quot;, (Row r) =&gt; y.Invoke(r.Value)).Attr(&quot;height&quot;, (Row r) =&gt; bounds.Bottom - y.Invoke(r.Value))
+            .Tooltip((Row r) =&gt; TooltipContent.Create(r.Name, r)
+                .Row(&quot;Amount&quot;, r.Value, &quot;$,.0f&quot;, &quot;var(--accent)&quot;)   <span class="c">// label, value, d3-format, swatch</span>
+                .Row(&quot;Share&quot;, r.Value / total, &quot;.1%&quot;));
+
+        if (ShowDataLabels)
+            bars.Labels((Row r) =&gt; D3.Format(&quot;$~s&quot;).Invoke(r.Value), LabelPosition.Inside,   <span class="c">// falls back to Outside</span>
+                options: new LabelOptions { Collision = LabelCollision.Hide }, priority: r =&gt; r.Value);
+    }
+
+    protected override IEnumerable&lt;LegendItem&gt;? GetLegend(IReadOnlyList&lt;Row&gt; data) =&gt; [new(&quot;Spend&quot;, &quot;var(--accent)&quot;)];
+}</code></pre><button class="copy" type="button">Copy</button></div>
+<p><code>Inside</code> falls back to <code>Outside</code> when the label does not fit (or is dropped with <code>InsideOnly</code>), and inside labels take <code>contrast-color()</code> of the mark's fill. Charts read <code>ShowDataLabels</code>, so users can turn labels off.</p>
+
+<h2 id="helpers">Other helpers</h2>
+<div class="table-wrap"><table><thead><tr><th>Helper</th><th>For</th><th>Gallery example</th></tr></thead><tbody><tr><td><code>PointLabels</code></td><td>Labels at points you compute</td><td><a href="../guides/charts/line-update.html">line-update</a>, <a href="../guides/charts/us-map.html">us-map</a></td></tr><tr><td><code>EndLabels</code></td><td>Series names at line ends, nudged apart, with a halo</td><td></td></tr><tr><td><code>ArcLabels</code></td><td>Pie and chord labels at the centroid or outside on leader lines</td><td><a href="../guides/charts/donut.html">donut</a>, <a href="../guides/charts/chord.html">chord</a></td></tr><tr><td><code>CellLabels</code></td><td>Multi-line labels in cells, shortened or dropped when they do not fit</td><td><a href="../guides/charts/treemap.html">treemap</a></td></tr><tr><td><code>CenterLabel</code></td><td>A value and caption in the middle of a gauge or donut</td><td><a href="../guides/charts/score-radial.html">score-radial</a></td></tr></tbody></table></div>
+<div class="code" data-lang="csharp"><pre><code><span class="c">// Outside labels with leader lines, nudged apart where they crowd.</span>
+ChartKit.Layer(g, &quot;labels&quot;).ArcLabels(ChartKit.When(ShowDataLabels, arcs), a =&gt; $&quot;{a.Data.Label} {share.Invoke(a.Value / total)}&quot;,
+    a =&gt; a.StartAngle, a =&gt; a.EndAngle, r + 9, LabelPosition.Outside, key: a =&gt; a.Data.Label);</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="options">LabelOptions</h2>
+<p>Generated from the <code>LabelOptions</code> source.</p>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>What</th></tr></thead><tbody><tr><td><code>FontSize</code></td><td>Font size in px (default 11).</td></tr><tr><td><code>FontWeight</code></td><td>Font weight (default 500).</td></tr><tr><td><code>Fill</code></td><td>Text colour (CSS, <code>var()</code> allowed). Null picks automatically: <code>var(--ink)</code> outside marks, <code>contrast-color(&lt;mark fill&gt;)</code> inside them.</td></tr><tr><td><code>Halo</code></td><td>A halo (CSS colour) painted under the text so it stays readable over lines and fills (SVG <code>paint-order: stroke</code>); null for none. <code>BackgroundHalo</code> is the usual value.</td></tr><tr><td><code>HaloWidth</code></td><td>Halo width in px (default 3).</td></tr><tr><td><code>Collision</code></td><td>Overlap handling (default <code>Hide</code>).</td></tr><tr><td><code>Bounds</code></td><td>Labels stay inside this rectangle, in the labels' own coordinates (null: the view).</td></tr><tr><td><code>Horizontal</code></td><td>Bars grow horizontally (value end on the right); default false (vertical bars, value end on top).</td></tr><tr><td><code>Duration</code></td><td>When &gt; 0, positions transition over this many ms (labels follow animated marks).</td></tr><tr><td><code>InsideOnly</code></td><td>For <code>Inside</code>: hide a label that does not fit inside its mark instead of moving it outside.</td></tr><tr><td><code>Padding</code></td><td>Free space kept between labels in collision checks (default 2).</td></tr></tbody></table></div>
+
+<h2 id="canvas">Labels on canvas charts</h2>
+<p>Canvas charts have no elements to label. <code>Labels(canvas)</code> returns a <code>LabelPainter</code> with the chart's font, ink and halo; add labels, then draw them once so collisions are resolved together. From money in / out:</p>
+<div class="code" data-lang="csharp"><pre><code>var labels = Labels(canvas);
+labels.FontSize = 8f;
+labels.Collision = LabelCollision.Hide;</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code" data-lang="csharp"><pre><code>if (ShowDataLabels)
+{
+    labels.AddBar(inBar, ChartKit.Money(d.In), live, LabelPosition.Inside, offset: 4);
+    labels.AddBar(outBar, ChartKit.Money(d.Out), ink, LabelPosition.Inside, offset: 4);
+}</code></pre><button class="copy" type="button">Copy</button></div>
+
+<h2 id="chrome">Titles, axis titles and legends</h2>
+<p>Both hosts have <code>Title</code>, <code>Subtitle</code>, <code>XAxisTitle</code>, <code>YAxisTitle</code>, <code>ShowLegend</code>, <code>LegendPosition</code> (Top, Bottom, Right) and <code>LegendItems</code>. They reserve their own space, so <code>Render</code> gets a smaller plot. Override <code>GetLegend(data)</code> to build the legend from data, as the stacked area chart does:</p>
+<div class="code" data-lang="csharp"><pre><code>protected override IEnumerable&lt;LegendItem&gt;? GetLegend(StackedData data) =&gt;
+    data.Keys.Select((k, i) =&gt; new LegendItem(k, ColorOf(i)));</code></pre><button class="copy" type="button">Copy</button></div>
+<nav class="pager" aria-label="Previous and next"><a class="pager-prev" rel="prev" href="../guides/tooltips.html"><span>Previous</span>Tooltips and crosshair</a><a class="pager-next" rel="next" href="../guides/input.html"><span>Next</span>Input</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Version <span data-version>1.00</span>. A C# port of D3 7.9.2. D3 is © Mike Bostock and contributors, ISC licence. Not affiliated with D3 or Observable. IBM Plex fonts are under SIL OFL 1.1.</p>
+<ul><li><a href="https://github.com/OX1JAH/D3-MAUI">GitHub</a></li><li><a href="https://github.com/OX1JAH/D3-MAUI/issues">Issues</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../api/index.html">API</a></li><li><a href="../charts.html">Charts</a></li></ul>
+</div></footer>
+<script src="../js/site.js" defer></script>
+
+</body></html>
