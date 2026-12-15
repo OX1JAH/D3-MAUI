@@ -62,7 +62,7 @@ public static class GalleryCatalog
             "Monthly spending by category: d3.stack feeding d3.area, with axes and a legend.",
             () => Showing(new StackedAreaChart(), SampleData.Stacked())),
         new("donut", "Donut with labels", DemoGroup,
-            "d3.pie + d3.arc with padded, rounded slices, centroid labels and the total in the middle.",
+            "d3.pie + d3.arc with padded, rounded slices, outside labels on leader lines and the total in the middle.",
             () => Showing(new DonutChart(), SampleData.Slices())),
         new("bar-axes", "Bar chart", DemoGroup,
             "Letter frequencies: a band scale, a linear scale and d3-axis on both sides.",

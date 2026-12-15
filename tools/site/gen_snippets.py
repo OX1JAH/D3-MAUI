@@ -1,6 +1,6 @@
-"""Writes the cookbook placement samples into the compile-check project (.work/site-snippets/Cookbook/), one C#
+"""Writes the cookbook placement samples into the compile-check project (tools/site/snippets/Cookbook/), one C#
 and one XAML region per gallery chart, from GalleryCatalog. Build afterwards:
-    dotnet build .work/site-snippets/SiteSnippets.csproj -p:D3MauiHeadless=true
+    dotnet build tools/site/snippets/SiteSnippets.csproj -p:D3MauiHeadless=true
 """
 import os
 import re

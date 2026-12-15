@@ -21,6 +21,6 @@ The HTML is generated: do not edit it by hand. Run `python3 tools/site/build.py`
 | `assets/fonts/` | IBM Plex (SIL OFL 1.1, licence files included) |
 
 Code samples on the pages come only from files that compile: the gallery sources, `src/`, or the check project in
-`.work/site-snippets/` (build it with `dotnet build .work/site-snippets/SiteSnippets.csproj -p:D3MauiHeadless=true`).
+`tools/site/snippets/` (build it with `dotnet build tools/site/snippets/SiteSnippets.csproj -p:D3MauiHeadless=true`).
 
 Enable Pages once: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

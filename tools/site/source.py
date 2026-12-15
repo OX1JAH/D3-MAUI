@@ -7,7 +7,7 @@ import textwrap
 
 from shell import ROOT, SITE, esc
 
-SNIPPETS = os.path.join(ROOT, ".work", "site-snippets")
+SNIPPETS = os.path.join(ROOT, "tools", "site", "snippets")
 GALLERY = os.path.join(ROOT, "samples", "D3.Gallery")
 CHARTS_DIR = os.path.join(GALLERY, "Charts")
 MAUI = os.path.join(ROOT, "src", "D3.Maui")
@@ -49,7 +49,7 @@ def _scan_snippets():
 
 
 def snippet(name):
-    """The text of [snippet:name] from the compiled check project in .work/site-snippets."""
+    """The text of [snippet:name] from the compiled check project in tools/site/snippets."""
     global _snip_cache
     if _snip_cache is None:
         _snip_cache = _scan_snippets()

@@ -16,7 +16,7 @@ body{overflow-wrap:break-word}
 .modules li{border:1px solid var(--se-rule);padding:6px 10px;font-size:12px;color:var(--se-ink-dim)}
 .showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--se-rule);border:1px solid var(--se-rule);margin-top:40px}
 .showcase a{display:block;background:var(--se-bg);color:var(--se-ink);text-decoration:none}
-.showcase img{width:100%;aspect-ratio:900/520;object-fit:contain;background:#fff;border-bottom:1px solid var(--se-rule)}
+.showcase img{width:100%;aspect-ratio:900/520;object-fit:contain;background:var(--chart-bg);border-bottom:1px solid var(--se-rule)}
 .showcase span{display:block;padding:12px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:860px){.showcase{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.showcase{grid-template-columns:1fr}}
@@ -99,15 +99,15 @@ body{overflow-wrap:break-word}
 .muted{color:var(--se-ink-faint)}
 .cbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1px;background:var(--se-rule);border:1px solid var(--se-rule);margin:20px 0}
 .cbgrid .cb{display:flex;flex-direction:column;background:var(--se-bg);color:var(--se-ink);text-decoration:none}
-.cbgrid .cb img{width:100%;aspect-ratio:900/520;object-fit:contain;background:#fff;border-bottom:1px solid var(--se-rule)}
-[data-theme=midnight] .cbgrid .cb img,[data-theme=neutral-dark] .cbgrid .cb img,[data-theme=extremo-dark] .cbgrid .cb img,[data-theme=midnight] .showcase img,[data-theme=neutral-dark] .showcase img,[data-theme=extremo-dark] .showcase img,[data-theme=midnight] .chart-hero img,[data-theme=neutral-dark] .chart-hero img,[data-theme=extremo-dark] .chart-hero img{background:#000}
+.cbgrid .cb img{width:100%;aspect-ratio:900/520;object-fit:contain;background:var(--chart-bg);border-bottom:1px solid var(--se-rule)}
+
 .cbgrid .cb b{padding:12px 16px 4px;font:700 17px/1.1 var(--se-font-display);text-transform:uppercase}
 .cbgrid .cb:hover b{color:var(--se-accent-text)}
 .cbgrid .cb span{padding:0 16px;font-size:12px;color:var(--se-ink-muted)}
 .cbgrid .cb em{padding:8px 16px 14px;font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--se-ink-faint)}
 
 /* Chart renders in the guides */
-.chart-hero{margin:28px 0 8px;border:1px solid var(--se-rule);background:#fff;padding:10px}
+.chart-hero{margin:28px 0 8px;border:1px solid var(--se-rule);background:var(--chart-bg);padding:10px}
 .chart-hero img{width:100%}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
 .shots .shot{margin:0;border:1px solid var(--se-rule);display:flex;flex-direction:column}
@@ -127,4 +127,9 @@ details.more .code{margin:0}
 .site-header .brand{min-height:44px}
 .doc article .toc ol{padding:0}
 .chart-hero picture,.hero__shot picture{display:block}
-[data-theme=midnight] .chart-hero,[data-theme=neutral-dark] .chart-hero,[data-theme=extremo-dark] .chart-hero{background:#000}
+/* Chart frames: the rendered charts have a white (light) or black (dark) background, so the frame and padding around
+   a theme-following chart image use the same colour. Fixed light/dark pairs (.shots) and the gallery (its own
+   light/dark switch, data-variant) set theirs explicitly. */
+:root{--chart-bg:#fff}
+[data-theme=midnight],[data-theme=neutral-dark],[data-theme=extremo-dark]{--chart-bg:#000}
+.hero__shot,.hero__shot img{background:var(--chart-bg)}

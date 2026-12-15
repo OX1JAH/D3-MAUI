@@ -1,6 +1,6 @@
 """The website's pages (everything under site/ except site/api/, which api_gen.py writes).
 Run through build.py. Code samples come from compiled sources only: the gallery, src/, or the compile-check
-project in .work/site-snippets (see source.snippet)."""
+project in tools/site/snippets (see source.snippet)."""
 import os
 import re
 
@@ -288,7 +288,7 @@ def getting_started():
 {code("dotnet workload install maui-maccatalyst ios" + chr(10) + "git clone " + GH + ".git", "bash")}
 
 <h2 id="reference">Reference the projects</h2>
-<p>There is no NuGet package yet. Add a project reference to <code>src/D3.Maui/D3.Maui.csproj</code> in your app's <code>.csproj</code>. It brings the D3 port (<code>src/D3</code>) with it. The property keeps the clone's location in one place; in this example the clone is two folders up from the app, so change the path to yours.</p>
+<p>There is no NuGet package yet. Add a project reference to <code>src/D3.Maui/D3.Maui.csproj</code> in your app's <code>.csproj</code>. It brings the D3 port (<code>src/D3</code>) with it. The property keeps the clone's location in one place; in this example the clone is three folders up from the project, so change the path to yours.</p>
 {snip("csproj-reference", "xml")}
 {table(["Project", "Namespace", "What"], [
     ["<code>src/D3</code>", "<code>D3Net</code>", "The D3 port, behind the static class <code>D3</code>. Plain <code>net10.0</code>, no MAUI dependency."],

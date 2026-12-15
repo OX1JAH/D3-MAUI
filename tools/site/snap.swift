@@ -55,9 +55,11 @@ final class SiteScheme: NSObject, WKURLSchemeHandler {
 final class Runner: NSObject, WKNavigationDelegate {
     var index = 0
     var web: WKWebView!
+    var themed = false
 
     func next() {
         guard index < jobs.count else { exit(0) }
+        themed = false
         let job = jobs[index]
         let config = WKWebViewConfiguration()
         let path = job.file.path
@@ -71,8 +73,15 @@ final class Runner: NSObject, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         let job = jobs[index]
+        // Save the theme and load again, so the page starts in it as for a returning visitor (no switch after the
+        // first paint: an off-screen view does not run CSS transitions, so a late switch would be captured mid-way).
+        if !themed {
+            themed = true
+            webView.evaluateJavaScript("try { localStorage.setItem('d3maui.theme', '\(job.theme)'); } catch (e) {}") { _, _ in webView.reload() }
+            return
+        }
         let setup = """
-        (function(){ try { setTheme('\(job.theme)'); } catch(e) { document.documentElement.dataset.theme='\(job.theme)'; }
+        (function(){
           document.querySelectorAll('img[loading=lazy]').forEach(function(i){ i.loading='eager'; });
           document.fonts && document.fonts.load('700 20px "IBM Plex Sans Condensed"');
           return Math.ceil(document.documentElement.scrollHeight); })()
@@ -101,7 +110,8 @@ final class Runner: NSObject, WKNavigationDelegate {
           document.querySelectorAll('body *').forEach(function(e){ var r = e.getBoundingClientRect(); if (r.width > 0 && (r.right > W + 1 || r.left < -1) && !scrolls(e)) out.push(e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + Math.round(r.left) + '..' + Math.round(r.right)); });
           var small = []; document.querySelectorAll('a, button, summary').forEach(function(e){ var r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && r.height < 24 && !e.closest('p, li, td, figcaption')) small.push((e.textContent || '').trim().slice(0, 24)); });
           var fonts = []; if (document.fonts) document.fonts.forEach(function(f){ fonts.push(f.family.replace(/"/g,'') + ' ' + f.weight + ':' + f.status); });
-          return JSON.stringify({ fonts: fonts, scrollWidth: document.documentElement.scrollWidth, width: W, overflow: out.slice(0, 8), overflowCount: out.length, smallTargets: small.slice(0, 8), smallCount: small.length }); })()
+          var btns = []; document.querySelectorAll('.btn').forEach(function(b){ var cs = getComputedStyle(b); btns.push((b.textContent || '').trim().slice(0, 14) + ' ' + cs.color + ' on ' + cs.backgroundColor); });
+          return JSON.stringify({ theme: document.documentElement.dataset.theme, btns: btns, fonts: fonts, scrollWidth: document.documentElement.scrollWidth, width: W, overflow: out.slice(0, 8), overflowCount: out.length, smallTargets: small.slice(0, 8), smallCount: small.length }); })()
         """
         web.evaluateJavaScript(probe) { result, _ in
             let report = (result as? String) ?? "{}"

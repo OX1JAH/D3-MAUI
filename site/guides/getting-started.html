@@ -52,10 +52,10 @@
 git clone https://github.com/OX1JAH/D3-MAUI.git</code></pre><button class="copy" type="button">Copy</button></div>
 
 <h2 id="reference">Reference the projects</h2>
-<p>There is no NuGet package yet. Add a project reference to <code>src/D3.Maui/D3.Maui.csproj</code> in your app's <code>.csproj</code>. It brings the D3 port (<code>src/D3</code>) with it. The property keeps the clone's location in one place; in this example the clone is two folders up from the app, so change the path to yours.</p>
+<p>There is no NuGet package yet. Add a project reference to <code>src/D3.Maui/D3.Maui.csproj</code> in your app's <code>.csproj</code>. It brings the D3 port (<code>src/D3</code>) with it. The property keeps the clone's location in one place; in this example the clone is three folders up from the project, so change the path to yours.</p>
 <div class="code" data-lang="xml"><pre><code>&lt;PropertyGroup&gt;
 <span class="c">  &lt;!-- The folder you cloned D3-MAUI into, relative to this .csproj --&gt;</span>
-  &lt;D3MauiRoot&gt;$(MSBuildThisFileDirectory)../../&lt;/D3MauiRoot&gt;
+  &lt;D3MauiRoot&gt;$(MSBuildThisFileDirectory)../../../&lt;/D3MauiRoot&gt;
 &lt;/PropertyGroup&gt;
 &lt;ItemGroup&gt;
 <span class="c">  &lt;!-- D3.Maui references src/D3/D3.csproj, so the D3 port comes with it --&gt;</span>
